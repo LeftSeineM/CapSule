@@ -1,0 +1,752 @@
+{
+  "host": "xr-msi-ex001-65",
+  "serial_from_verified_running_owner": "XREX21ZD2602030065",
+  "boot_id": "10346baa-ba52-4c75-8ef0-6dc25b514dbe",
+  "wall_s": 1797144340.915418,
+  "installed_sdk_version": "1.0.9",
+  "model": "quanta_x1",
+  "method_source": "MODEL_STUB_REGISTRY and bootstrap class reflection",
+  "no_robot_instantiation": true,
+  "no_sdk_channel_opened": true,
+  "services": {
+    "robot_control": {
+      "class_name": "RobotControlStub",
+      "module": "x2robot.sdk",
+      "channel": "sensor",
+      "methods": [
+        {
+          "name": "emergency_stop",
+          "signature": "(self, timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "get_manipulator_control_mode",
+          "signature": "(self, timeout=None) -> 'ManipulatorControlModeParam'"
+        },
+        {
+          "name": "homing",
+          "signature": "(self, timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "recover_emergency_stop",
+          "signature": "(self, timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_manipulator_control_mode",
+          "signature": "(self, message: 'ManipulatorControlModeParam', timeout=None) -> 'ExecutionResult'"
+        }
+      ]
+    },
+    "tf": {
+      "class_name": "TfBridgeStub",
+      "module": "x2robot.sdk",
+      "channel": "sensor",
+      "methods": [
+        {
+          "name": "subscribe_tf",
+          "signature": "(self, timeout=None) -> 'Iterator[_tf2_msgs__.TfMessage]'"
+        },
+        {
+          "name": "subscribe_tf_static",
+          "signature": "(self, timeout=None) -> 'Iterator[_tf2_msgs__.TfMessage]'"
+        }
+      ]
+    },
+    "left_arm": {
+      "class_name": "LeftArmControllerStub",
+      "module": "x2robot.sdk",
+      "channel": "left_arm",
+      "methods": [
+        {
+          "name": "get_end_pose",
+          "signature": "(self, timeout=None) -> '_geometry_msgs__.PoseStamped'"
+        },
+        {
+          "name": "get_end_pose_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_geometry_msgs__.PoseStamped]'"
+        },
+        {
+          "name": "get_joint_states",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.JointState'"
+        },
+        {
+          "name": "get_joint_states_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.JointState]'"
+        },
+        {
+          "name": "get_motor_status",
+          "signature": "(self, timeout=None) -> '_status_code__.JointMotorStatus'"
+        },
+        {
+          "name": "get_wrench_ext_local",
+          "signature": "(self, timeout=None) -> '_geometry_msgs__.WrenchStamped'"
+        },
+        {
+          "name": "get_wrench_ext_local_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_geometry_msgs__.WrenchStamped]'"
+        },
+        {
+          "name": "get_wrench_ext_world",
+          "signature": "(self, timeout=None) -> '_geometry_msgs__.WrenchStamped'"
+        },
+        {
+          "name": "get_wrench_ext_world_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_geometry_msgs__.WrenchStamped]'"
+        },
+        {
+          "name": "reset",
+          "signature": "(self, timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_end_pose",
+          "signature": "(self, message: '_geometry_msgs__.Pose', timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_joint_positions",
+          "signature": "(self, message: 'JointPositions', timeout=None) -> 'ExecutionResult'"
+        }
+      ]
+    },
+    "right_arm": {
+      "class_name": "RightArmControllerStub",
+      "module": "x2robot.sdk",
+      "channel": "right_arm",
+      "methods": [
+        {
+          "name": "get_end_pose",
+          "signature": "(self, timeout=None) -> '_geometry_msgs__.PoseStamped'"
+        },
+        {
+          "name": "get_end_pose_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_geometry_msgs__.PoseStamped]'"
+        },
+        {
+          "name": "get_joint_states",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.JointState'"
+        },
+        {
+          "name": "get_joint_states_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.JointState]'"
+        },
+        {
+          "name": "get_motor_status",
+          "signature": "(self, timeout=None) -> '_status_code__.JointMotorStatus'"
+        },
+        {
+          "name": "get_wrench_ext_local",
+          "signature": "(self, timeout=None) -> '_geometry_msgs__.WrenchStamped'"
+        },
+        {
+          "name": "get_wrench_ext_local_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_geometry_msgs__.WrenchStamped]'"
+        },
+        {
+          "name": "get_wrench_ext_world",
+          "signature": "(self, timeout=None) -> '_geometry_msgs__.WrenchStamped'"
+        },
+        {
+          "name": "get_wrench_ext_world_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_geometry_msgs__.WrenchStamped]'"
+        },
+        {
+          "name": "reset",
+          "signature": "(self, timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_end_pose",
+          "signature": "(self, message: '_geometry_msgs__.Pose', timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_joint_positions",
+          "signature": "(self, message: 'JointPositions', timeout=None) -> 'ExecutionResult'"
+        }
+      ]
+    },
+    "left_gripper": {
+      "class_name": "LeftGripperControllerStub",
+      "module": "x2robot.sdk",
+      "channel": "sensor",
+      "methods": [
+        {
+          "name": "get_joint_states_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.JointState]'"
+        },
+        {
+          "name": "get_motor_status",
+          "signature": "(self, timeout=None) -> '_status_code__.JointMotorStatus'"
+        },
+        {
+          "name": "get_position",
+          "signature": "(self, timeout=None) -> 'GripperPosition'"
+        },
+        {
+          "name": "get_position_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[GripperPosition]'"
+        },
+        {
+          "name": "set_position",
+          "signature": "(self, message: 'GripperPosition', timeout=None) -> 'ExecutionResult'"
+        }
+      ]
+    },
+    "right_gripper": {
+      "class_name": "RightGripperControllerStub",
+      "module": "x2robot.sdk",
+      "channel": "sensor",
+      "methods": [
+        {
+          "name": "get_joint_states_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.JointState]'"
+        },
+        {
+          "name": "get_motor_status",
+          "signature": "(self, timeout=None) -> '_status_code__.JointMotorStatus'"
+        },
+        {
+          "name": "get_position",
+          "signature": "(self, timeout=None) -> 'GripperPosition'"
+        },
+        {
+          "name": "get_position_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[GripperPosition]'"
+        },
+        {
+          "name": "set_position",
+          "signature": "(self, message: 'GripperPosition', timeout=None) -> 'ExecutionResult'"
+        }
+      ]
+    },
+    "head_camera": {
+      "class_name": "HeadCameraStub",
+      "module": "x2robot.sdk",
+      "channel": "head_camera",
+      "methods": [
+        {
+          "name": "get_depth_image",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.CompressedImage'"
+        },
+        {
+          "name": "get_depth_video_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.CompressedImage]'"
+        },
+        {
+          "name": "get_rgb_image",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.CompressedImage'"
+        },
+        {
+          "name": "get_rgb_video_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.CompressedImage]'"
+        }
+      ]
+    },
+    "left_arm_camera": {
+      "class_name": "LeftArmCameraStub",
+      "module": "x2robot.sdk",
+      "channel": "left_arm_camera",
+      "methods": [
+        {
+          "name": "get_raw_image",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.CompressedImage'"
+        },
+        {
+          "name": "get_video_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.CompressedImage]'"
+        }
+      ]
+    },
+    "right_arm_camera": {
+      "class_name": "RightArmCameraStub",
+      "module": "x2robot.sdk",
+      "channel": "right_arm_camera",
+      "methods": [
+        {
+          "name": "get_raw_image",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.CompressedImage'"
+        },
+        {
+          "name": "get_video_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.CompressedImage]'"
+        }
+      ]
+    },
+    "head": {
+      "class_name": "HeadControllerStub",
+      "module": "x2robot.sdk",
+      "channel": "sensor",
+      "methods": [
+        {
+          "name": "get_joint_states_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.JointState]'"
+        },
+        {
+          "name": "get_motor_status",
+          "signature": "(self, timeout=None) -> '_status_code__.JointMotorStatus'"
+        },
+        {
+          "name": "get_pose",
+          "signature": "(self, timeout=None) -> 'HeadPose'"
+        },
+        {
+          "name": "reset",
+          "signature": "(self, timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_pose",
+          "signature": "(self, message: 'HeadPose', timeout=None) -> 'ExecutionResult'"
+        }
+      ]
+    },
+    "chassis": {
+      "class_name": "ChassisControllerStub",
+      "module": "x2robot.sdk",
+      "channel": "sensor",
+      "methods": [
+        {
+          "name": "get_control_mode",
+          "signature": "(self, timeout=None) -> 'ChassisControlModeParam'"
+        },
+        {
+          "name": "get_global_position",
+          "signature": "(self, timeout=None) -> 'ChassisPosition'"
+        },
+        {
+          "name": "get_odometry",
+          "signature": "(self, timeout=None) -> '_nav_msgs__.Odometry'"
+        },
+        {
+          "name": "get_odometry_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_nav_msgs__.Odometry]'"
+        },
+        {
+          "name": "get_pose_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_geometry_msgs__.PoseStamped]'"
+        },
+        {
+          "name": "get_relative_position",
+          "signature": "(self, timeout=None) -> 'ChassisPosition'"
+        },
+        {
+          "name": "get_virtual_zero_point",
+          "signature": "(self, timeout=None) -> 'ChassisPosition'"
+        },
+        {
+          "name": "move_to_global_position",
+          "signature": "(self, message: 'ChassisPosition', timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "move_to_relative_position",
+          "signature": "(self, message: 'ChassisPosition', timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "reset_navigation_chunk_id",
+          "signature": "(self, timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "send_relative_pose_based_robot_to_navigation",
+          "signature": "(self, message: 'ChassisPositionList', timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "send_relative_pose_to_navigation",
+          "signature": "(self, message: 'ChassisPositionList', timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_control_mode",
+          "signature": "(self, message: 'ChassisControlModeParam', timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_trajectory_coord_system_mode",
+          "signature": "(self, message: 'CoordinateSystemModeParam', timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_velocity",
+          "signature": "(self, message: 'ChassisVelocity', timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_virtual_zero_point",
+          "signature": "(self, message: 'ChassisPosition', timeout=None) -> 'ExecutionResult'"
+        }
+      ]
+    },
+    "navigation": {
+      "class_name": "NavigationClient",
+      "module": "x2robot.navigation",
+      "channel": "sensor",
+      "methods": [
+        {
+          "name": "export_map",
+          "signature": "(self, map_name: 'str', target_path: 'str') -> 'TransferResult'"
+        },
+        {
+          "name": "load_map",
+          "signature": "(self, map_name: 'str', map_path: 'str') -> 'TransferResult'"
+        }
+      ]
+    },
+    "radar": {
+      "class_name": "RadarServiceStub",
+      "module": "x2robot.sdk",
+      "channel": "sensor",
+      "methods": [
+        {
+          "name": "get_laser_scan",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.LaserScan'"
+        },
+        {
+          "name": "get_laser_scan_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.LaserScan]'"
+        }
+      ]
+    },
+    "ultrasonic": {
+      "class_name": "UltrasonicStub",
+      "module": "x2robot.sdk",
+      "channel": "sensor",
+      "methods": [
+        {
+          "name": "get_chassis_ultrasonic_1",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.Range'"
+        },
+        {
+          "name": "get_chassis_ultrasonic_1_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.Range]'"
+        },
+        {
+          "name": "get_chassis_ultrasonic_2",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.Range'"
+        },
+        {
+          "name": "get_chassis_ultrasonic_2_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.Range]'"
+        },
+        {
+          "name": "get_chassis_ultrasonic_3",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.Range'"
+        },
+        {
+          "name": "get_chassis_ultrasonic_3_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.Range]'"
+        },
+        {
+          "name": "get_chassis_ultrasonic_4",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.Range'"
+        },
+        {
+          "name": "get_chassis_ultrasonic_4_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.Range]'"
+        }
+      ]
+    },
+    "tof": {
+      "class_name": "TofStub",
+      "module": "x2robot.sdk",
+      "channel": "sensor",
+      "methods": [
+        {
+          "name": "get_chassis_tof_1",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.Range'"
+        },
+        {
+          "name": "get_chassis_tof_1_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.Range]'"
+        },
+        {
+          "name": "get_chassis_tof_2",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.Range'"
+        },
+        {
+          "name": "get_chassis_tof_2_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.Range]'"
+        }
+      ]
+    },
+    "imu": {
+      "class_name": "ImuStub",
+      "module": "x2robot.sdk",
+      "channel": "sensor",
+      "methods": [
+        {
+          "name": "get_chassis_imu",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.Imu'"
+        },
+        {
+          "name": "get_chassis_imu_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.Imu]'"
+        },
+        {
+          "name": "get_imu_sensor_status",
+          "signature": "(self, timeout=None) -> '_status_code__.SensorStatus'"
+        }
+      ]
+    },
+    "depth_points": {
+      "class_name": "DepthPointsStub",
+      "module": "x2robot.sdk",
+      "channel": "sensor",
+      "methods": [
+        {
+          "name": "get_chassis_depth_points",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.PointCloud2'"
+        },
+        {
+          "name": "get_chassis_depth_points_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.PointCloud2]'"
+        }
+      ]
+    },
+    "action_data_collection": {
+      "class_name": "DataCollectionStub",
+      "module": "x2robot.sdk",
+      "channel": "sensor",
+      "methods": [
+        {
+          "name": "get_vr_head_pose_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_geometry_msgs__.PoseStamped]'"
+        },
+        {
+          "name": "get_vr_left_arm_pose_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_geometry_msgs__.PoseStamped]'"
+        },
+        {
+          "name": "get_vr_left_gripper_joint_state_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.JointState]'"
+        },
+        {
+          "name": "get_vr_right_arm_pose_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_geometry_msgs__.PoseStamped]'"
+        },
+        {
+          "name": "get_vr_right_gripper_joint_state_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.JointState]'"
+        }
+      ]
+    },
+    "master_left_arm": {
+      "class_name": "MasterLeftArmStub",
+      "module": "x2robot.sdk",
+      "channel": "master_left_arm",
+      "methods": [
+        {
+          "name": "get_control_mode",
+          "signature": "(self, timeout=None) -> 'ManipulatorControlModeParam'"
+        },
+        {
+          "name": "get_end_pose",
+          "signature": "(self, timeout=None) -> '_geometry_msgs__.PoseStamped'"
+        },
+        {
+          "name": "get_end_pose_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_geometry_msgs__.PoseStamped]'"
+        },
+        {
+          "name": "get_gripper_joint_states_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.JointState]'"
+        },
+        {
+          "name": "get_gripper_position",
+          "signature": "(self, timeout=None) -> 'GripperPosition'"
+        },
+        {
+          "name": "get_gripper_state_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[GripperPosition]'"
+        },
+        {
+          "name": "get_joint_states",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.JointState'"
+        },
+        {
+          "name": "get_joint_states_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.JointState]'"
+        },
+        {
+          "name": "set_control_mode",
+          "signature": "(self, message: 'ManipulatorControlModeParam', timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_end_pose",
+          "signature": "(self, message: '_geometry_msgs__.Pose', timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_gripper_position",
+          "signature": "(self, message: 'GripperPosition', timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_joint_positions",
+          "signature": "(self, message: 'JointPositions', timeout=None) -> 'ExecutionResult'"
+        }
+      ]
+    },
+    "master_right_arm": {
+      "class_name": "MasterRightArmStub",
+      "module": "x2robot.sdk",
+      "channel": "master_right_arm",
+      "methods": [
+        {
+          "name": "get_control_mode",
+          "signature": "(self, timeout=None) -> 'ManipulatorControlModeParam'"
+        },
+        {
+          "name": "get_end_pose",
+          "signature": "(self, timeout=None) -> '_geometry_msgs__.PoseStamped'"
+        },
+        {
+          "name": "get_end_pose_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_geometry_msgs__.PoseStamped]'"
+        },
+        {
+          "name": "get_gripper_joint_states_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.JointState]'"
+        },
+        {
+          "name": "get_gripper_position",
+          "signature": "(self, timeout=None) -> 'GripperPosition'"
+        },
+        {
+          "name": "get_gripper_state_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[GripperPosition]'"
+        },
+        {
+          "name": "get_joint_states",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.JointState'"
+        },
+        {
+          "name": "get_joint_states_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.JointState]'"
+        },
+        {
+          "name": "set_control_mode",
+          "signature": "(self, message: 'ManipulatorControlModeParam', timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_end_pose",
+          "signature": "(self, message: '_geometry_msgs__.Pose', timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_gripper_position",
+          "signature": "(self, message: 'GripperPosition', timeout=None) -> 'ExecutionResult'"
+        },
+        {
+          "name": "set_joint_positions",
+          "signature": "(self, message: 'JointPositions', timeout=None) -> 'ExecutionResult'"
+        }
+      ]
+    },
+    "lift": {
+      "class_name": "LiftControllerStub",
+      "module": "x2robot.sdk",
+      "channel": "sensor",
+      "methods": [
+        {
+          "name": "get_joint_states_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.JointState]'"
+        },
+        {
+          "name": "get_lift_position",
+          "signature": "(self, timeout=None) -> 'LiftPosition'"
+        },
+        {
+          "name": "get_motor_status",
+          "signature": "(self, timeout=None) -> '_status_code__.JointMotorStatus'"
+        },
+        {
+          "name": "set_lift_position",
+          "signature": "(self, message: 'LiftPosition', timeout=None) -> 'ExecutionResult'"
+        }
+      ]
+    },
+    "audio": {
+      "class_name": "AudioClient",
+      "module": "x2robot.audio",
+      "channel": "sensor",
+      "methods": [
+        {
+          "name": "get_audio_stream",
+          "signature": "(self) -> 'Iterator[AudioDataStamped]'"
+        },
+        {
+          "name": "play_audio",
+          "signature": "(self, source: str, volume: int = 80, block: bool = False, priority: int = 2, cache: bool = True, resource_id: Optional[str] = None, timeout: float = 600.0) -> x2robot.audio.AudioResult"
+        },
+        {
+          "name": "replay",
+          "signature": "(self, resource_id: str, volume: int = 80, block: bool = False, priority: int = 2, timeout: float = 600.0) -> x2robot.audio.AudioResult"
+        },
+        {
+          "name": "stop_audio",
+          "signature": "(self, play_id: int = 0) -> x2robot.audio.StopAudioResult"
+        }
+      ]
+    },
+    "state": {
+      "class_name": "StateStub",
+      "module": "x2robot.sdk",
+      "channel": "bootstrap",
+      "methods": [
+        {
+          "name": "get_all_joint_states",
+          "signature": "(self, timeout=None) -> '_sensor_msgs__.JointState'"
+        },
+        {
+          "name": "get_all_joint_states_stream",
+          "signature": "(self, timeout=None) -> 'Iterator[_sensor_msgs__.JointState]'"
+        },
+        {
+          "name": "heart_beat",
+          "signature": "(self, message: 'HeartBeatRequest', timeout=None) -> 'HeartBeatResponse'"
+        }
+      ]
+    },
+    "system": {
+      "class_name": "SystemStub",
+      "module": "x2robot.sdk",
+      "channel": "bootstrap",
+      "methods": [
+        {
+          "name": "get_dynamic_info",
+          "signature": "(self, timeout=None) -> 'RobotDynamicInfo'"
+        },
+        {
+          "name": "get_model_type",
+          "signature": "(self, timeout=None) -> 'ModelTypeResult'"
+        },
+        {
+          "name": "get_static_info",
+          "signature": "(self, timeout=None) -> 'RobotStaticInfo'"
+        },
+        {
+          "name": "set_work_mode",
+          "signature": "(self, message: 'RobotModeParam', timeout=None) -> 'ExecutionResult'"
+        }
+      ]
+    },
+    "benchmark": {
+      "class_name": "BenchmarkStub",
+      "module": "x2robot.sdk",
+      "channel": "bootstrap",
+      "methods": [
+        {
+          "name": "ping",
+          "signature": "(self, message: 'PingRequest', timeout=None) -> 'PongResponse'"
+        },
+        {
+          "name": "publish_ping",
+          "signature": "(self, messages: 'Iterable[PingRequest]', timeout=None) -> 'PongResponse'"
+        },
+        {
+          "name": "stream_ping_pong",
+          "signature": "(self, messages: 'Iterable[PingRequest]', timeout=None) -> 'Iterator[PongResponse]'"
+        },
+        {
+          "name": "subscribe_limited_bag",
+          "signature": "(self, message: 'ros.SubscribeParams', timeout=None) -> 'Iterator[ros.Message]'"
+        },
+        {
+          "name": "subscribe_pong",
+          "signature": "(self, message: 'PingRequest', timeout=None) -> 'Iterator[PongResponse]'"
+        },
+        {
+          "name": "subscribe_unlimited_bag",
+          "signature": "(self, message: 'ros.SubscribeParams', timeout=None) -> 'Iterator[ros.Message]'"
+        }
+      ]
+    }
+  }
+}

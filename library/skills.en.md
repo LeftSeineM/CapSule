@@ -5,6 +5,8 @@ English. 中文：[skills.md](skills.md).
 | Skill ID | Environment | Level | Version | Status | Description | Entry |
 | --- | --- | --- | --- | --- | --- | --- |
 | `ex00165-align-worker` | real | L1 | 0.1.0 | experimental | 在给定目标与观测上运行残差计算和局部对齐工作单元。 | [清单](../skills/real/ex00165-align-worker/0.1.0/SKILL.md) |
+| `ex00165-vendor-control-motion` | real | L2 | 0.1.0 | experimental | EX001 65 reviewed session manager and motion dispatch sources covering SDK mode, joint and end pose requests, lift, head, gripper, home, stop and postconditions. | [清单](../skills/real/ex00165-vendor-control-motion/0.1.0/SKILL.md) |
+| `ex00165-vendor-sdk-service` | real | L2 | 0.1.0 | experimental | EX001 65 single-owner vendor SDK service for staged observation, state readback, gripper and trajectory feedback, and recording. | [清单](../skills/real/ex00165-vendor-sdk-service/0.1.0/SKILL.md) |
 | `ex00185-desktop-scan-toolkit` | real | L2 | 0.1.0 | experimental | EX001 85 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out. | [清单](../skills/real/ex00185-desktop-scan-toolkit/0.1.0/SKILL.md) |
 | `ex00185-offline-visual-servo-assessment` | real | L1 | 0.1.0 | experimental | 读取已保存的标签、事件与标定，计算腕部图像误差和动作能力边界。 | [清单](../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/SKILL.md) |
 | `ex00185-particle-pour-baseline` | real | L3 | 0.1.0 | experimental | Real-world EX001 85 particle-pour sources covering tilt/IK inspection, descend planning and timeline rendering. Network and credential helpers are filtered out. | [清单](../skills/real/ex00185-particle-pour-baseline/0.1.0/SKILL.md) |
@@ -33,4 +35,4 @@ English. 中文：[skills.md](skills.md).
 | `place-pen-in-holder` | real | L3 | pending | migration-target | Migration target | none |
 | `pour-particles` | sim | L3 | pending | migration-target | Migration target | none |
 
-`pixel-error@1.0.0` has verified offline coverage. `ex001-tower-real2sim-replay@0.1.0` has passed archived endpoint verification. Remaining versions are experimental and bounded by their evidence and runtime limits.
+Verified scopes: `pixel-error@1.0.0` offline calculation and `ex001-tower-real2sim-replay@0.1.0` archived endpoints. Other versions are experimental, with `runtime_verified: false`.

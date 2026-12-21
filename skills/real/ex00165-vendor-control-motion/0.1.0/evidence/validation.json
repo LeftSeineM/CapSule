@@ -1,0 +1,17 @@
+{
+  "status": "experimental",
+  "runtime_verified": false,
+  "hardware_connected": false,
+  "source_files_sha256": {
+    "skill.py": "796cf2345f33bd275add5cc8caa68daf9a37f7b87ee12f67554bb2a55e219e1a",
+    "sdk65_motion.py": "36ec9c69d2a6a2125ec8f6e5bfbacced58b499943751fa2814ecf945a0eaf16d",
+    "sdk65_runtime.py": "231479b9ad043f3a918cf55f3f6b84a5ef42c3f8b1de0ba8d898867e528d26df",
+    "sdk65_recording.py": "cb21fcfc06a5d139cdc31b3df273399ea72eed121c72d691bf6e3d1474201b1e",
+    "guarded_tower_executor.py": "cad03cd966757b443104f0000e73407a0bb46515b91f6399295d58bb9da239c4",
+    "control_vendor_manifest.json": "550d894fbdd92fc39ee2abbf60a693a1d06911f208d7ab7cd5fb4109979724a1",
+    "calibration.json": "23bd9cf5076edc5deb762b43712e2d469df29c829c48e60f810eb7af27c42cdd"
+  },
+  "checked": [
+    "AST compilation successful; source not imported against live SDK"
+  ]
+}
