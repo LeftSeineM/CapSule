@@ -1,0 +1,10 @@
+# Upstream Isaac Sim / Isaac Lab constraints observed in Table-1000 configuration.
+# Not installed or validated by the current CapSule audit environment.
+# Intended platform: Linux x86_64, Python 3.11.
+--extra-index-url https://pypi.nvidia.com
+--extra-index-url https://download.pytorch.org/whl/cu128
+isaaclab[isaacsim]==2.3.2.post1
+torch==2.7.0
+torchvision==0.22.0
+matplotlib==3.10.3
+threadpoolctl==3.7.0

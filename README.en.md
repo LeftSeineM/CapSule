@@ -38,6 +38,8 @@ Verification reads archived trajectories from the separate Scene and checks 50 s
 
 [Case and media index](docs/CASES.en.md) · [EX001 65 simulation asset inventory](docs/assets/ex001-65-simulation.en.md) · [Asset and code audit](docs/ASSET_AUDIT.md) · [Static site source](docs/site/index.html) · [Agent guide](AGENTS.en.md)
 
+Runtime boundaries: [platform matrix](platforms/README.en.md) · [environments](environments/README.en.md) · [unregistered script triage](docs/inventory/TRIAGE.md). Offline check: `python scripts/verify.py --scope offline`.
+
 The 65 models, scenes, trajectories and replay data are public as an [EX001 technical snapshot Scene](scenes/sim/ex001-tower-65/1.0.0/SCENE.en.md). Executable 65 and 85 kinematics, localization, alignment, geometry and pouring sources are organized as experimental Skill versions. See the [Skill index](library/skills.en.md) for entrypoints, provenance and validation limits.
 
 Use a new version within an existing technical route and a new Skill ID for a distinct route. Use a fork for independent studies. Maintainers review pull requests and update recommendations while preserving published versions.

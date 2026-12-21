@@ -1,0 +1,63 @@
+schema: 1
+note: Observed local execution environments and required external platforms. A requirement is not a redistribution license.
+profiles:
+  offline-replay:
+    status: verified
+    python: "3.12.7"
+    os: windows
+    packages:
+      numpy: "1.26.4"
+      mujoco: "4.0.1"
+    evidence: skills/sim/ex001-tower-real2sim-replay/0.1.0/evidence/validation.json
+  offline-compute:
+    status: partially-available
+    python: "3.12.7"
+    os: windows
+    packages:
+      numpy: "1.26.4"
+      scipy: "1.13.1"
+      pillow: "10.4.0"
+    missing:
+      opencv-python: required by ray-pose-estimation and image-processing sources
+    note: Import and small calculations passed for selected packages; full original tasks were not rerun.
+  isaac-sim-lab:
+    status: external-not-verified
+    python: "3.11"
+    platform: linux-x86_64
+    observed_source_constraints:
+      isaaclab: "2.3.2.post1"
+      isaacsim: "5.1.0"
+      torch: "2.7.0"
+      torchvision: "0.22.0"
+      cuda: "12.8"
+    current_audit_environment:
+      torch: not-installed
+      isaaclab: not-installed
+      isaacsim: not-installed
+    note: Constraints come from upstream project configuration; they were not installed or executed in this audit.
+  robodojo-worker:
+    status: external-not-verified
+    runtime: original RoboDojo worker runtime
+    dependencies:
+      - original SharedSkills and scene geometry
+      - original action/runtime bindings
+      - per-task prior or historical data where declared
+    note: Host runtime and all transitive dependencies are not bundled; migrated tasks are experimental source snapshots.
+  x2robot-ex001:
+    status: external-not-verified
+    hardware:
+      robot_series: EX001
+      gripper: G
+      audited_entities: [65, 85]
+    sdk:
+      distribution: vendor package not included in repository
+      observed_run_metadata_version: "1.0.9"
+    requirements:
+      - approved vendor SDK installation
+      - live device identity readback
+      - exclusive session and current protection checks
+      - original calibration and current scene configuration
+    current_audit_environment:
+      robot_connected: false
+      motion_commanded: false
+    note: Source snapshots are preserved, but the vendor SDK binary is not redistributed by this audit.
