@@ -6,7 +6,7 @@
 
 面向机器人研究与工程开发的可执行技能共享基石。
 
-[English](README.en.md) · [能力库](library/README.md) · [研发 SOP](docs/SOP.md) · [参与贡献](CONTRIBUTING.md)
+[在线站点](https://leftseinem.github.io/CapSule/) · [English](README.en.md) · [能力库](library/README.md) · [研发 SOP](docs/SOP.md) · [参与贡献](CONTRIBUTING.md)
 
 [![CapSule 研发闭环](docs/figures/sop-zh.png)](docs/SOP.md)
 
