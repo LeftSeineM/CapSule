@@ -46,6 +46,15 @@
       "manifest": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/skill.yaml"
     },
     {
+      "id": "ex00185-desktop-scan-toolkit",
+      "environment": "real",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest": "../skills/real/ex00185-desktop-scan-toolkit/0.1.0/skill.yaml"
+    },
+    {
       "id": "ex00185-offline-visual-servo-assessment",
       "environment": "real",
       "level": "L1",
@@ -62,6 +71,15 @@
       "status": "experimental",
       "runtime_verified": false,
       "manifest": "../skills/sim/ex00185-particle-pour-audit/0.1.0/skill.yaml"
+    },
+    {
+      "id": "ex00185-particle-pour-baseline",
+      "environment": "real",
+      "level": "L3",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest": "../skills/real/ex00185-particle-pour-baseline/0.1.0/skill.yaml"
     },
     {
       "id": "grasp-geometric",
@@ -135,6 +153,33 @@
       "manifest": "../skills/shared/ray-pose-estimation/0.1.0/skill.yaml"
     },
     {
+      "id": "robodojo-bottles",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest": "../skills/sim/robodojo-bottles/0.1.0/skill.yaml"
+    },
+    {
+      "id": "robodojo-bowls",
+      "environment": "sim",
+      "level": "L3",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest": "../skills/sim/robodojo-bowls/0.1.0/skill.yaml"
+    },
+    {
+      "id": "robodojo-egg",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest": "../skills/sim/robodojo-egg/0.1.0/skill.yaml"
+    },
+    {
       "id": "robodojo-fold",
       "environment": "sim",
       "level": "L3",
@@ -151,6 +196,33 @@
       "status": "experimental",
       "runtime_verified": false,
       "manifest": "../skills/sim/robodojo-liquid/0.1.0/skill.yaml"
+    },
+    {
+      "id": "robodojo-mahjong",
+      "environment": "sim",
+      "level": "L3",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest": "../skills/sim/robodojo-mahjong/0.1.0/skill.yaml"
+    },
+    {
+      "id": "robodojo-toast",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest": "../skills/sim/robodojo-toast/0.1.0/skill.yaml"
+    },
+    {
+      "id": "robodojo-tower",
+      "environment": "sim",
+      "level": "L3",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest": "../skills/sim/robodojo-tower/0.1.0/skill.yaml"
     },
     {
       "id": "slow-pour-pacing",

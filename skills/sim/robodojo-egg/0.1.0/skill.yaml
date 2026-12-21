@@ -1,0 +1,28 @@
+id: robodojo-egg
+version: 0.1.0
+level: L2
+environment: sim
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:NativePlacementMotion
+description: "Native placement motion and planning source for the original egg scenario."
+platforms: []
+inputs: []
+preconditions:
+  - original runtime and dependencies declared in SKILL.md
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - source preserved with route and version
+limitations:
+  - "Host dependencies are not completely bundled."
+evidence:
+  - evidence/validation.json
+source:
+  origin: "upstream worker_skills/egg"
+  source_commit: null
+  source_sha256: null

@@ -1,0 +1,19 @@
+{
+  "status": "experimental",
+  "runtime_verified": false,
+  "source_files_sha256": {
+    "approach_geometry.py": "9a2ec2d52f9341d32f4e485addd1c2eba5c5b78b0b9efb29517e5d2eefaff398",
+    "bounded_release.py": "dc933619daa007f62b83603ae92c923d8739a3f9b10d20a2ba66b2849b875843",
+    "skill.py": "ee056630c03cf81400a5f16a859b194a27271a4512e4b0fc81a1a7146e416e52",
+    "case_selection.py": "7bd5a1e1807606e93e1ac1a697d569c63f73f10f34a3bffa4b1937593b8b2075",
+    "contact_observer.py": "414c2fbbda92206afc99011222fa62533ceb3e201026dd349e6db11d360b3d76",
+    "native_adapter.py": "0110c444ff77b9f642c988a440689233c3055a047992450bebcdb946e3e11a2d",
+    "order_selector.py": "ac81f8f7c9f71850411c6eeb4690b8dccd17cdc0797f5f2943885a0972e3a57a",
+    "relocation_geometry.py": "ddd08409b13082653325a2d0126e7ea32c4b0d9deeb61906c687d74082698f4f",
+    "rim_frames.py": "01bad9f073245a283e1be215795384f601e26704c749eabab29dca2044c6fd4e",
+    "shared_skills.py": "6cde29e3cb6c2b2b8d9f89768bf165c6c00552120daefbd3ff4ad92e0bc77934",
+    "table_lift_evidence.py": "0e646af50e373773cf4d1979b37156fa437b2577c69596b554e3b8d4d765f3b2",
+    "trajectory_pregrasp.py": "5a2a3a0bc91b32f56c870f12759ce83360069d2b1965b90ea55936225c0861ab"
+  },
+  "checked": "syntax parsed; original runtime not rerun; no hardware connected"
+}

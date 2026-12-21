@@ -1,0 +1,8 @@
+{
+  "status": "experimental",
+  "runtime_verified": false,
+  "source_files_sha256": {
+    "skill.py": "96e63ff60fb7e11dd50eeeec4e6110a58ab337d0ac345756dfee936981a42ae0"
+  },
+  "checked": "syntax parsed; original runtime not rerun; no hardware connected"
+}

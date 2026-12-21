@@ -1,0 +1,28 @@
+id: robodojo-bottles
+version: 0.1.0
+level: L2
+environment: sim
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:acquire
+description: "Simulation bottle pickup, handover, carry and placement sources for the declared original scenario."
+platforms: []
+inputs: []
+preconditions:
+  - original runtime and dependencies declared in SKILL.md
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - source preserved with route and version
+limitations:
+  - "Host runtime and historical reference data are required."
+evidence:
+  - evidence/validation.json
+source:
+  origin: "upstream worker_skills/bottles"
+  source_commit: null
+  source_sha256: null

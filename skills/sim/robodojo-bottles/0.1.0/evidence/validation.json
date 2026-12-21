@@ -1,0 +1,10 @@
+{
+  "status": "experimental",
+  "runtime_verified": false,
+  "source_files_sha256": {
+    "full_remaining_v005.py": "4e510cada55a7ff8b94f6a3a8fbdc723e2ca4f8df31f07f61eca896ae40543e8",
+    "r2s0l20_original_white_transfer.py": "8fae8532da9aaed71c94e5df3423e85ec7bb4abd4fea09ee97d51862fae6d9d1",
+    "skill.py": "1940f7589770572b0017393808152cea043189a12093ed2c1e725da062801e8d"
+  },
+  "checked": "syntax parsed; original runtime not rerun; no hardware connected"
+}

@@ -1,0 +1,28 @@
+id: ex00185-particle-pour-baseline
+version: 0.1.0
+level: L3
+environment: real
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:tilt_pose
+description: "Real-world EX001 85 particle-pour sources covering tilt/IK inspection, descend planning and timeline rendering. Network and credential helpers are filtered out."
+platforms: []
+inputs: []
+preconditions:
+  - original runtime and dependencies declared in SKILL.md
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - source preserved with route and version
+limitations:
+  - "Source snapshot only; hardware was not re-executed and claims keep the original evidence bounds."
+evidence:
+  - evidence/validation.json
+source:
+  origin: "85 real particle pour archive; filtered source"
+  source_commit: null
+  source_sha256: null

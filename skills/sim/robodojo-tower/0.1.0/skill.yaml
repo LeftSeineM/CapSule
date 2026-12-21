@@ -1,0 +1,28 @@
+id: robodojo-tower
+version: 0.1.0
+level: L3
+environment: sim
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:place_board_bimanual
+description: "Simulation tower route preserving pickup, carry, support release, withdrawal, paired motion, planner and contract modules."
+platforms: []
+inputs: []
+preconditions:
+  - original runtime and dependencies declared in SKILL.md
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - source preserved with route and version
+limitations:
+  - "Host runtime and model inputs are required; not standalone runnable."
+evidence:
+  - evidence/validation.json
+source:
+  origin: "upstream tower_cap"
+  source_commit: null
+  source_sha256: null

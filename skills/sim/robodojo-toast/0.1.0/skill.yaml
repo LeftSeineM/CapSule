@@ -1,0 +1,28 @@
+id: robodojo-toast
+version: 0.1.0
+level: L2
+environment: sim
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:execute_replay
+description: "Screened trajectory validation and execution source for the original toast task."
+platforms: []
+inputs: []
+preconditions:
+  - original runtime and dependencies declared in SKILL.md
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - source preserved with route and version
+limitations:
+  - "Requires previously screened trajectories and original executor."
+evidence:
+  - evidence/validation.json
+source:
+  origin: "upstream worker_skills/toast"
+  source_commit: null
+  source_sha256: null

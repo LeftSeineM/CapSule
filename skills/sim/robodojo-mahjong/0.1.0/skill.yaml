@@ -1,0 +1,28 @@
+id: robodojo-mahjong
+version: 0.1.0
+level: L3
+environment: sim
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:expert
+description: "Simulation mahjong route preserving push, pickup, handover, placement, continuity and frozen prior data."
+platforms: []
+inputs: []
+preconditions:
+  - original runtime and dependencies declared in SKILL.md
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - source preserved with route and version
+limitations:
+  - "Frozen priors and manifest must match the original release."
+evidence:
+  - evidence/validation.json
+source:
+  origin: "upstream mahjong_cap"
+  source_commit: null
+  source_sha256: null

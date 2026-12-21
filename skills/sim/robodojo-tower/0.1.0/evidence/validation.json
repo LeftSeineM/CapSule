@@ -1,0 +1,30 @@
+{
+  "status": "experimental",
+  "runtime_verified": false,
+  "source_files_sha256": {
+    "__init__.py": "e9ccead1eba3e92b2a99c3de9e6bc40eff96b32982449e23e88413b65fa286ec",
+    "entry_state.py": "2aabfbbc84980a28eccad5f240fe8b6efc4230068792dc717dd524205df6ce06",
+    "feedback_target.py": "fdc9e374b278752578bc6fb1b02f1c5b74adc80a760ca893c8925fab9d8e71de",
+    "feedback_transport.py": "03f76ad42a4dd11c8b8958d5fb2226a6b8c1b826d916e3ca7a478a7e58f61662",
+    "finish_primitives.py": "c70fb832637b05cf8acd128df9ecb873c73bac848128d72447a22d518e643e1f",
+    "future_pickup.py": "06c2d8cd7012711eb9c6524f5582a1236a4d0e5d219086c06118e7f7db835143",
+    "grasp_diagnostic.py": "22b8a20cd79d9bf32669996f63f93b605f45c3f6e1413213a4e2b75adb5782c5",
+    "legal_joint_representative.py": "f5fcc55a9c50672b473449cc05ba7043bfbcd3b71bc8511045002641517dd770",
+    "measured_geometry.py": "70988202a8a9fda8a747b3fbd21d83d2c57a01cfa76aa817381d6a81ff63ffd5",
+    "motion.py": "65c6141bbe061a2ee5aa9503b45bc44097708cc88bd36790384abac9537c1d7b",
+    "multisolution.py": "03e54939de644224dd67b38017559cef4aa7f960ae0ae825bce3b635f762827e",
+    "pair_control.py": "8caa81b61a1833cbd6d6b68e5aec17dd193e4ea497df1db8549e7c1a7f2c6a8f",
+    "paired_motion.py": "5af6dfece5fa48f9d95b06a9b28599bdf9ddc7ec251ff86daa5b370683387962",
+    "planner.py": "8c1b195219be71104defa7aee4679f808a42da9a2fcc3fbd23156aee64979bce",
+    "preflight_model.py": "86d830bafa5789847bc810e226230f5680d69fcc1bf0d0261c883089406a0c9e",
+    "rightmost_target.py": "dee6764389a8e79483dc365e56da5e4d41a32558249c49b091e5cf29b70070e8",
+    "scene_adapter.py": "09ac1b4ef70e6263ac9542f5ab89f6a78781b9a4a9862c623f7a4280b84e8379",
+    "self_clearance.py": "d50d33cd6aa891540d8ccae10ac93896e87028fe742cf7a99e5119d038504b71",
+    "skill_contract.py": "24dece8b51dacd29b6ac40ee6be22b521953a44820c399eeca570e9b93dedb85",
+    "skill.py": "0ce70a01471260fff38949bf99b9b0e6d10bdc33fbbf343d64fb92a0bb88844b",
+    "style.py": "949729652f9665344620d9085c478df02f96c540750a39e1314330a5a0438ac7",
+    "support_release.py": "1b6b142574afaec2c6de64cfcde3369db4f1a28fd9282a6f52ef60b1063d3b9b",
+    "tower_strategy.py": "6fc37079d64978ebf038f32e000d73dd42c77177529f0267b02a76c20cbf1064"
+  },
+  "checked": "syntax parsed; original runtime not rerun; no hardware connected"
+}

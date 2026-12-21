@@ -1,0 +1,28 @@
+id: robodojo-bowls
+version: 0.1.0
+level: L3
+environment: sim
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:BowlsExpert
+description: "Simulation bowl-stacking route preserving approach, rim frames, ordering, release and native-adapter sources."
+platforms: []
+inputs: []
+preconditions:
+  - original runtime and dependencies declared in SKILL.md
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - source preserved with route and version
+limitations:
+  - "Host runtime is required; not standalone runnable."
+evidence:
+  - evidence/validation.json
+source:
+  origin: "upstream worker_skills/bowls"
+  source_commit: null
+  source_sha256: null

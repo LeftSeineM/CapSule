@@ -1,0 +1,28 @@
+id: ex00185-desktop-scan-toolkit
+version: 0.1.0
+level: L2
+environment: real
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:run_approach
+description: "EX001 85 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out."
+platforms: []
+inputs: []
+preconditions:
+  - original runtime and dependencies declared in SKILL.md
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - source preserved with route and version
+limitations:
+  - "Some helpers are excluded; the remaining snapshot is not independently runnable and never commands a device here."
+evidence:
+  - evidence/validation.json
+source:
+  origin: "85 desktop scan archive; filtered source"
+  source_commit: null
+  source_sha256: null
