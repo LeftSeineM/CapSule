@@ -1,0 +1,8 @@
+{
+  "status": "verified",
+  "mode": "offline",
+  "case": "target [330,232], gripper [320,240], image [640,480]",
+  "expected_error_norm_px": 12.806248474865697,
+  "source": "local visual-servo assessment example",
+  "motion_submitted": false
+}

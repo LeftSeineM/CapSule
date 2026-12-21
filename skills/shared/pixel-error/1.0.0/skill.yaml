@@ -1,0 +1,33 @@
+id: pixel-error
+version: 1.0.0
+level: L0
+environment: shared
+status: verified
+entrypoint: skill.py:run
+description: Compute image-space error between a target and gripper center.
+platforms: []
+inputs:
+  - target_center_px
+  - gripper_center_px
+  - image_size
+preconditions:
+  - image coordinates are in the same image
+postconditions:
+  - image-space error is returned
+dependencies: []
+coverage:
+  verified:
+    - offline numeric calculation
+  untested:
+    - camera calibration
+    - robot motion conversion
+strengths:
+  - no robotics runtime required
+limitations:
+  - does not estimate depth or issue motion
+evidence:
+  - evidence/validation.json
+source:
+  origin: local visual-servo assessment example
+  source_commit: null
+  source_sha256: null

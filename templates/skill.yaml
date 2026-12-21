@@ -1,0 +1,22 @@
+id: example-skill
+version: 1.0.0
+level: L1
+environment: sim
+status: experimental
+entrypoint: skill.py:run
+description: Short description of the capability.
+platforms: []
+inputs: []
+preconditions: []
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested: []
+strengths: []
+limitations: []
+evidence: []
+source:
+  origin: ""
+  source_commit: null
+  source_sha256: null
