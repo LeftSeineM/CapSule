@@ -1,9 +1,19 @@
-# Scene Index
+# Scene 场景资产
 
-A Scene is a reusable operating context. It can be simulation or real-world. The robot and gripper profile is shared when the physical configuration is the same. Separate entities are recorded only when their hardware, calibration, or behavior differs.
+中文版本。English version: [README.en.md](README.en.md)。
 
-| Scene ID | Environment | Purpose | Status |
-| --- | --- | --- | --- |
-| desktop-pouring-85-sim | sim | Reconstructed desktop, bottle, bowl, particles, robot, and initial state | verified |
-| desktop-pouring-85-real | real | EX001 desktop arrangement, calibration notes, and observation evidence | partial |
-| pen-holder-85-real | real | Pen and holder arrangement with visual alignment evidence | verified |
+Scene 为 Skill 提供可复用的环境上下文，可以是仿真场景，也可以是真实工作台。
+
+## Scene 内容
+
+仿真 Scene 可以包含机器人模型与关节定义、夹爪、桌面和背景、动态物体、碰撞与物理参数、相机内外参、初始状态、任务布局、构建脚本、回放脚本及验证记录。
+
+真机 Scene 可以记录工作台布置、机器人型号与夹爪、相机、标定、初始状态、安全与重置流程及证据。
+
+## 65 号仿真场景
+
+本地已经保存 EX001 双臂、G 型夹爪、桌面、积木、标定、Isaac Sim 场景脚本、Real2Sim 复现包与回放材料。目前正在整理为独立、可核验的 Scene 条目，详细盘点见 [EX001 仿真资产清单](../docs/assets/ex001-65-simulation.md)。
+
+## 管理原则
+
+Scene 独立版本化。Skill 通过 Scene ID 与版本声明运行条件。公开目录只标记经过核验的内容；未迁入的资产保留清单与来源说明。

@@ -12,13 +12,14 @@
     {"id": "pour-particles", "environment": "sim", "level": "L3", "recommended_version": null, "status": "migration-target"}
   ],
   "scenes": [
-    {"id": "desktop-pouring-85-sim", "environment": "sim", "status": "verified", "entry": "../scenes/README.md"},
-    {"id": "desktop-pouring-85-real", "environment": "real", "status": "partial", "entry": "../scenes/README.md"},
-    {"id": "pen-holder-85-real", "environment": "real", "status": "verified", "entry": "../scenes/README.md"}
+    {"id": "ex001-tower-65-sim", "environment": "sim", "status": "internal-asset-inventory", "published": false, "entry": "../docs/assets/ex001-65-simulation.md"},
+    {"id": "desktop-pouring-85-sim", "environment": "sim", "status": "migration-target", "entry": "../scenes/README.md"},
+    {"id": "desktop-pouring-85-real", "environment": "real", "status": "migration-target", "entry": "../scenes/README.md"},
+    {"id": "pen-holder-85-real", "environment": "real", "status": "migration-target", "entry": "../scenes/README.md"}
   ],
   "experience": [
-    {"id": "pouring-sim-to-real", "status": "partial", "entry": "../experience/README.md"},
-    {"id": "wrist-visual-alignment", "status": "experimental", "entry": "../experience/README.md"},
-    {"id": "pen-holder-placement", "status": "verified", "entry": "../experience/README.md"}
+    {"id": "pouring-sim-to-real", "status": "migration-target", "entry": "../experience/README.md"},
+    {"id": "wrist-visual-alignment", "status": "migration-target", "entry": "../experience/README.md"},
+    {"id": "pen-holder-placement", "status": "migration-target", "entry": "../experience/README.md"}
   ]
 }

@@ -1,29 +1,31 @@
-# Skill name
+# 技能名称
 
-## Purpose
+中文模板。English template: [SKILL.en.md](SKILL.en.md)。
 
-State the local goal this Skill completes.
+## 用途
 
-## Entry
+说明这个 Skill 完成的局部目标及其封装范围。
 
-State the module and callable entrypoint.
+## 调用入口
 
-## Inputs and preconditions
+标明模块、函数或命令入口及运行环境。
 
-Describe parameters, units, reference frames, observation requirements, and required state.
+## 输入与进入条件
 
-## Outputs and postconditions
+说明参数、单位、参考系、观测要求与调用前状态。
 
-Describe the observable result, measured state, and failure output.
+## 输出与退出条件
 
-## Dependencies
+说明可观测结果、实际状态、完成判据和失败反馈。
 
-List exact Skill IDs and versions used by this version.
+## 依赖
 
-## Coverage
+列出此版本使用的 Skill ID 与精确版本。
 
-List verified cases, untested cases, limitations, and evidence links.
+## 验证范围
 
-## Example
+列出已验证案例、未验证情况、限制与证据链接。
 
-Provide the smallest runnable example for the declared environment.
+## 示例
+
+提供在声明环境中可以运行的最小示例。

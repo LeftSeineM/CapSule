@@ -1,9 +1,9 @@
-# CapSule notices
+# CapSule 来源与致谢
 
-中文版本。English version is [NOTICE.en.md](NOTICE.en.md).
+中文版本。English version: [NOTICE.en.md](NOTICE.en.md)。
 
-CapSule is a public repository maintained by the efc-robot organization.
+CapSule 由 efc-robot 组织公开维护。
 
-Table-1000 is acknowledged as an upstream reference for early simulation assets, task scripts, and skill iteration. Reused third-party material keeps its original license and attribution. Each migrated asset must record its source and license before publication.
+早期仿真资产、任务脚本和技能迭代方法参考了 Table-1000 项目。复用第三方内容时保留原始来源、署名与许可。每项迁入资产都应在清单中记录来源与许可。
 
-Experiments and evidence may be incomplete. Read the linked evidence and declared coverage before treating a Skill or Scene as verified.
+仓库中的实验与证据可能处于不同完善阶段。使用 Skill 或 Scene 之前，请阅读对应验证记录和适用范围。

@@ -1,73 +1,62 @@
-# CapSule Architecture
+# CapSule 系统架构
 
-中文版本。English version is [ARCHITECTURE.en.md](ARCHITECTURE.en.md).
+中文版本。English version: [ARCHITECTURE.en.md](ARCHITECTURE.en.md)。
 
-## Purpose
+## 定位
 
-CapSule is a shared foundation for executable robot skills used in laboratory research and engineering. Its first responsibility is to make skills discoverable, callable, composable, versioned, and supported by evidence.
+CapSule 是面向机器人研究的可执行技能共享基石。它把能力组织成可检索、可调用、可组合、可验证和可追溯的资产，使研究者与 AI Agent 能在已有成果上继续工作。
 
-## Three asset families
+## 三类基础资产
 
-### Skill
+**Skill 是唯一的可执行资产。** 完整任务脚本、组合技能、局部技能和底层原语都按 Skill 管理。每个版本包含实现、清单、使用说明、示例与证据入口。
 
-Every executable script belongs to Skill. A high-level task script is a Skill with a higher level. A low-level sensor or motion script is also a Skill with a lower level.
+**Scene 提供环境与资产。** 仿真 Scene 可以包含机器人建模、夹爪、桌面、物体、几何与物理参数、相机、初态和场景构建脚本。真机 Scene 记录工作台、标定、设备配置和观测条件。Scene 与 Skill 分别版本化，通过 ID 和版本关联。
 
-A Skill version contains its implementation, manifest, usage guide, examples, and evidence links.
+**Experience 保存知识。** Markdown 记录观察、决策、失败原因、迁移方法、适用边界与证据链接。
 
-### Scene
-
-A Scene gives a Skill its operating context. A simulation Scene may include geometry, physics, robot configuration, initial states, and camera definitions. A real-world Scene may include workspace layout, calibration, device profile, object references, and observation evidence.
-
-### Experience
-
-Experience is Markdown knowledge connected to Skills and Scenes. It captures what happened, why a decision was made, how a transfer was adapted, and where the evidence ends.
-
-## Simulation and real-world branches
+## 仿真与真机分别建设
 
 ```text
-Skill
-├── sim/
-│   ├── low-level and planning skills
-│   └── task skills
-├── real/
-│   ├── sensing and device skills
-│   └── task skills
-└── shared/
-    ├── offline geometry
-    ├── data processing
-    └── validated utilities
+CapSule
+├── skills/
+│   ├── sim/
+│   ├── real/
+│   └── shared/
+├── scenes/
+│   ├── sim/
+│   ├── real/
+│   └── shared/
+└── experience/
 ```
 
-Simulation and real-world branches may describe the same task with different implementations and different granularity. Experience links related branches. Table-1000 is an upstream reference for early simulation assets and methods, with source and license information recorded when reused.
+仿真与真机分别维护实现和证据，可以针对同一任务采用不同粒度。早期仿真资产与方法参考了 Table-1000。正在整理的 65 号 Isaac Sim 搭塔资产见 [EX001 仿真资产清单](assets/ex001-65-simulation.md)。
 
-## Levels and skill trees
+## 分层技能与调用树
 
-CapSule uses L0 through L4 as a common vocabulary.
+CapSule 使用 L0–L4 描述封装范围。
 
 ```text
-L4 system or multi-task skill
-└── L3 task skill
-    ├── L2 composed skill
-    │   ├── L1 local skill
-    │   │   └── L0 primitive skill
-    │   └── L1 local skill
-    └── L2 composed skill
+L4  系统级或多任务技能
+└── L3  任务技能
+    ├── L2  组合技能
+    │   ├── L1  局部技能
+    │   │   └── L0  原语技能
+    │   └── L1  局部技能
+    └── L2  组合技能
 ```
 
-The tree is a call plan, not a required shape for every task. A task can call a L0 skill directly for one stage and a L2 or L3 skill for another stage. A finer boundary is useful when new observations change the next decision. A coarser boundary is useful when a continuous operation has one stable goal and one shared acceptance check.
+调用树是任务脚本的调用计划，不是所有任务必须遵守的固定形状。新观测会改变下一步决策时，适合设置更细的边界。连续操作有稳定目标和统一验收时，适合保持更完整的技能封装。
 
-Each node records entry conditions, inputs and reference frames, observation source, action interface, postconditions, failure state, dependency versions, and verification coverage.
+每个节点记录进入条件、输入与参考系、观测来源、动作接口、完成条件、失败状态、依赖版本和验证范围。
 
-## Capability selection
+## Agent 如何选择能力
 
-An Agent searches by goal, environment, platform, sensor, object, level, status, and tags. It opens the linked manifest and SKILL.md, checks entry conditions against the current scene, checks coverage and evidence, chooses the recommended version when conditions match, and records selected Skill IDs and versions in the parent Skill.
+Agent 按目标、环境、平台、传感器、对象、层级、状态和标签检索 Library。然后打开清单与使用说明，核对当前 Scene 和状态，检查覆盖范围与证据，在条件匹配时选择推荐版本，并在上层 Skill 中锁定具体版本。
 
-A selection report may be applicable, adaptation_required, inapplicable, or unknown. The report reflects declared conditions and evidence. Runtime state still requires an actual observation check.
+目录可以给出 `applicable`、`adaptation_required`、`inapplicable` 或 `unknown`。这些判断依据声明的条件和证据，实际运行前仍需读取现场状态。
 
-## Version and Fork model
+## 版本、Fork 与公开边界
 
-A published Skill, Scene, or Experience version is immutable. Updates create a new version directory. Forks support independent research, robot-specific development, and long-running experiments. A reusable result returns through a pull request.
+已发布版本不可覆盖，更新通过新版本完成。独立研究、不同设备路线和长期实验可以在 Fork 中开展，有复用价值的成果经 PR 回到主仓库。
 
-## Public boundary
-
-The repository is public. Commit public code, documentation, reusable examples, evidence summaries, and accessible resource links. Keep secrets, private network details, credentials, raw private logs, and unlicensed third-party assets outside the repository.
+公开仓库保存公共代码、文档、示例、证据摘要和可访问的资源索引。凭据、内部地址、私有日志和未获许可的第三方资产保存在公开范围之外。

@@ -1,0 +1,43 @@
+# CapSule 公开资产与底层脚本审查 · Asset and Code Audit
+
+审查对象是 CapSule 独立仓库及其已定位的内部材料。本记录只包含公开可描述的类别、数量和状态，不包含个人姓名、凭据、内网地址、设备序列号或内部作业标识。
+
+This is an audit of the independent CapSule repository and located internal material. It records public categories, counts and release status without personal details, credentials, private addresses, device serials or internal job identifiers.
+
+## 已进入公开仓库 · Published in CapSule
+
+| 类别 / Type | 内容 / Contents | 状态 / Status |
+| --- | --- | --- |
+| 文档 / Documentation | 中英文入口、架构、SOP、Library、开发规范、模板 | 已校对并推送标记 / reviewed for publication |
+| SOP 图稿 / SOP artwork | 中英文 PNG 与 SVG | 已进入 `/docs/figures` 和 `/docs/site/assets` |
+| 官网 / Static site | 单文件 HTML、内容数据、风格与交互 | 位于 `docs/site/` |
+| 演示录像 / Showcase videos | 5 段仿真展示、4 段笔入笔筒、3 段搭塔展示与过程、仿真及真机颗粒倾倒 | 13 个文件，Git LFS；演示与逐例评测分开 |
+| 可运行 Skill / Runnable Skill | `pixel-error@1.0.0` 及离线验证 | 已运行验证 |
+| 目录接口 / Catalog | 机器可读 Skill、Scene、Experience 状态 | 待迁移条目与已迁入条目分开 |
+| 场景来源 / Scene provenance | EX001 65 号仿真资产清单与复现包核验摘要 | 已登记；二进制资产未发布 |
+
+## 已定位但未直接公开的内部材料 · Located, withheld from raw publication
+
+| 材料 / Material | 已核验范围 / Audited scope | 决策 / Decision |
+| --- | --- | --- |
+| EX001 65 号仿真模型与场景 | URDF/USD、机器人关节与驱动配置、标定、桌面与积木、相机、轨迹和 Isaac Sim 重放 | 含第三方模型和内部元数据，先发布清单；脱敏与许可确认后迁入 Scene |
+| EX001 早期 MuJoCo 与 Real2Sim 回放 | 场景 XML、三组回放、观测、控制脚本和检验摘要 | 公开脱敏前后作为科研证据，不能标成通用 Runtime |
+| Table-1000 资产源码 | 内部树中定位到 90 个 object 资产目录、2 个机器人配置、7 个编号场景及一个桌面颗粒场景 | 属上游来源，按原许可与来源引用；不整体复制到 CapSule 核心 |
+| 动作与恢复库 | 82 个符号、24 个源码文件、23 项校验；含通用动作、搭塔、叠衣、倒液、叠碗、瓶子、鸡蛋、吐司 | 依赖上游上下文和运行时，保持参考库；可移植部分逐项封装并测试 |
+| 多版历史底层脚本 | 历史变体索引覆盖 1,003 个不同文件摘要，本地对照只找到少量原件 | 不从索引反推或伪造源码；找到原件、清理依赖并验证后再迁入 |
+| 真机搭塔与标定 | 大量事件、图像、轨迹、标定、设备接入、规划与控制脚本 | 仅公开脱敏展示和摘要；设备接口、现场参数及特权控制不直接公开 |
+| 真实实验原始录像与轨迹 | 笔入笔筒、颗粒倾倒、搭塔、扫描和标定等 | 只发布已审核片段与 LFS 资源；大型原始证据保留在受控归档 |
+
+## 底层脚本检查结论 · Code findings
+
+1. 当前公开仓库可执行的 Skill 只有 `pixel-error@1.0.0`。这是明确的功能现状，其他表格中的设计示例不应当作已实现命令。
+2. 内部仿真和真机脚本种类完整，但很多依赖特定运行时、配置文件、标定、设备控制会话或现场历史数据，不能原样复制成独立包。
+3. 原始 65 号资产包中的文档和部分资源包含内部计算信息、历史路径或作者元数据；需要生成公开版而非直接发布原件。
+4. 第三方机器人 USD、URDF、网格、上游 Table-1000 场景与目录继续保留各自许可。公开站点和仓库的许可声明不改变这些条款。
+5. 对尚未验证的控制器、真机命令和接触操作，不发布为默认可执行 Skill；可以先保存说明、来源和受限版本标识。
+
+## 后续准入条件 · Admission rules
+
+一个底层脚本进入公开可调用 Skill 之前，应核对依赖、接口、输入输出、状态与错误处理，删除内部路径和设备私有信息，记录来源与许可，提供最小离线示例或明确的运行前置条件，并完成相应验证。脱离原运行时后未验证的实现可以保留为来源说明，但不标成已验证。
+
+一个 Scene 发布之前，应分别记录机器人模型、夹爪、物体、材质、物理、相机、标定、初态、入口和许可以及对应验证。模型能打开与 Task 能完成是不同结论。

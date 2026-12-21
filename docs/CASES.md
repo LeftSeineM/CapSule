@@ -1,14 +1,18 @@
-# 研究案例 · Research cases
+# 研究案例与媒体索引
 
-| 环境 / Environment | 案例 / Case | 范围 / Scope |
+中文版本。English version: [CASES.en.md](CASES.en.md)。
+
+| 环境 | 案例 | 当前范围 |
 | --- | --- | --- |
-| 仿真 / Sim | 叠衣、搭塔、麻将 / Folding, stacking, mahjong | 接管恢复展示 / Takeover and recovery clips |
-| 仿真 / Sim | 烤吐司 / Toast | 开发演示 / Development demo |
-| 仿真 / Sim | 控流倾倒 / Controlled pouring | 成功后缀 / Successful suffix |
-| 真机 / Real | 笔入笔筒 / Pen placement | 复用观测、纠偏和抓放 / Reuse of observation, correction and pick-and-place |
-| 真机 / Real | 搭塔 / Tower stacking | 分阶段研发记录，包含现场协助 / Staged development with human assistance |
-| 仿真与真机 / Sim and real | 颗粒倾倒 / Granular pouring | 仿真与真机基线配对，完整真机效果待验证 / Paired development runs, full hardware validation pending |
+| 仿真 | 叠衣、搭塔、麻将 | 接管恢复展示片段 |
+| 仿真 | 烤吐司 | 开发演示 |
+| 仿真 | 控流倾倒 | 成功后缀片段 |
+| 真机 | 笔入笔筒 | 复用观测、纠偏与抓放能力，包含目标定位和局部调整 |
+| 真机 | 搭塔 | 早期分阶段研发记录，包含现场协助、调整与恢复 |
+| 仿真与真机 | 颗粒倾倒 | 仿真开发与真机基线配对，完整真机效果待进一步验证 |
 
-案例录像按公开素材审核状态接入官网。宣传片段与逐例评测记录分别登记。
+## 65 号仿真与 Real2Sim 材料
 
-The website links media cleared for public release. Showcase clips are tracked separately from per-case evaluation evidence.
+本地已有 EX001 双臂与 G 型夹爪模型、桌面与积木场景、运动学与轨迹、标定、Isaac Sim 重放以及 Real2Sim 对照材料。具体见 [EX001 仿真资产清单](assets/ex001-65-simulation.md)。
+
+官网展示的录像与逐例评测数据分别管理。展示片段用于说明研发工作，不自动作为某项 Skill 已达到指定成功率的评测证据。

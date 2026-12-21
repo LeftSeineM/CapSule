@@ -1,25 +1,25 @@
 # pixel-error 1.0.0
 
-## Purpose
+## 用途
 
-Compute target-to-gripper error in image coordinates for an offline visual-servo assessment.
+在离线视觉评估中计算目标相对于夹爪的图像误差。
 
-## Entry
+## 调用入口
 
-Use skill.py:run.
+使用 `skill.py:run`。
 
-## Inputs and preconditions
+## 输入与进入条件
 
-Provide target_center_px and gripper_center_px in the same image coordinate system. image_size is width and height.
+提供同一图像坐标系下的 `target_center_px`、`gripper_center_px`，以及图像宽高 `image_size`。
 
-## Outputs and postconditions
+## 输出与退出条件
 
-Returns horizontal, vertical, Euclidean, and normalized image errors. It does not emit a robot command and does not establish a camera-to-robot transform.
+返回水平、垂直、欧氏距离和归一化图像误差。该 Skill 不发送机器人指令，也不建立相机到机器人的坐标变换。
 
-## Coverage
+## 验证范围
 
-The numeric calculation is verified offline. Calibration, depth conversion, and real robot motion remain untested.
+数值计算已经离线验证。相机标定、深度转换和真机运动闭环尚未验证。
 
-## Example
+## 示例
 
-Run example.py with Python 3.
+使用 Python 3 运行 `example.py`。

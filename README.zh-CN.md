@@ -10,6 +10,8 @@ CapSule 让实验室成员及其 AI Agent 能够检索、调用、组合、验�
 
 英文首页见 [English README](README.en.md)。仓库入口页仍可从 [README.md](README.md) 进入。
 
+65 号仿真相关材料见 [EX001 仿真资产清单](docs/assets/ex001-65-simulation.md)，公开状态与后续迁移条件已单独列明。
+
 ## 快速入口
 
 | 需求 | 入口 |

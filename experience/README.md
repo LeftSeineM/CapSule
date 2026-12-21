@@ -1,11 +1,18 @@
-# Experience Index
+# Experience 经验库
 
-Experience is Markdown knowledge connected to specific Skill and Scene versions.
+中文版本。English version: [README.en.md](README.en.md)。
 
-| Experience ID | Scope | Linked assets | Status |
-| --- | --- | --- | --- |
-| pouring-sim-to-real | Sim-to-real adaptation of grasp, transfer, direction, and release checks | pouring Skills and desktop-pouring Scenes | partial |
-| wrist-visual-alignment | Local image error and calibration limits | observe-wrist, pixel-error, align-visual-servo | experimental |
-| pen-holder-placement | High approach, wrist correction, grasp proof, holder re-observation, and release | pen-holder Skills and Scene | verified |
+Experience 保存与具体 Skill、Scene 版本关联的研发经验，使用 Markdown 编写。
 
-Experience pages must link the exact versions used for each observation.
+## 记录内容
+
+记录背景、观察、决策、失败或成功的边界、迁移条件、关联版本、证据位置与待验证项。仿真证据与真机证据分别标注。
+
+## 建议主题
+
+- 为什么在某个观测边界拆开一条完整 Skill。
+- 仿真向真机迁移时需要增加哪些局部感知或控制步骤。
+- 哪些参数、标定和设备条件只适用于特定场景。
+- 尚未验证的假设、失败原因和下一步实验。
+
+当前目录是结构入口，具体经验将随对应资产一起迁入。

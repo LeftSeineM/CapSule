@@ -1,15 +1,24 @@
-# CapSule Agent Instructions
+# CapSule Agent 工作规范
 
-中文版本。English version is [AGENTS.en.md](AGENTS.en.md).
+中文版本。English version: [AGENTS.en.md](AGENTS.en.md)。
 
-CapSule is a shared foundation for executable robot skills. Keep simulation and real-world implementations separate, and link them through scenes and experience records.
+CapSule 是面向机器人研究的可执行技能共享基石。仿真与真机的实现分别记录，并通过 Scene 和 Experience 建立关联。
 
-Before changing files, read README.md, library/README.md, docs/ARCHITECTURE.md, and CONTRIBUTING.md. Search the Library before adding a skill. Check whether the requested capability already exists under another implementation name or version.
+## 修改前
 
-Every executable contribution is a Skill, including a complete task script. Use L0–L4 as a description field. Do not force every task into the same decomposition. Record environment, platform, inputs, preconditions, postconditions, failure output, coverage, strengths, limitations, and evidence.
+先阅读仓库入口、Library 说明、架构文档与贡献规范。新增 Skill 之前检索目录，确认是否已有相同技术路线的实现或可复用版本。
 
-Published versions are immutable. Create a new version directory for changes. Give different technical routes distinct Skill IDs, such as grasp-geometric and grasp-visual-servo.
+## 资产规则
 
-Do not claim real-world success from simulation evidence. Keep credentials, private addresses, device secrets, raw private logs, and unlicensed third-party assets out of this public repository.
+- Skill 是所有可执行脚本的类型。完整任务脚本也属于 Skill。
+- L0–L4 描述当前封装层次。各任务按观测和控制需求选择分解方式。
+- 每个版本记录环境、平台、输入、进入条件、退出条件、失败反馈、覆盖范围、优点、限制与证据。
+- 已发布版本保持不可变。修改时建立新版本目录，并精确锁定依赖版本。
+- 不同技术路线使用独立 Skill ID，例如 `grasp-geometric` 与 `grasp-visual-servo`。
+- 仿真结果只作为仿真证据。真机证据单独登记，未验证的能力保持待验证标记。
 
-Search, inspect, plan, implement, validate, document, and open a pull request. Use a Fork for independent work.
+## 贡献顺序
+
+检索、阅读说明、核对条件、实现、验证、更新文档，再提交 PR。独立研究先在 Fork 中开展。真机执行必须遵守设备现场规程与批准的执行入口。
+
+公开仓库不包含凭据、内部地址、设备密钥、原始私有日志、未取得再分发许可的第三方资产，以及尚未落实权利归属的模型文件。

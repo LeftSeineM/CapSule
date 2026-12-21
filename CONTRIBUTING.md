@@ -1,29 +1,27 @@
-# Contributing to CapSule
+# 参与 CapSule 开发
 
-中文版本。English version is [CONTRIBUTING.en.md](CONTRIBUTING.en.md).
+中文版本。English version: [CONTRIBUTING.en.md](CONTRIBUTING.en.md)。
 
-CapSule accepts contributions through Forks and pull requests. The repository is public, while merging is reserved for designated maintainers.
+CapSule 通过 Fork 与 Pull Request 接收贡献。仓库公开，合并由指定的维护者审核。
 
-## All executable work is a Skill
+## 所有可执行工作都按 Skill 管理
 
-A Skill can be L0, L1, L2, L3, or L4 depending on its encapsulation boundary. L0 is a direct primitive. L1 is a local skill. L2 is a composed skill. L3 is a task-level skill. L4 coordinates multiple tasks or systems.
+Skill 可以是底层原语、局部技能、组合流程或完整任务。一个任务可以在不同阶段使用不同粒度，细粒度 Skill 也可以独立调用。
 
-The labels describe packaging. A task may combine different levels when different stages need different observation and control granularity.
+## Skill 命名与版本
 
-## Immutable versions
+同一技术路线的改进使用新版本。不同技术路线使用不同 Skill ID，例如 `grasp-geometric`、`grasp-visual-servo`、`grasp-learned-policy`。同一路线的不同实现不要混在同一个版本号序列中。
 
-Published versions cannot be edited. Copy the source version into a new directory and record the source version in the manifest.
+已发布版本禁止覆盖或删除。修改时复制源版本目录，记录来源版本，形成新的版本号。
 
 ```text
-skills/real/manipulation/grasp-visual-servo/
+grasp-visual-servo/
 ├── 1.0.0/
 ├── 1.1.0/
 └── README.md
 ```
 
-Use a new Skill ID when the technical route changes. Use a new version when the route stays the same and its implementation or coverage changes. Examples include grasp-geometric, grasp-visual-servo, and grasp-learned-policy.
-
-## Required Skill files
+## 版本目录
 
 ```text
 <skill-id>/
@@ -37,9 +35,9 @@ Use a new Skill ID when the technical route changes. Use a new version when the 
         └── validation.json
 ```
 
-Tests are added when a Skill has offline behavior or a known regression that needs protection. Real-world evidence may link to an artifact index. Large videos and trajectories do not need to be committed with code.
+有离线行为或回归问题的 Skill 应附测试。真机证据可以链接本地或外部证据索引，大型录像与轨迹通过资源管理，不要求塞入 Git。
 
-## Minimal manifest
+## 最小清单示例
 
 ```yaml
 id: grasp-visual-servo
@@ -48,7 +46,7 @@ level: L2
 environment: real
 status: experimental
 entrypoint: skill.py:run
-description: Vision-guided grasping with local feedback.
+description: 带局部反馈的视觉引导抓取。
 platforms:
   - ex001
 inputs:
@@ -68,33 +66,35 @@ coverage:
   untested:
     - toothbrush
 strengths:
-  - local visual correction
+  - 局部视觉纠偏
 limitations:
-  - needs a valid wrist view
+  - 需要有效的腕部图像
 evidence:
   - evidence/validation.json
 source:
-  origin: laboratory experiment
+  origin: 实验室实验
   source_commit: null
   source_sha256: null
 ```
 
-## Pull request checklist
+## PR 检查清单
 
-- [ ] Searched the Library and reused related Skills where possible.
-- [ ] Used a new Skill ID or a new immutable version.
-- [ ] Recorded environment, level, conditions, outputs, dependencies, coverage, limitations, and evidence.
-- [ ] Added a runnable example or command for the declared environment.
-- [ ] Labeled simulation and real-world evidence separately.
-- [ ] Kept secrets and private device information out of the repository.
-- [ ] Updated the Library and linked relevant Scene or Experience.
-- [ ] Kept the old version present and callable.
+- [ ] 已在 Library 中检索并优先复用。
+- [ ] 使用新的 Skill ID 或新的不可变版本。
+- [ ] 说明了环境、层次、条件、输出、依赖、覆盖范围、限制与证据。
+- [ ] 提供了声明环境下的运行示例或命令。
+- [ ] 仿真证据与真机证据分别标注。
+- [ ] 没有写入密钥、内部地址和私有设备信息。
+- [ ] 更新了 Library，并关联相关 Scene 或 Experience。
+- [ ] 旧版本仍然可见且可加载。
 
-## Fork workflow
+## Fork 流程
 
-1. Fork https://github.com/efc-robot/CapSule.
-2. Create a branch in the Fork.
-3. Add or update a versioned Skill, Scene, or Experience.
-4. Run offline checks.
-5. Open a pull request to efc-robot/CapSule:main.
-6. A designated maintainer reviews and merges it.
+1. Fork `https://github.com/efc-robot/CapSule`。
+2. 在 Fork 中创建研究分支。
+3. 添加或更新带版本的 Skill、Scene 或 Experience。
+4. 运行离线检查并更新目录。
+5. 向主仓库提交 Pull Request。
+6. 由指定维护者审核并合入。
+
+个人研究、不同机器人路线或长期实验均可使用 Fork。发布到能力目录的正式版本需要满足上述约定。

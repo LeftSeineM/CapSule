@@ -1,57 +1,49 @@
-# CapSule SOP
+# CapSule 研发 SOP
 
-中文版本。English version is [SOP.en.md](SOP.en.md).
+中文版本。English version: [SOP.en.md](SOP.en.md)。
 
-## Main line
+## 主线
 
 ```text
-01 Task analysis
-  -> 02 Simulation development
-  -> 03 Real-world fitting
-  -> 04 Generalization verification
-  -> 05 Skill accumulation
-  -> 01 next task
+01 任务分析 → 02 仿真开发 → 03 真机拟合 → 04 泛化验证 → 05 能力沉淀 → 下一项任务
 ```
 
-The one-page diagrams are [English](figures/sop-en.png) and [中文](figures/sop-zh.png).
+一页图见[中文流程图](figures/sop-zh.png)与[英文流程图](figures/sop-en.png)。
 
-## 01 Task analysis
+## 01 任务分析
 
-Define the target, scene, objects, success conditions, and required observations. Search the Library for Skills, Scenes, and Experience. Build a skill tree and mark each node reusable, adaptable, or missing.
+明确目标、场景、物体、成功判据和所需观测。在 Library 中查找 Skill、Scene 和 Experience，绘制任务调用树，标出可复用、需适配和缺失的节点。
 
-## 02 Simulation development
+## 02 仿真开发
 
-Select or build the simulation Scene. Compose available Skills into an executable task Skill. Add demonstrations or controlled disturbances where they expose a missing local ability. Record the script version, scene version, selected dependencies, and result.
+选择或构建仿真 Scene，组合已有 Skill 形成可执行任务脚本。需要局部探索时，加入示范或受控扰动，记录脚本版本、场景版本、依赖和结果。
 
-Simulation work may reuse assets and methods originating from Table-1000. CapSule records the source and license. Simulation evidence remains simulation evidence.
+仿真工作可以参考 Table-1000 的资产与方法，并登记来源和许可。仿真结果只作为仿真证据。
 
-## 03 Real-world fitting
+## 03 真机拟合
 
-Select a real-world Scene and identify observation and device interfaces. Reuse the task structure where it remains valid. Split a stage when real observation changes the next decision. Add sensing, calibration, control, or effect checks as separate Skills when they have reusable boundaries.
+选择真机 Scene，确认观测与设备接口。保留仍然有效的任务结构；真实观测会改变决策的阶段，可以拆成更细的 Skill。标定、局部控制与效果检查有独立复用价值时，分别封装并验证。
 
-Execute through the approved platform interface. Read back actual state after relevant actions. Record the selected Skill version, Scene version, equipment profile, observations, actions, result, and evidence.
+通过批准的设备入口执行，在关键动作后回读实际状态。记录 Skill 与 Scene 版本、配置、观测、动作、结果和证据。
 
-## 04 Generalization verification
+## 04 泛化验证
 
-Change the object, layout, task, or initial state within the declared scope. First run the frozen recommended versions. Record success, failure, intervention, and the stage that diverged.
+在声明的验证范围内改变物体、布局、任务或初态。首先运行冻结的推荐版本，记录成功、失败、干预以及发生分歧的阶段。
 
-If a missing ability appears, add a new Skill or a new version of the applicable route. Link Experience to the failed attempt and resulting change.
+出现能力缺口时，新增 Skill 或新增同一技术路线的版本。Experience 关联失败记录和修改依据。
 
-## 05 Skill accumulation
+## 05 能力沉淀
 
-A Skill enters the recommended library when its manifest, usage guide, version source, coverage, limitations, and evidence are present. The maintainer reviews the PR and marks the recommended version.
+当清单、说明、版本来源、覆盖范围、限制和证据齐备后，维护者审核 PR 并在 Library 标记推荐版本。完整任务不会抹去中间 Skill 和证据。
 
-## Feedback paths
+## 反馈路径
 
-- Simulation failure returns to simulation development.
-- Real-world deviation returns to real-world fitting.
-- Generalization failure returns to the missing subskill and its development environment.
-- A complete task does not erase intermediate Skills or evidence.
+- 仿真未通过：返回仿真开发，修改脚本或场景。
+- 真机出现偏差：返回真机拟合，修正感知、控制或局部 Skill。
+- 泛化失败：定位缺失的子 Skill，回到对应开发环境。
 
-## Skill tree decision rule
+## 粒度和状态
 
-The tree is a call plan, not a required shape for every task. Use a finer boundary when a new observation changes the next decision. Use a coarser Skill when a continuous operation has one stable goal and one shared acceptance check.
+新观测会改变下一步决策时细分边界；连续操作拥有稳定目标和统一验收时保持较粗封装。
 
-## Evidence levels
-
-experimental means the implementation exists and is being explored. partial means selected stages or cases were verified. verified means the declared coverage passed its stated criterion. deprecated means a newer route is recommended while the old version remains available.
+`experimental` 表示正在探索；`partial` 表示部分阶段或案例已验证；`verified` 表示声明的覆盖范围通过判据；`deprecated` 表示已有替代路线，旧版本继续保留。

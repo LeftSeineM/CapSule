@@ -1,21 +1,23 @@
-# Scene name
+# 场景名称
 
-## Environment
+中文模板。English template: [SCENE.en.md](SCENE.en.md)。
 
-State sim or real and the platform.
+## 环境
 
-## Contents
+标明仿真或真机、机器人平台、运行环境与依赖版本。
 
-Describe assets, robot, sensors, calibration, initial states, and layout.
+## 场景内容
 
-## Entry conditions
+列出机器人、夹爪、物体、几何模型、物理参数、相机、初态、布局与构建脚本。
 
-State what must be checked before a Skill runs.
+## 进入条件
 
-## Evidence
+说明调用相关 Skill 之前需要核对的状态、标定和设备条件。
 
-Link previews, measurements, logs, and validation summaries.
+## 验证与证据
 
-## Source and license
+链接预览、尺寸或物理测量、回放、日志和验证记录，分别标明仿真与真机。
 
-Record original sources, commits, hashes, and licenses.
+## 来源与许可
+
+记录原始来源、版本、摘要和许可。第三方机器人模型与资产保留原始条款。

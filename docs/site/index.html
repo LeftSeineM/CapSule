@@ -1287,6 +1287,7 @@ const LIB_DATA = {
     { id: 'block-stacking', nameZh: '搭塔阶段实验', nameEn: 'Block Stacking', ver: '0.1.0 (示意)', env: 'cross', plat: 'dual', level: 'L3', status: 'stage', descZh: '探索长程操作拆分、阶段边界与稳定放置。', descEn: 'Long-horizon task decomposition, boundaries, and stable placement.' }
   ],
   scenes: [
+    { id: 'ex001-tower-65-sim', nameZh: 'EX001 双臂 65 号搭塔仿真', nameEn: 'EX001 65 Dual-Arm Tower Simulation', ver: '资产清单', href: 'https://github.com/efc-robot/CapSule/blob/main/docs/assets/ex001-65-simulation.md', descZh: '已定位 EX001 双臂与 G 型夹爪、桌面、积木、标定、运动学、Isaac Sim 与 Real2Sim 回放材料。原始资产待脱敏、许可确认和迁移核验，公开页面登记详细清单。', descEn: 'Located EX001 dual arms and G gripper, workbench, blocks, calibration, kinematics, Isaac Sim and Real2Sim replay. Raw assets await sanitization, license confirmation and migration checks. Public inventory only.' },
     { id: 'sim-tabletop-base', nameZh: '桌面操作仿真基座', nameEn: 'Tabletop Sim Base', ver: 'template', descZh: '包含机器人、桌面几何、物理参数、相机位与初态布局模板。', descEn: 'Template with robot, desk geometry, physics, cameras, and init states.' },
     { id: 'real-workbench-guide', nameZh: '真机工作台布置说明', nameEn: 'Real Workbench Guide', ver: 'template', descZh: '记录工作台摆放、物体尺寸、初始化步骤、参考照片与标定要求。', descEn: 'Documents layout, object sizes, reset routine, photos, and calibration.' },
     { id: 'desktop-scan-asset', nameZh: '桌面扫描场景资产', nameEn: 'Desktop Scan Scene', ver: 'case', descZh: '通过扫描构建真实桌面场景资产，支撑 Real2Sim 对齐。', descEn: 'Scanned tabletop scene assets supporting Real2Sim alignment.' }
@@ -1498,7 +1499,7 @@ function renderLibrary() {
         <div class="lib-card-top"><span class="lib-id">${x.id}</span><span class="lib-ver">${x.ver}</span></div>
         <h4>${z ? x.nameZh : x.nameEn}</h4>
         <p>${z ? x.descZh : x.descEn}</p>
-        <div class="lib-links"><span>${z ? '整理后补充仓库入口' : 'Links populated post-inventory'}</span></div>
+        <div class="lib-links">${x.href ? '<a href="' + x.href + '" target="_blank" rel="noopener">' + (z ? '查看公开资产清单 ↗' : 'View public asset inventory ↗') + '</a>' : '<span>' + (z ? '整理后补充仓库入口' : 'Links populated post-inventory') + '</span>'}</div>
       </article>`).join('');
   }
 }
