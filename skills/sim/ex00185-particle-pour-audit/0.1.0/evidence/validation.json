@@ -1,0 +1,12 @@
+{
+  "status": "experimental",
+  "entrypoint": "skill.py:classify_particles",
+  "source": "85 号桌面颗粒倾倒仿真",
+  "source_files_sha256": {
+    "skill.py": "6b50f66328c8e875099208785dc30712d678f5bc142ee1a0edee47deec901361"
+  },
+  "scope": "public source snapshot; original runtime not rerun",
+  "checked_offline": [
+    "module import and entrypoint resolution succeeded"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "status": "experimental",
+  "entrypoint": "skill.py:run_takeover_suffix",
+  "source": "旧仿真 worker_skills/fold",
+  "source_files_sha256": {
+    "skill.py": "e54c143812b32ad551779e24d98432184d8d2d2ef7b94c690a8dea0406161bd0"
+  },
+  "scope": "public source snapshot; original runtime not rerun"
+}

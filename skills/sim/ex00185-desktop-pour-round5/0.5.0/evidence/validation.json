@@ -1,0 +1,10 @@
+{
+  "status": "experimental",
+  "entrypoint": "skill.py:run_cap",
+  "source": "85 号仿真第五轮实验",
+  "source_files_sha256": {
+    "skill.py": "6b578f47cab7053b3f3fe52dd9c849a314e9f2c8c84c2cf402130e667082f581",
+    "desktop85_cap.py": "1242281a908cf30842f89d6fe9e520b8a66c6ca654ab2edf37ae7bef8ec402b0"
+  },
+  "scope": "public source snapshot; original runtime not rerun"
+}

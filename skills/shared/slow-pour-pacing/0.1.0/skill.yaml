@@ -1,0 +1,28 @@
+id: slow-pour-pacing
+version: 0.1.0
+level: L0
+environment: shared
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:paced_commands
+description: "把粗粒度倾倒目标关节序列细分为受控的小步命令并保留收尾段。"
+platforms: []
+inputs: []
+preconditions:
+  - declared source runtime available
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - preserved source implementation
+limitations:
+  - "仅生成关节目标序列；执行前需由调用者检查设备与安全条件。"
+evidence:
+  - evidence/validation.json
+source:
+  origin: "85 号颗粒倾倒仿真及迁移材料"
+  source_commit: null
+  source_sha256: null

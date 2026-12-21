@@ -1,0 +1,12 @@
+{
+  "status": "experimental",
+  "entrypoint": "skill.py:main",
+  "source": "85 号笔入笔筒离线评估",
+  "source_files_sha256": {
+    "skill.py": "ece75beac9031bad568db2575b3101593d6516875b190b2e4725162874f3b38b"
+  },
+  "scope": "public source snapshot; original runtime not rerun",
+  "checked_offline": [
+    "pixel_error returned 12.806248474865697 pixels"
+  ]
+}

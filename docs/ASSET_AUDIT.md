@@ -12,16 +12,17 @@ This is an audit of the independent CapSule repository and located internal mate
 | SOP 图稿 / SOP artwork | 中英文 PNG 与 SVG | 已进入 `/docs/figures` 和 `/docs/site/assets` |
 | 官网 / Static site | 单文件 HTML、内容数据、风格与交互 | 位于 `docs/site/` |
 | 演示录像 / Showcase videos | 5 段仿真展示、4 段笔入笔筒、3 段搭塔展示与过程、仿真及真机颗粒倾倒 | 13 个文件，Git LFS；演示与逐例评测分开 |
-| 可运行 Skill / Runnable Skill | `pixel-error@1.0.0` 及离线验证 | 已运行验证 |
+| 已验证 Skill / Verified Skill | `pixel-error@1.0.0` 及离线验证 | 已运行验证 |
+| 实验性 Skills / Experimental Skills | 65/85 的真机、仿真与跨环境计算源码，第一阶段迁入 11 个版本 | 入口和来源已登记；多数仅完成离线导入、语法或最小试算，不能视为完整运行验收 |
 | 目录接口 / Catalog | 机器可读 Skill、Scene、Experience 状态 | 待迁移条目与已迁入条目分开 |
-| 场景来源 / Scene provenance | EX001 65 号仿真资产清单与复现包核验摘要 | 已登记；二进制资产未发布 |
+| EX001 65 号仿真 Scene | 分拆后的 USD/URDF 模型配置、场景 XML、轨迹、标定、重放数据与证据；不包含可执行脚本 | 1.0.0 技术快照已公开，独立运行复验待完成 |
 
 ## 已定位但未直接公开的内部材料 · Located, withheld from raw publication
 
 | 材料 / Material | 已核验范围 / Audited scope | 决策 / Decision |
 | --- | --- | --- |
-| EX001 65 号仿真模型与场景 | URDF/USD、机器人关节与驱动配置、标定、桌面与积木、相机、轨迹和 Isaac Sim 重放 | 含第三方模型和内部元数据，先发布清单；脱敏与许可确认后迁入 Scene |
-| EX001 早期 MuJoCo 与 Real2Sim 回放 | 场景 XML、三组回放、观测、控制脚本和检验摘要 | 公开脱敏前后作为科研证据，不能标成通用 Runtime |
+| EX001 65 号控制与算法源码 | 机器人运动学、局部对齐、视觉定位、场景构建、回放、轨迹与实验记录 | 运行相关算法经筛选后封装为实验性 Skill；含内部地址或登录流程的文件不作为公开 Skill |
+| EX001 早期 MuJoCo 与 Real2Sim 回放 | 数据部分已归入 Scene；执行分析脚本根据职责保留在来源或相应 Skill | 运动学回放不能标成完整物理验证或通用 Runtime |
 | Table-1000 资产源码 | 内部树中定位到 90 个 object 资产目录、2 个机器人配置、7 个编号场景及一个桌面颗粒场景 | 属上游来源，按原许可与来源引用；不整体复制到 CapSule 核心 |
 | 动作与恢复库 | 82 个符号、24 个源码文件、23 项校验；含通用动作、搭塔、叠衣、倒液、叠碗、瓶子、鸡蛋、吐司 | 依赖上游上下文和运行时，保持参考库；可移植部分逐项封装并测试 |
 | 多版历史底层脚本 | 历史变体索引覆盖 1,003 个不同文件摘要，本地对照只找到少量原件 | 不从索引反推或伪造源码；找到原件、清理依赖并验证后再迁入 |
@@ -30,7 +31,7 @@ This is an audit of the independent CapSule repository and located internal mate
 
 ## 底层脚本检查结论 · Code findings
 
-1. 当前公开仓库可执行的 Skill 只有 `pixel-error@1.0.0`。这是明确的功能现状，其他表格中的设计示例不应当作已实现命令。
+1. 当前公开仓库中经过完整离线验收的有效版本是 `pixel-error@1.0.0`。第一批实验性 Skill 已保存真实代码和接口，但 `runtime_verified: false`，须按各自完成范围解读。
 2. 内部仿真和真机脚本种类完整，但很多依赖特定运行时、配置文件、标定、设备控制会话或现场历史数据，不能原样复制成独立包。
 3. 原始 65 号资产包中的文档和部分资源包含内部计算信息、历史路径或作者元数据；需要生成公开版而非直接发布原件。
 4. 第三方机器人 USD、URDF、网格、上游 Table-1000 场景与目录继续保留各自许可。公开站点和仓库的许可声明不改变这些条款。

@@ -1,0 +1,12 @@
+{
+  "status": "experimental",
+  "entrypoint": "skill.py:paced_commands",
+  "source": "85 号颗粒倾倒仿真及迁移材料",
+  "source_files_sha256": {
+    "skill.py": "bcd69e714f775e595208f9afadce166a7eaa6f182d5d0771dfcad3f06c0a5f52"
+  },
+  "scope": "public source snapshot; original runtime not rerun",
+  "checked_offline": [
+    "paced_commands([0.0],[[1.0]]) -> [[0.25],[0.5],[0.75],[1.0]]"
+  ]
+}

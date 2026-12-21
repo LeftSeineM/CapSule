@@ -1,0 +1,11 @@
+{
+  "status": "experimental",
+  "entrypoint": "skill.py:solve_local_pose",
+  "source": "65 号真机定位与标定材料",
+  "source_files_sha256": {
+    "skill.py": "84bedd53381432c1d6cb2e7ee2d2afd271c4caac7784c8c40c49e6b7cee46158"
+  },
+  "scope": "public source snapshot; original runtime not rerun",
+  "checked_offline": [],
+  "note": "Import requires OpenCV, not installed in the current audit Python environment; original runtime not run."
+}

@@ -4,7 +4,7 @@
 
 ## Current status
 
-The internal archive contains verified material for the 65 simulation setup. This document records what exists and its public status. The public repository currently publishes this inventory and explanation. It has not yet released the models, physical scene, or replay bundle as a runnable Scene version.
+The 65 simulation material is organized by type in the public repository. Models, USD/URDF configuration, scene data, calibration, tracks and replay observations are stored in [Scene 1.0.0](../../scenes/sim/ex001-tower-65/1.0.0/SCENE.en.md). Executable sources enter versioned `skills/` routes. The Scene is a public technical snapshot; runtime revalidation is tracked separately.
 
 ## Verified components
 
@@ -28,17 +28,8 @@ The Isaac Sim scene contains head and wrist views, eight movable blocks and stat
 
 Real2Sim replay uses historical action endpoints and joint paths. Intermediate states are interpolated or estimated. It supports comparisons of sensing, projection and motion consistency. It does not by itself prove full dynamics equivalence or physical grasping success.
 
-## Original archive checksums
+## Public organization
 
-| Archive | Bytes | SHA-256 |
-| --- | ---: | --- |
-| `65_Real2Sim_复现包.zip` | 23,939,585 | `163531EBAAA670DA33490CCCADDCBDFEFA2FF13DC7725EBE091D8433D19429A3` |
-| `EX001_G型夹爪_USD.tgz` | 6,310,465 | `2394BB7406B892F2169B6EF7D45F7BB0EDECFD6CBFBED4C240F7794A349750EF` |
+The gripper model bundle preserves its original bytes and SHA-256 under Scene `models/`. The replay archive has been split: scene XML, tracks, model configuration, calibration, replay data and recordings live under `scenes/sim/ex001-tower-65/1.0.0/replay/`. Executable scripts are not stored in Scene.
 
-These hashes identify the original internal archives. The public repository does not distribute those binary bundles.
-
-## Publication decision
-
-Raw documentation and resources contain internal compute metadata, historical workspace references and model author metadata. The robot and gripper USD also contain third-party model resources whose redistribution terms still need confirmation. Copying raw archives into a public repository would breach the privacy and third-party rights rules.
-
-The planned public Scene belongs in `scenes/sim/ex001-tower-65/1.0.0/`. It will include the robot and scene description, redistributable assets, sanitized configuration, entrypoints, examples and evidence. It remains a migration target until licensing, reproducibility and runtime checks pass.
+The first experimental Skill batch contains simulation kinematics, particle pouring and legacy RoboDojo sources, real-world alignment and visual-servo assessment, plus shared geometry, pacing and state-audit calculations. Each version records provenance, entrypoint and runtime limits. Mixed archives are not placed in `skills/` or `scenes/`; remaining historical sources stay in the migration inventory.

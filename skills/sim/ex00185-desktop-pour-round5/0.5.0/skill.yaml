@@ -1,0 +1,28 @@
+id: ex00185-desktop-pour-round5
+version: 0.5.0
+level: L3
+environment: sim
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:run_cap
+description: "第五轮颗粒倾倒的操作与控制脚本来源，包含侧抓、右臂让位、向右倾倒、回正和释放流程。"
+platforms: []
+inputs: []
+preconditions:
+  - declared source runtime available
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - preserved source implementation
+limitations:
+  - "不可独立运行；作为原运行快照保存。真机整体效果按证据边界标注。"
+evidence:
+  - evidence/validation.json
+source:
+  origin: "85 号仿真第五轮实验"
+  source_commit: null
+  source_sha256: null

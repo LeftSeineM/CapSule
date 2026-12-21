@@ -1,0 +1,28 @@
+id: ex00165-align-worker
+version: 0.1.0
+level: L1
+environment: real
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:Align
+description: "在给定目标与观测上运行残差计算和局部对齐工作单元。"
+platforms: []
+inputs: []
+preconditions:
+  - declared source runtime available
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - preserved source implementation
+limitations:
+  - "依赖原任务标定与输入格式；不直接控制实机。"
+evidence:
+  - evidence/validation.json
+source:
+  origin: "65 号搭塔视觉闭环"
+  source_commit: null
+  source_sha256: null

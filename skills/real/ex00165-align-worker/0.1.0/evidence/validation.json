@@ -1,0 +1,12 @@
+{
+  "status": "experimental",
+  "entrypoint": "skill.py:Align",
+  "source": "65 号搭塔视觉闭环",
+  "source_files_sha256": {
+    "skill.py": "2def0ea7c0974b2f3d7a826725de82c2dbb97faa0a16e7fe38477662f7cb6ec0"
+  },
+  "scope": "public source snapshot; original runtime not rerun",
+  "checked_offline": [
+    "unit([3,4]) minimal normalization smoke test"
+  ]
+}

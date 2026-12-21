@@ -1,0 +1,2 @@
+name, uuid, memory.total [MiB]
+NVIDIA GeForce RTX 4090, GPU-ff7d13ac-eefe-afd4-15c8-6c5f23c4feb9, 49140 MiB

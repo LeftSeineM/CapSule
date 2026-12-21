@@ -1,0 +1,12 @@
+{
+  "status": "experimental",
+  "entrypoint": "skill.py:compare_readback",
+  "source": "85 号桌面颗粒仿真回读审计",
+  "source_files_sha256": {
+    "skill.py": "7bd334b79b0f6a70693f757a623560ea05012347c51b14e8ab86850a8ab09faa"
+  },
+  "scope": "public source snapshot; original runtime not rerun",
+  "checked_offline": [
+    "module import and entrypoint resolution succeeded"
+  ]
+}

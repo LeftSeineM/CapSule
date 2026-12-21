@@ -1,0 +1,28 @@
+id: robodojo-liquid
+version: 0.1.0
+level: L2
+environment: sim
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:run
+description: "旧仿真倒液体技能的语义决策与分段倾倒来源。"
+platforms: []
+inputs: []
+preconditions:
+  - declared source runtime available
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - preserved source implementation
+limitations:
+  - "来源快照不包含未满足的宿主依赖，不能按独立包直接执行。"
+evidence:
+  - evidence/validation.json
+source:
+  origin: "旧仿真 worker_skills/liquid"
+  source_commit: null
+  source_sha256: null

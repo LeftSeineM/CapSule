@@ -1,0 +1,28 @@
+id: ex00185-offline-visual-servo-assessment
+version: 0.1.0
+level: L1
+environment: real
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:main
+description: "读取已保存的标签、事件与标定，计算腕部图像误差和动作能力边界。"
+platforms: []
+inputs: []
+preconditions:
+  - declared source runtime available
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - preserved source implementation
+limitations:
+  - "只做离线评估，不发送动作，不从像素直接产生运动量。"
+evidence:
+  - evidence/validation.json
+source:
+  origin: "85 号笔入笔筒离线评估"
+  source_commit: null
+  source_sha256: null

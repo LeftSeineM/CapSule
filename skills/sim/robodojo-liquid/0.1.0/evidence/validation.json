@@ -1,0 +1,15 @@
+{
+  "status": "experimental",
+  "entrypoint": "skill.py:run",
+  "source": "旧仿真 worker_skills/liquid",
+  "source_files_sha256": {
+    "desktop85_cap_entry.py": "51698ef9f20ad4c097ee8b0053f86aea5d46e8f0d8fe99dfd72c167cd44d2252",
+    "desktop85_scene_adapter.py": "64971b6a0c8487d863e4f5580d55c33138bb1ccdea5a158f02c4f3a133f41b02",
+    "legacy_hold_baseline.py": "ae4b0519309f923c414b7c421e004ae32e541d4504768aa1c325947874a9e3c2",
+    "skill.py": "715d2fc89444ff85c0269ebbb57d5e67b7ec9775e37f6ccc477bd582be5c71a3",
+    "liquid_state_audit.py": "7bd334b79b0f6a70693f757a623560ea05012347c51b14e8ab86850a8ab09faa",
+    "liquid_x5_collision_observer.py": "cfe76918c69a6465433ec5ad2469adfdd3db098895ff71f26596532083933e22",
+    "slow_pour_schedule.py": "bcd69e714f775e595208f9afadce166a7eaa6f182d5d0771dfcad3f06c0a5f52"
+  },
+  "scope": "public source snapshot; original runtime not rerun"
+}

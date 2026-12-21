@@ -1,0 +1,28 @@
+id: ray-pose-estimation
+version: 0.1.0
+level: L0
+environment: shared
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:solve_local_pose
+description: "从像素射线、三角化和平面拟合估计局部几何位姿。"
+platforms: []
+inputs: []
+preconditions:
+  - declared source runtime available
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - preserved source implementation
+limitations:
+  - "输入几何与标定需有效；不含图像采集与设备控制。"
+evidence:
+  - evidence/validation.json
+source:
+  origin: "65 号真机定位与标定材料"
+  source_commit: null
+  source_sha256: null

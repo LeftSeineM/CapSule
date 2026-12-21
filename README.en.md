@@ -28,7 +28,7 @@ This example computes the pixel offset between a target and a gripper. [Source](
 
 [Case and media index](docs/CASES.en.md) · [EX001 65 simulation asset inventory](docs/assets/ex001-65-simulation.en.md) · [Asset and code audit](docs/ASSET_AUDIT.md) · [Static site source](docs/site/index.html) · [Agent guide](AGENTS.en.md)
 
-The 65 simulation material includes EX001 arms and G gripper models, scene construction, calibration, control and Real2Sim replay bundles. The source assets remain in the internal archive. The public repository first records the inventory, checksums and migration conditions. They enter a separate Scene after sanitization, license confirmation and runtime verification.
+The 65 models, scenes, trajectories and replay data are public as an [EX001 technical snapshot Scene](scenes/sim/ex001-tower-65/1.0.0/SCENE.en.md). Executable 65 and 85 kinematics, localization, alignment, geometry and pouring sources are organized as experimental Skill versions. See the [Skill index](library/skills.en.md) for entrypoints, provenance and validation limits.
 
 Use a new version within an existing technical route and a new Skill ID for a distinct route. Use a fork for independent studies. Maintainers review pull requests and update recommendations while preserving published versions.
 

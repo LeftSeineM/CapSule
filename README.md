@@ -31,7 +31,7 @@ CapSule 将仿真与真机的实现和证据分别登记。高层 Skill 可以�
 
 [案例与素材索引](docs/CASES.md) · [65 号仿真资产清单](docs/assets/ex001-65-simulation.md) · [公开资产与脚本审查](docs/ASSET_AUDIT.md) · [静态站点源码](docs/site/index.html) · [Agent 指南](AGENTS.md)
 
-65 号相关仿真材料已包括 EX001 双臂与 G 型夹爪模型、场景搭建、标定、控制与 Real2Sim 回放包。原始资产目前保留在内部归档；公开仓库先登记清单、核验信息和迁移条件，完成脱敏、许可确认与运行检查后迁入独立 Scene。
+65 号仿真模型、场景、轨迹与回放数据已作为 [EX001 技术快照 Scene](scenes/sim/ex001-tower-65/1.0.0/SCENE.md) 公开。65、85 的运动学、定位、对齐、几何与倾倒脚本已按实验性 Skill 版本迁入；具体入口、来源与验证边界见 [Skill 目录](library/skills.md)。
 
 同一路线的改动通过新版本发布。独立路线使用新 Skill ID，独立研究可使用 Fork。已有版本继续保留，由维护者审核 PR 并更新推荐版本。
 

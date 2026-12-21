@@ -1,0 +1,20 @@
+id: ex001-tower-65-sim
+version: 1.0.0
+environment: sim
+status: source-snapshot
+runtime_verified: false
+title: EX001 65 dual-arm tower simulation
+models:
+  gripper_bundle: models/ex001-g-gripper-usd.tgz
+  usd_entry: usd_model/ex65.usd
+  configuration: usd_model/configuration
+replay:
+  scene: replay/scene.xml
+  tracks: [replay/track1.json, replay/track2.json, replay/track3.json]
+  isaac: replay/isaac
+  physical_comparison: replay/ab
+related_skills:
+  - skills/sim/ex00165-kinematics-planning/0.1.0
+  - skills/real/ex00165-align-worker/0.1.0
+  - skills/shared/ray-pose-estimation/0.1.0
+license_note: Owner-authorized technical snapshot; original notices apply.

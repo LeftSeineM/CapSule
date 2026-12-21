@@ -1,0 +1,13 @@
+{
+  "status": "experimental",
+  "entrypoint": "skill.py:plan",
+  "source": "65 号仿真与真机控制共用运动学资料",
+  "source_files_sha256": {
+    "skill.py": "7776685a3c19a37f6c6f22f6f3cbd2df193af7d5bcbbab1b5288f0c521b6ce47",
+    "calibration.json": "23bd9cf5076edc5deb762b43712e2d469df29c829c48e60f810eb7af27c42cdd"
+  },
+  "scope": "public source snapshot; original runtime not rerun",
+  "checked_offline": [
+    "fk(0,[0]*6) returned a 3-vector"
+  ]
+}

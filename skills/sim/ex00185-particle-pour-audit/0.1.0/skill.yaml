@@ -1,0 +1,28 @@
+id: ex00185-particle-pour-audit
+version: 0.1.0
+level: L1
+environment: sim
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:classify_particles
+description: "对 PhysX 粒子样本分类瓶内、碗内与碗外颗粒，核对方向估计和入碗持续留存。"
+platforms: []
+inputs: []
+preconditions:
+  - declared source runtime available
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - preserved source implementation
+limitations:
+  - "只核算给定记录；不产生运动，也不等同于真实颗粒计数。"
+evidence:
+  - evidence/validation.json
+source:
+  origin: "85 号桌面颗粒倾倒仿真"
+  source_commit: null
+  source_sha256: null

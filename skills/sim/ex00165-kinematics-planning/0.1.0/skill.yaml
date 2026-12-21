@@ -1,0 +1,28 @@
+id: ex00165-kinematics-planning
+version: 0.1.0
+level: L1
+environment: sim
+status: experimental
+runtime_verified: false
+entrypoint: skill.py:plan
+description: "基于标定提供正运动学、逆解、抓取坐标系和手臂路径规划。"
+platforms: []
+inputs: []
+preconditions:
+  - declared source runtime available
+postconditions: []
+dependencies: []
+coverage:
+  verified: []
+  untested:
+    - full original runtime
+strengths:
+  - preserved source implementation
+limitations:
+  - "只生成运动学与路径结果；需外层运行时检查碰撞、同步与设备约束。"
+evidence:
+  - evidence/validation.json
+source:
+  origin: "65 号仿真与真机控制共用运动学资料"
+  source_commit: null
+  source_sha256: null

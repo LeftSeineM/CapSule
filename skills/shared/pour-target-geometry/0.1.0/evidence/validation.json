@@ -1,0 +1,12 @@
+{
+  "status": "experimental",
+  "entrypoint": "skill.py:targets",
+  "source": "85 号颗粒倾倒实验的几何模块",
+  "source_files_sha256": {
+    "skill.py": "a9ec827be4e69eb0d4ec42cbecbf2efad4f259ecd2e50ad8599165c7b496f0c4"
+  },
+  "scope": "public source snapshot; original runtime not rerun",
+  "checked_offline": [
+    "module import and entrypoint resolution succeeded"
+  ]
+}

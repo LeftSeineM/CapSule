@@ -2,17 +2,26 @@
 
 中文版本。English version: [skills.en.md](skills.en.md)。
 
-下表的版本号仅属于当前已经迁入的示例。其余条目是迁移清单中的目标，不是已发布版本。
-
 | Skill ID | 环境 | 层级 | 推荐版本 | 状态 | 简要说明 | 入口 |
 | --- | --- | --- | --- | --- | --- | --- |
-| observe-wrist | 真机 | L0 | 待定 | 待迁移 | 读取腕部观测 | 待整理 |
-| pixel-error | 跨环境工具 | L0 | 1.0.0 | 已验证 | 计算目标与夹爪图像误差 | [清单](../skills/shared/pixel-error/1.0.0/skill.yaml) |
-| align-visual-servo | 真机 | L1 | 待定 | 待迁移 | 局部视觉反馈对中 | 待整理 |
-| test-lift | 真机 | L1 | 待定 | 待迁移 | 小幅试抬与持物检查 | 待整理 |
-| grasp-geometric | 仿真 | L2 | 待定 | 待迁移 | 几何规划抓取 | 待整理 |
-| grasp-visual-servo | 真机 | L2 | 待定 | 待迁移 | 视觉伺服抓取组合 | 待整理 |
-| place-pen-in-holder | 真机 | L3 | 待定 | 待迁移 | 笔入笔筒任务 | 待整理 |
-| pour-particles | 仿真 | L3 | 待定 | 待迁移 | 颗粒倾倒任务 | 待整理 |
+| `ex00165-align-worker` | real | L1 | 0.1.0 | experimental | 在给定目标与观测上运行残差计算和局部对齐工作单元。 | [清单](../skills/real/ex00165-align-worker/0.1.0/SKILL.md) |
+| `ex00185-offline-visual-servo-assessment` | real | L1 | 0.1.0 | experimental | 读取已保存的标签、事件与标定，计算腕部图像误差和动作能力边界。 | [清单](../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/SKILL.md) |
+| `liquid-state-audit` | shared | L1 | 0.1.0 | experimental | 核查记录与回读的刚体、关节和液体粒子字段并返回最大绝对偏差。 | [清单](../skills/shared/liquid-state-audit/0.1.0/SKILL.md) |
+| `pixel-error` | shared | L0 | 1.0.0 | experimental | Compute image-space error between a target and gripper center. | [清单](../skills/shared/pixel-error/1.0.0/SKILL.md) |
+| `pour-target-geometry` | shared | L1 | 0.1.0 | experimental | 在调用者坐标系中根据观测瓶姿、腕部估计和目标碗位姿计算倾倒瓶身与 TCP 目标。 | [清单](../skills/shared/pour-target-geometry/0.1.0/SKILL.md) |
+| `ray-pose-estimation` | shared | L0 | 0.1.0 | experimental | 从像素射线、三角化和平面拟合估计局部几何位姿。 | [清单](../skills/shared/ray-pose-estimation/0.1.0/SKILL.md) |
+| `slow-pour-pacing` | shared | L0 | 0.1.0 | experimental | 把粗粒度倾倒目标关节序列细分为受控的小步命令并保留收尾段。 | [清单](../skills/shared/slow-pour-pacing/0.1.0/SKILL.md) |
+| `ex00165-kinematics-planning` | sim | L1 | 0.1.0 | experimental | 基于标定提供正运动学、逆解、抓取坐标系和手臂路径规划。 | [清单](../skills/sim/ex00165-kinematics-planning/0.1.0/SKILL.md) |
+| `ex00185-desktop-pour-round5` | sim | L3 | 0.5.0 | experimental | 第五轮颗粒倾倒的操作与控制脚本来源，包含侧抓、右臂让位、向右倾倒、回正和释放流程。 | [清单](../skills/sim/ex00185-desktop-pour-round5/0.5.0/SKILL.md) |
+| `ex00185-particle-pour-audit` | sim | L1 | 0.1.0 | experimental | 对 PhysX 粒子样本分类瓶内、碗内与碗外颗粒，核对方向估计和入碗持续留存。 | [清单](../skills/sim/ex00185-particle-pour-audit/0.1.0/SKILL.md) |
+| `robodojo-fold` | sim | L3 | 0.1.0 | experimental | 旧仿真叠衣服策略的局部接触、折边与收尾来源。 | [清单](../skills/sim/robodojo-fold/0.1.0/SKILL.md) |
+| `robodojo-liquid` | sim | L2 | 0.1.0 | experimental | 旧仿真倒液体技能的语义决策与分段倾倒来源。 | [清单](../skills/sim/robodojo-liquid/0.1.0/SKILL.md) |
+| `observe-wrist` | real | L0 | 待定 | migration-target | 待迁移 | 无 |
+| `align-visual-servo` | real | L1 | 待定 | migration-target | 待迁移 | 无 |
+| `test-lift` | real | L1 | 待定 | migration-target | 待迁移 | 无 |
+| `grasp-geometric` | sim | L2 | 待定 | migration-target | 待迁移 | 无 |
+| `grasp-visual-servo` | real | L2 | 待定 | migration-target | 待迁移 | 无 |
+| `place-pen-in-holder` | real | L3 | 待定 | migration-target | 待迁移 | 无 |
+| `pour-particles` | sim | L3 | 待定 | migration-target | 待迁移 | 无 |
 
-`pixel-error@1.0.0` 是仓库内可运行的首个离线示例。其他条目只列出了计划迁入的能力范围，源码、证据和可用接口整理齐全后再更新状态。
+当前只有 `pixel-error@1.0.0` 的经验证范围为离线计算。新增实验性 Skill 保留真实来源、入口和限制；`runtime_verified: false` 的版本尚不能视为完整离线或真机验收通过。`migration-target` 只有计划范围。
