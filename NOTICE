@@ -1,5 +1,7 @@
 # CapSule notices
 
+中文版本。English version is [NOTICE.en.md](NOTICE.en.md).
+
 CapSule is a public repository maintained by the efc-robot organization.
 
 Table-1000 is acknowledged as an upstream reference for early simulation assets, task scripts, and skill iteration. Reused third-party material keeps its original license and attribution. Each migrated asset must record its source and license before publication.

@@ -1,5 +1,7 @@
 # CapSule Architecture
 
+中文版本。English version is [ARCHITECTURE.en.md](ARCHITECTURE.en.md).
+
 ## Purpose
 
 CapSule is a shared foundation for executable robot skills used in laboratory research and engineering. Its first responsibility is to make skills discoverable, callable, composable, versioned, and supported by evidence.

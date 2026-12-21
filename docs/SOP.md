@@ -1,5 +1,7 @@
 # CapSule SOP
 
+中文版本。English version is [SOP.en.md](SOP.en.md).
+
 ## Main line
 
 ```text

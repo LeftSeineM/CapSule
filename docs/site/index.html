@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CapSule — Code-as-Policy Sim–Real Units with Loop-verified Evidence</title>
+<meta name="description" content="A shared foundation of executable skills for robotics research and engineering." />
+<style>
+  :root {
+    /* Fumadocs Warm Stone / Cream Industrial Palette */
+    --bg: #dfddd6;
+    --bg-alt: #d7d4cb;
+    --bg-grid: rgba(26, 25, 22, 0.048);
+    --surface: #f7f5f0;
+    --surface-2: #edeae2;
+    --surface-card: #fcfbf8;
+    --ink: #1a1916;
+    --ink-2: #524e46;
+    --ink-3: #7e786d;
+    --line: rgba(26, 25, 22, 0.12);
+    --line-strong: rgba(26, 25, 22, 0.22);
+
+    /* Semantic accents harmonized with warm cream */
+    --amber: #c9861f;
+    --amber-soft: rgba(201, 134, 31, 0.14);
+    --amber-border: rgba(201, 134, 31, 0.36);
+    --blue: #144fad;
+    --blue-soft: rgba(20, 79, 173, 0.10);
+    --blue-border: rgba(20, 79, 173, 0.28);
+    --green: #0a7b67;
+    --green-soft: rgba(10, 123, 103, 0.11);
+    --green-border: rgba(10, 123, 103, 0.30);
+    --orange: #c4571c;
+    --orange-soft: rgba(196, 87, 28, 0.12);
+    --orange-border: rgba(196, 87, 28, 0.30);
+
+    --console-body: #f4f1ea;
+    --console-bezel: #121210;
+    --console-shadow: 0 28px 65px rgba(26, 25, 22, 0.19), 0 4px 14px rgba(26, 25, 22, 0.09);
+    --shadow-sm: 0 3px 12px rgba(26, 25, 22, 0.06);
+    --shadow-md: 0 12px 30px rgba(26, 25, 22, 0.10);
+
+    --radius-lg: 20px;
+    --radius-md: 13px;
+    --radius-sm: 8px;
+    --maxw: 1280px;
+    --font-serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", serif;
+    --font-sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #151412;
+    --bg-alt: #1b1a17;
+    --bg-grid: rgba(255, 250, 235, 0.042);
+    --surface: #201f1c;
+    --surface-2: #282622;
+    --surface-card: #1a1917;
+    --ink: #f3f0e8;
+    --ink-2: #bab4a8;
+    --ink-3: #8a8376;
+    --line: rgba(255, 250, 235, 0.10);
+    --line-strong: rgba(255, 250, 235, 0.20);
+    --amber: #e2a43a;
+    --amber-soft: rgba(226, 164, 58, 0.16);
+    --amber-border: rgba(226, 164, 58, 0.40);
+    --blue: #6aa4ff;
+    --blue-soft: rgba(106, 164, 255, 0.14);
+    --blue-border: rgba(106, 164, 255, 0.34);
+    --green: #30c2a7;
+    --green-soft: rgba(48, 194, 167, 0.14);
+    --green-border: rgba(48, 194, 167, 0.34);
+    --orange: #ef834a;
+    --orange-soft: rgba(239, 131, 74, 0.15);
+    --orange-border: rgba(239, 131, 74, 0.35);
+    --console-body: #23221e;
+    --console-bezel: #090908;
+    --console-shadow: 0 32px 72px rgba(0, 0, 0, 0.56), 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body {
+    margin: 0; padding: 0; overflow-x: hidden;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--bg-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+    background-size: 44px 44px;
+    line-height: 1.62;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: var(--font-mono); font-size: 0.88em;
+    background: var(--surface-2); border: 1px solid var(--line);
+    padding: 1px 6px; border-radius: 5px; color: var(--ink);
+  }
+  img { max-width: 100%; display: block; }
+
+  /* ---- Top Nav ---- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 0 28px;
+    height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 19px; letter-spacing: -0.02em; color: var(--ink);
+    text-decoration: none; flex-shrink: 0;
+  }
+  .brand:hover { text-decoration: none; }
+  .brand-orb {
+    width: 24px; height: 24px; border-radius: 999px;
+    background: conic-gradient(from 210deg, #144fad 0deg 140deg, #0a7b67 140deg 260deg, #c9861f 260deg 360deg);
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.45);
+  }
+  .brand .caps { color: var(--blue); }
+  .nav-links {
+    display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500;
+  }
+  .nav-links a { color: var(--ink-2); white-space: nowrap; }
+  .nav-links a:hover { color: var(--ink); text-decoration: none; }
+  .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .lang-switch {
+    display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px;
+    padding: 2px; background: color-mix(in srgb, var(--surface) 75%, transparent);
+  }
+  .lang-btn {
+    border: none; background: transparent; cursor: pointer; font-family: inherit;
+    font-size: 12px; font-weight: 700; color: var(--ink-2);
+    padding: 4px 10px; border-radius: 999px; transition: all 0.15s;
+  }
+  .lang-btn.active { background: var(--ink); color: var(--surface-card); }
+  .icon-btn {
+    height: 32px; padding: 0 11px; border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: color-mix(in srgb, var(--surface) 75%, transparent);
+    color: var(--ink); font-size: 12.5px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+  }
+  .icon-btn:hover { background: var(--surface-card); text-decoration: none; }
+
+  /* ---- Hero with Tactile Hardware Console ---- */
+  .hero {
+    max-width: var(--maxw); margin: 0 auto; padding: 52px 28px 66px;
+    display: grid; grid-template-columns: 0.96fr 1.24fr; gap: 44px; align-items: center;
+    position: relative;
+  }
+  .hero-inner-left, .console-stage { min-width: 0; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+    color: var(--green); background: var(--green-soft);
+    border: 1px solid var(--green-border);
+    padding: 4px 11px; border-radius: 999px; margin-bottom: 18px;
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  .hero h1 {
+    font-family: var(--font-serif); font-size: 60px; line-height: 1.02; margin: 0 0 10px;
+    font-weight: 700; letter-spacing: -0.025em;
+  }
+  .hero h1 em { font-style: italic; font-weight: 600; color: var(--blue); }
+  .hero-fullname {
+    font-family: var(--font-mono); font-size: 13px; color: var(--ink-3);
+    margin: 0 0 18px; letter-spacing: -0.01em;
+  }
+  .hero-tagline {
+    font-size: 20px; font-weight: 700; color: var(--ink); margin: 0 0 10px;
+    letter-spacing: -0.015em;
+  }
+  .hero-desc {
+    font-size: 15.5px; color: var(--ink-2); margin: 0 0 24px; max-width: 490px;
+  }
+  .hero-pillars {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    padding: 16px 0; border-top: 1px dashed var(--line-strong); border-bottom: 1px dashed var(--line-strong);
+    margin-bottom: 24px;
+  }
+  .pillar { display: flex; flex-direction: column; gap: 5px; }
+  .pillar-badge {
+    width: fit-content; padding: 2px 8px; border-radius: 6px;
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  }
+  .pb-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-border); }
+  .pb-green { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+  .pb-orange { background: var(--orange-soft); color: var(--orange); border: 1px solid var(--orange-border); }
+  .pillar strong { font-size: 13.5px; }
+  .pillar span { font-size: 11.5px; color: var(--ink-3); line-height: 1.35; }
+
+  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .btn {
+    padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 13.5px;
+    display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+    cursor: pointer; border: 1px solid transparent; transition: all 0.15s;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-amber {
+    background: var(--amber); color: #19150e;
+    box-shadow: 0 5px 14px rgba(201, 134, 31, 0.25);
+  }
+  .btn-amber:hover { filter: brightness(1.06); }
+  .btn-green { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+  .btn-outline {
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    color: var(--ink); border-color: var(--line-strong);
+  }
+  .btn-outline:hover { background: var(--surface-card); }
+
+  /* Hardware Console (Fumadocs Signature) */
+  .console-stage { position: relative; }
+  .watermark {
+    position: absolute; bottom: -46px; left: 26px; right: 0;
+    font-family: var(--font-sans); font-size: 112px; font-weight: 900;
+    letter-spacing: -0.055em; line-height: 0.85;
+    color: var(--amber); opacity: 0.86; pointer-events: none; user-select: none; z-index: 0;
+  }
+  .console-shell {
+    position: relative; z-index: 2;
+    background: var(--console-body); border-radius: 26px; padding: 17px 17px 18px;
+    border: 1px solid rgba(255,255,255,0.60); box-shadow: var(--console-shadow);
+  }
+  [data-theme="dark"] .console-shell { border-color: rgba(255,255,255,0.12); }
+  .console-bezel {
+    background: var(--console-bezel); border-radius: 16px; padding: 8px;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.6);
+  }
+  .console-screen {
+    background: var(--surface-card); border-radius: 10px;
+    height: 392px; overflow: hidden;
+    display: grid; grid-template-columns: 162px 1fr;
+    font-size: 12.5px; color: var(--ink);
+  }
+  .cs-side {
+    background: var(--surface); border-right: 1px solid var(--line);
+    padding: 12px 9px; display: flex; flex-direction: column; gap: 5px; overflow-y: auto;
+  }
+  .cs-side-title {
+    font-weight: 800; font-size: 12px; display: flex; align-items: center; gap: 7px;
+    padding: 3px 6px 8px; border-bottom: 1px solid var(--line); margin-bottom: 4px;
+  }
+  .cs-group {
+    font-size: 10px; font-weight: 700; color: var(--ink-3); text-transform: uppercase;
+    letter-spacing: 0.06em; padding: 6px 6px 2px;
+  }
+  .cs-item {
+    border: none; background: transparent; text-align: left; cursor: pointer;
+    padding: 6px 8px; border-radius: 6px; font-size: 12px; color: var(--ink-2);
+    font-family: inherit; display: flex; align-items: center; justify-content: space-between;
+  }
+  .cs-item:hover { background: var(--surface-2); color: var(--ink); }
+  .cs-item.active { background: var(--amber-soft); color: var(--ink); font-weight: 700; }
+  .mini-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  .cs-main { padding: 18px 20px; overflow-y: auto; }
+  .cs-crumb { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); margin-bottom: 6px; }
+  .cs-main h3 { margin: 0 0 6px; font-size: 19px; font-family: var(--font-serif); }
+  .cs-lead { margin: 0 0 13px; font-size: 12.5px; color: var(--ink-2); }
+  .cs-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+  .cs-card { border: 1px solid var(--line); border-radius: 9px; padding: 10px 11px; background: var(--surface); }
+  .cs-card strong { display: block; font-size: 12px; margin-bottom: 3px; }
+  .cs-card p { margin: 0; font-size: 11px; color: var(--ink-2); line-height: 1.4; }
+  .cs-code {
+    background: #171614; color: #ece7dc; border-radius: 8px; padding: 10px 12px;
+    font-family: var(--font-mono); font-size: 11px; line-height: 1.6; overflow-x: auto; margin: 0;
+  }
+  .cs-code .kw { color: #7db4ff; }
+  .cs-code .str { color: #7de2b8; }
+  .cs-code .cm { color: #8c8578; }
+
+  .console-deck {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 15px 10px 3px;
+  }
+  .deck-left { display: flex; align-items: center; gap: 12px; }
+  .lcd {
+    background: #151412; color: #f6e7c1; font-family: var(--font-mono);
+    font-size: 10.5px; padding: 6px 10px; border-radius: 6px; min-width: 82px;
+    border: 1px solid rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: space-between;
+  }
+  .lcd .led { width: 6px; height: 6px; border-radius: 50%; background: #38d9a9; box-shadow: 0 0 6px #38d9a9; }
+  .speaker {
+    width: 58px; height: 26px;
+    background-image: radial-gradient(var(--ink-2) 1.15px, transparent 1.35px);
+    background-size: 6px 6px; opacity: 0.45;
+  }
+  .deck-slider-wrap { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .deck-slider-label {
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 9.5px; color: var(--ink-3); text-transform: uppercase;
+  }
+  .deck-slider {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+    background: var(--line-strong); border-radius: 2px; outline: none; cursor: pointer;
+  }
+  .deck-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 12px; height: 21px;
+    border-radius: 3px; background: var(--surface-card); border: 1.5px solid var(--ink-2);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.22);
+  }
+  .deck-right { display: flex; align-items: center; gap: 10px; }
+  .hw-keys { display: grid; grid-template-columns: repeat(3, 24px); gap: 5px; }
+  .hw-key {
+    width: 24px; height: 24px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: var(--surface-card);
+    color: var(--ink-2); font-size: 11px; cursor: pointer; display: grid; place-items: center;
+  }
+  .dial {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff, #d7d2c8);
+    border: 2px solid var(--amber);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.16), inset 0 2px 4px rgba(255,255,255,0.8);
+    position: relative; cursor: pointer;
+  }
+  [data-theme="dark"] .dial { background: radial-gradient(circle at 35% 30%, #3a3832, #1f1e1b); }
+  .dial::after {
+    content: ""; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+    width: 4px; height: 8px; border-radius: 2px; background: var(--amber);
+  }
+
+  /* ---- Sections (Warm Paper / Stone Rhythm) ---- */
+  .section {
+    padding: 64px 28px;
+    border-top: 1px dashed var(--line-strong);
+  }
+  .section.band-alt {
+    background: color-mix(in srgb, var(--surface) 45%, transparent);
+  }
+  .container { max-width: var(--maxw); margin: 0 auto; }
+  .sec-kicker {
+    font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+    color: var(--amber); letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .sec-title {
+    font-family: var(--font-serif); font-size: 34px; font-weight: 700;
+    letter-spacing: -0.02em; margin: 0 0 10px;
+  }
+  .sec-lead {
+    font-size: 15.5px; color: var(--ink-2); margin: 0 0 28px; max-width: 780px;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 30px; align-items: start; }
+  .two-col > * { min-width: 0; }
+  .prose p { margin: 0 0 14px; font-size: 15px; color: var(--ink-2); }
+  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .role-card {
+    background: var(--surface); border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md); padding: 15px 16px; box-shadow: var(--shadow-sm);
+  }
+  .role-card strong { display: block; font-size: 14px; margin-bottom: 5px; }
+  .role-card p { margin: 0; font-size: 13px; color: var(--ink-2); }
+
+  .arch-stack { display: flex; flex-direction: column; gap: 10px; }
+  .arch-layer {
+    background: var(--surface); border: 1px solid var(--line-strong);
+    border-left: 4px solid var(--blue); border-radius: var(--radius-sm);
+    padding: 13px 16px; box-shadow: var(--shadow-sm);
+  }
+  .arch-layer.green { border-left-color: var(--green); }
+  .arch-layer.amber { border-left-color: var(--amber); }
+  .arch-layer.slate { border-left-color: var(--ink-3); }
+  .arch-layer-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .arch-layer strong { font-size: 14px; }
+  .arch-tag {
+    font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3);
+    background: var(--surface-2); border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px;
+  }
+  .arch-layer p { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-2); }
+  .arch-note {
+    margin-top: 10px; font-size: 12.5px; color: var(--ink-3);
+    background: var(--surface); border: 1px dashed var(--line-strong);
+    padding: 9px 12px; border-radius: var(--radius-sm);
+  }
+
+  /* ---- SOP Bezel Card ---- */
+  .sop-bezel {
+    background: var(--console-body); border-radius: 22px; padding: 14px;
+    border: 1px solid rgba(255,255,255,0.55); box-shadow: var(--shadow-md);
+    margin-bottom: 24px;
+  }
+  [data-theme="dark"] .sop-bezel { border-color: rgba(255,255,255,0.10); }
+  .sop-screen {
+    background: #ffffff; border-radius: 12px; padding: 10px;
+    border: 2px solid var(--console-bezel);
+  }
+  .sop-screen img { width: 100%; border-radius: 6px; }
+  .sop-caption {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 6px 2px; font-size: 12px; color: var(--ink-3);
+    font-family: var(--font-mono);
+  }
+  .sop-links { display: flex; gap: 14px; }
+
+  .stage-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
+  .stage-card {
+    background: var(--surface); border: 1px solid var(--line-strong);
+    border-top: 3.5px solid var(--blue); border-radius: var(--radius-md);
+    padding: 15px 13px; display: flex; flex-direction: column; gap: 7px;
+    box-shadow: var(--shadow-sm);
+  }
+  .stage-card.end { border-top-color: var(--green); }
+  .stage-num { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--blue); }
+  .stage-card.end .stage-num { color: var(--green); }
+  .stage-card h4 { margin: 0; font-size: 15.5px; }
+  .stage-card p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+  .stage-out {
+    margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line-strong);
+    font-size: 11.5px; color: var(--ink); font-weight: 600;
+  }
+
+  .loops-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+  .loop-item { border-radius: var(--radius-sm); padding: 13px 14px; border: 1px solid var(--line-strong); background: var(--surface); }
+  .loop-item.green { background: var(--green-soft); border-color: var(--green-border); }
+  .loop-item.orange { background: var(--orange-soft); border-color: var(--orange-border); }
+  .loop-item strong { display: block; margin-bottom: 4px; font-size: 13px; }
+  .loop-item.green strong { color: var(--green); }
+  .loop-item.orange strong { color: var(--orange); }
+  .loop-item span { font-size: 12px; color: var(--ink-2); }
+
+  .aux-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 10px 14px; background: var(--surface); border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-sm); font-size: 12.5px; color: var(--ink-2);
+  }
+  .aux-chip {
+    background: var(--surface-2); border: 1px solid var(--line);
+    padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--ink);
+  }
+
+  /* ---- 3 Core Assets ---- */
+  .asset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .asset-card {
+    background: var(--surface); border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column;
+  }
+  .asset-badge {
+    display: inline-flex; width: fit-content; font-family: var(--font-mono);
+    font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .asset-card h3 { margin: 0 0 8px; font-size: 20px; font-family: var(--font-serif); }
+  .asset-card > p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-2); }
+  .meta-list {
+    margin: 0; padding: 12px 0 0; border-top: 1px dashed var(--line-strong);
+    list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px;
+  }
+  .meta-list li { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-2); }
+  .meta-list li strong { color: var(--ink); white-space: nowrap; }
+
+  /* ---- Skill Tree Console ---- */
+  .levels-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .level-box {
+    background: var(--surface); border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm); padding: 12px 14px; box-shadow: var(--shadow-sm);
+  }
+  .lv-tag { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--blue); }
+  .level-box strong { display: block; font-size: 14px; margin: 2px 0 3px; }
+  .level-box span { font-size: 12px; color: var(--ink-2); }
+
+  .tree-layout { display: grid; grid-template-columns: 1.14fr 0.86fr; gap: 18px; align-items: start; }
+  .tree-layout > * { min-width: 0; }
+  .tree-panel, .inspector {
+    background: var(--surface); border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm);
+  }
+  .inspector { position: sticky; top: 82px; }
+  .tree-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--line-strong);
+  }
+  .tree-head strong { font-size: 14.5px; }
+  .tree-hint { font-size: 12px; color: var(--ink-3); }
+  .tree-list { list-style: none; margin: 0; padding: 0; }
+  .tree-list .tree-list { margin-left: 19px; padding-left: 13px; border-left: 1.5px solid var(--line-strong); margin-top: 4px; }
+  .tree-row {
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    padding: 6px 9px; border-radius: var(--radius-sm); cursor: pointer; margin-bottom: 4px;
+    border: 1px solid transparent;
+  }
+  .tree-row:hover { background: var(--surface-2); }
+  .tree-row.selected { background: var(--amber-soft); border-color: var(--amber-border); }
+  .tree-toggle {
+    width: 19px; height: 19px; border-radius: 5px; border: 1px solid var(--line-strong);
+    background: var(--surface-card); color: var(--ink-2); font-size: 11px;
+    display: inline-grid; place-items: center; cursor: pointer; flex-shrink: 0;
+  }
+  .tree-spacer { width: 19px; flex-shrink: 0; }
+  .tree-lv {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+    padding: 1px 6px; border-radius: 4px; background: var(--blue-soft); color: var(--blue);
+  }
+  .tree-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .tree-shared {
+    font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+    background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border);
+  }
+  .tree-exit {
+    font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+    background: var(--orange-soft); color: var(--orange);
+  }
+  .node-children.collapsed { display: none; }
+
+  .inspector-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .inspector h4 { margin: 0; font-size: 20px; font-family: var(--font-serif); }
+  .inspector-desc { margin: 0 0 14px; font-size: 13px; color: var(--ink-2); }
+  .kv-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 12px; }
+  .kv-table td { padding: 8px 0; border-bottom: 1px dashed var(--line-strong); vertical-align: top; }
+  .kv-table td:first-child { width: 88px; color: var(--ink-3); font-weight: 700; }
+  .inspector-foot {
+    font-size: 12px; color: var(--ink-3); background: var(--surface-2);
+    border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 9px 11px;
+  }
+
+  /* ---- Global Library ---- */
+  .notice-banner {
+    background: var(--amber-soft); border: 1px solid var(--amber-border);
+    color: var(--ink); border-radius: var(--radius-sm); padding: 11px 14px;
+    font-size: 13px; margin-bottom: 18px;
+  }
+  .lib-tabs {
+    display: inline-flex; gap: 5px; background: var(--surface-2);
+    border: 1px solid var(--line-strong); padding: 4px; border-radius: 10px; margin-bottom: 16px;
+  }
+  .lib-tab {
+    border: none; background: transparent; cursor: pointer; font-family: inherit;
+    font-size: 13px; font-weight: 700; color: var(--ink-2);
+    padding: 7px 17px; border-radius: 7px; transition: all 0.15s;
+  }
+  .lib-tab.active { background: var(--ink); color: var(--surface-card); }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 18px; align-items: center; }
+  .filter-input, .filter-select {
+    height: 37px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+    background: var(--surface); color: var(--ink); font-family: inherit; font-size: 13px; padding: 0 11px;
+  }
+  .filter-input { min-width: 220px; flex: 1; max-width: 320px; }
+  .lib-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+  .lib-card {
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: 15px;
+    padding: 17px; display: flex; flex-direction: column; gap: 7px; box-shadow: var(--shadow-sm);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .lib-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .lib-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .lib-id { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--blue); }
+  .lib-ver {
+    font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-2);
+    background: var(--surface-2); border: 1px solid var(--line); padding: 2px 7px; border-radius: 5px;
+  }
+  .lib-card h4 { margin: 0; font-size: 15px; }
+  .lib-card p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+  .lib-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+  .tag-sm {
+    font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2);
+  }
+  .tag-sm.ok { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+  .tag-sm.pend { background: var(--orange-soft); border-color: var(--orange-border); color: var(--orange); }
+  .lib-links {
+    margin-top: auto; padding-top: 9px; border-top: 1px dashed var(--line-strong);
+    display: flex; flex-wrap: wrap; gap: 11px; font-size: 11.5px; color: var(--ink-3);
+  }
+
+  .agent-flow {
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-md);
+    padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px;
+  }
+  .af-step {
+    background: var(--surface-2); border: 1px solid var(--line);
+    padding: 4px 10px; border-radius: 999px; font-weight: 600; color: var(--ink-2);
+  }
+  .af-arrow { color: var(--amber); font-weight: 800; }
+
+  /* ---- Versioning, Contributing, Cases & License ---- */
+  .code-block {
+    background: #171614; color: #ece7dc; border-radius: var(--radius-md);
+    padding: 15px 17px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.65;
+    overflow-x: auto; margin: 10px 0;
+  }
+  .code-block .cm { color: #8c8578; }
+  .code-block .hl { color: #7db4ff; }
+  .code-block .gr { color: #7de2b8; }
+
+  .contrib-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 0 0 18px; }
+  .cs-pill {
+    padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    background: var(--surface); border: 1px solid var(--line-strong);
+  }
+  .cs-pill.green { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+  .cs-arr { color: var(--ink-3); font-weight: 700; }
+
+  table.clean {
+    width: 100%; border-collapse: collapse; background: var(--surface);
+    border: 1px solid var(--line-strong); border-radius: var(--radius-md); overflow: hidden;
+    font-size: 13px; box-shadow: var(--shadow-sm);
+  }
+  table.clean th, table.clean td { text-align: left; padding: 11px 14px; border-bottom: 1px dashed var(--line-strong); }
+  table.clean th { background: var(--surface-2); font-weight: 700; }
+  table.clean tr:last-child td { border-bottom: none; }
+
+  .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin-bottom: 24px; }
+  .case-card {
+    background: var(--surface); border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md); padding: 16px 17px; box-shadow: var(--shadow-sm);
+  }
+  .case-card h4 { margin: 0 0 5px; font-size: 15px; }
+  .case-card p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+  .video-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:18px 0 26px; }
+  .video-card { background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-sm); }
+  .video-card video { width:100%; aspect-ratio:16 / 9; background:#111; display:block; }
+  .video-card-body { padding:12px 14px 14px; }
+  .video-card h4 { margin:0 0 4px; font-size:14px; }
+  .video-card p { margin:0; color:var(--ink-2); font-size:12px; }
+  .video-meta { color:var(--ink-3); font-family:var(--font-mono); font-size:10px; margin-top:8px; }
+
+  .license-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 14px; background: var(--green-soft); border: 1px solid var(--green-border);
+    border-radius: var(--radius-md); padding: 17px 20px; margin-bottom: 16px;
+  }
+  .license-bar strong { font-size: 15.5px; color: var(--green); }
+  .license-bar span { font-size: 13px; color: var(--ink-2); }
+
+  footer {
+    border-top: 1px dashed var(--line-strong);
+    padding: 28px 28px 40px; font-size: 13px; color: var(--ink-3);
+  }
+  .footer-inner {
+    max-width: var(--maxw); margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 1080px) {
+    .hero, .two-col, .tree-layout { grid-template-columns: 1fr; }
+    .watermark { font-size: 74px; bottom: -28px; }
+    .stage-grid { grid-template-columns: repeat(2, 1fr); }
+    .loops-grid, .levels-strip, .asset-grid, .lib-grid, .case-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+    .inspector { position: static; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 36px 16px 46px; }
+    .hero h1 { font-size: 42px; }
+    .hero-pillars, .stage-grid, .loops-grid, .levels-strip, .asset-grid, .lib-grid, .case-grid, .role-grid, .video-grid { grid-template-columns: 1fr; }
+    .console-screen { grid-template-columns: 1fr; height: auto; }
+    .cs-side { display: none; }
+    .watermark { display: none; }
+    .section { padding: 44px 16px; }
+    .filter-input { min-width: 0; width: 100%; max-width: none; }
+    table.clean { display: block; overflow-x: auto; }
+    .nav-inner { padding: 0 12px; gap: 8px; }
+    .brand { font-size: 16px; gap: 6px; }
+    .brand-orb { width: 20px; height: 20px; }
+    .nav-right { gap: 4px; }
+    .icon-btn { padding: 0 8px; font-size: 11px; }
+    .lang-btn { padding: 4px 7px; }
+    .hero h1 { font-size: clamp(38px, 12vw, 48px); }
+    .hero-fullname { font-size: 10px; overflow-wrap: anywhere; }
+    .hero-tagline { font-size: 17px; }
+    .hero-desc { font-size: 14px; }
+    .hero-ctas .btn { flex: 1 1 auto; justify-content: center; }
+    .console-shell { padding: 10px 10px 12px; border-radius: 18px; }
+    .console-screen { height: 350px; }
+    .cs-main { padding: 14px; }
+    .cs-cards { grid-template-columns: 1fr; }
+    .console-deck { gap: 7px; padding: 10px 3px 0; }
+    .deck-left { gap: 6px; }
+    .speaker { display: none; }
+    .lcd { min-width: 70px; font-size: 9px; padding: 5px 7px; }
+    .deck-right { gap: 5px; }
+    .dial { width: 34px; height: 34px; }
+    .hw-keys { grid-template-columns: repeat(3, 21px); gap: 3px; }
+    .hw-key { width: 21px; height: 21px; }
+    .sop-caption { font-size: 10px; }
+    .sec-title { font-size: 29px; }
+    .sec-lead { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-orb"></span>
+      <span><span class="caps">Cap</span>Sule</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#intro" data-i18n="nav_intro">项目介绍</a>
+      <a href="#workflow" data-i18n="nav_workflow">研发流程</a>
+      <a href="#assets" data-i18n="nav_assets">三类资产</a>
+      <a href="#tree" data-i18n="nav_tree">技能树</a>
+      <a href="#library" data-i18n="nav_library">能力目录</a>
+      <a href="#contribute" data-i18n="nav_contribute">使用与贡献</a>
+      <a href="#license" data-i18n="nav_license">来源与许可</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn active" id="btnZh" onclick="setLang('zh')">中文</button>
+        <button class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+      <a class="icon-btn" href="https://github.com/efc-robot/CapSule" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== HERO (FUMADOCS WARM CONSOLE) ==================== -->
+<section class="hero" id="top">
+  <div class="hero-inner-left">
+    <div class="eyebrow"><span class="dot"></span><span data-i18n="hero_eyebrow">面向机器人研究与工程开发的可执行技能共享基石</span></div>
+    <h1>Cap<em>Sule</em></h1>
+    <p class="hero-fullname">Code-as-Policy Sim–Real Units with Loop-verified Evidence</p>
+    <p class="hero-tagline" data-i18n="hero_tagline">从一次实验，积累下一项任务可以复用的能力。</p>
+    <p class="hero-desc" data-i18n="hero_desc">
+      CapSule 汇集不同粒度的机器人 Skill、可复用场景与实验经验，连接仿真开发、真机拟合和泛化验证，为研究者与 AI Agent 提供共同开发的基础。
+    </p>
+
+    <div class="hero-pillars">
+      <div class="pillar">
+        <span class="pillar-badge pb-blue">Skill</span>
+        <strong data-i18n="hp_1_t">分层能力</strong>
+        <span data-i18n="hp_1_d">L0–L3 自由组合与复用</span>
+      </div>
+      <div class="pillar">
+        <span class="pillar-badge pb-green">Scene</span>
+        <strong data-i18n="hp_2_t">可复用场景</strong>
+        <span data-i18n="hp_2_d">仿真资产与真机布置</span>
+      </div>
+      <div class="pillar">
+        <span class="pillar-badge pb-orange">Exp</span>
+        <strong data-i18n="hp_3_t">实验经验</strong>
+        <span data-i18n="hp_3_d">差异分析与适用边界</span>
+      </div>
+    </div>
+
+    <div class="hero-ctas">
+      <a class="btn btn-amber" href="#library" data-i18n="cta_library">浏览能力库 →</a>
+      <a class="btn btn-green" href="#workflow" data-i18n="cta_workflow">理解研发流程</a>
+      <a class="btn btn-outline" href="https://github.com/efc-robot/CapSule" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+
+  <!-- Tactile Console Preview -->
+  <div class="console-stage">
+    <div class="console-shell">
+      <div class="console-bezel">
+        <div class="console-screen">
+          <aside class="cs-side" id="csSide"></aside>
+          <main class="cs-main" id="csMain"></main>
+        </div>
+      </div>
+
+      <div class="console-deck">
+        <div class="deck-left">
+          <div class="lcd"><span class="led"></span><span id="lcdText">DOC · 01</span></div>
+          <div class="speaker"></div>
+        </div>
+        <div class="deck-slider-wrap">
+          <div class="deck-slider-label">
+            <span>01</span>
+            <span data-i18n="deck_hint">拖动切换控制台视图</span>
+            <span>05</span>
+          </div>
+          <input type="range" min="0" max="4" step="1" value="0" class="deck-slider" id="docSlider" oninput="onSlider(this.value)" />
+        </div>
+        <div class="deck-right">
+          <div class="hw-keys">
+            <button class="hw-key" title="Prev" onclick="stepDoc(-1)">←</button>
+            <button class="hw-key" title="Next" onclick="stepDoc(1)">→</button>
+            <button class="hw-key" title="Theme" onclick="toggleTheme()">◐</button>
+          </div>
+          <div class="dial" title="Cycle" onclick="stepDoc(1)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="watermark">CapSule</div>
+  </div>
+</section>
+
+<!-- ==================== 1. INTRO & ARCHITECTURE ==================== -->
+<section class="section band-alt" id="intro">
+  <div class="container">
+    <div class="sec-kicker">01 · Overview &amp; Architecture</div>
+    <h2 class="sec-title" data-i18n="intro_title">项目介绍与四层系统架构</h2>
+    <p class="sec-lead" data-i18n="intro_lead">将分散在实验中的操作脚本、感知方法、场景资产和实验经验组织成可检索、可组合、可持续扩展的公共基石。</p>
+
+    <div class="two-col">
+      <div class="prose">
+        <p data-i18n="intro_p1">
+          CapSule 以不同粒度的 <strong>Skill</strong> 为基本能力单元，支持从底层执行到完整任务的分层组合。仿真与真机分别积累自己的技能与验证证据，通过任务迁移、反馈迭代和经验总结建立联系。
+        </p>
+        <p data-i18n="intro_p2">
+          研究者及其 AI Agent 可以从已有成果出发，检索所需能力、阅读使用条件、组合执行脚本、开发缺失技能，并通过 PR 将新成果贡献回来。长期支撑机器人操作、感知、仿真、Real2Sim、Sim2Real、传感器与工程系统等研究方向。
+        </p>
+        <div class="role-grid">
+          <div class="role-card">
+            <strong data-i18n="role_agent_t">AI Agent 的职责</strong>
+            <p data-i18n="role_agent_d">阅读规范、检索资产、理解接口、组合脚本并辅助开发缺失能力。</p>
+          </div>
+          <div class="role-card">
+            <strong data-i18n="role_human_t">研究者的职责</strong>
+            <p data-i18n="role_human_d">提出研究目标、提供示范与反馈、查看实验结果并审查合入贡献。</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="arch-stack">
+          <div class="arch-layer amber">
+            <div class="arch-layer-top"><strong data-i18n="arch_l1_t">使用入口</strong><span class="arch-tag">Interface Layer</span></div>
+            <p data-i18n="arch_l1_d">官网、Library 目录与 Agent 工作规范，用于发现和理解已有成果。</p>
+          </div>
+          <div class="arch-layer green">
+            <div class="arch-layer-top"><strong data-i18n="arch_l2_t">资产组织</strong><span class="arch-tag">Skill · Scene · Experience</span></div>
+            <p data-i18n="arch_l2_d">统一保存可复用的可执行能力、场景资产与结构化实验积累。</p>
+          </div>
+          <div class="arch-layer">
+            <div class="arch-layer-top"><strong data-i18n="arch_l3_t">开发约定</strong><span class="arch-tag">Schema &amp; Versioning</span></div>
+            <p data-i18n="arch_l3_d">资产描述格式、不可变版本号、依赖锁定与 PR 贡献规范。</p>
+          </div>
+          <div class="arch-layer slate">
+            <div class="arch-layer-top"><strong data-i18n="arch_l4_t">实际执行</strong><span class="arch-tag">Sim &amp; Real Runtime</span></div>
+            <p data-i18n="arch_l4_d">仿真环境、机器人 SDK、传感器与设备接口，在对应环境中运行与验证。</p>
+          </div>
+        </div>
+        <div class="arch-note" data-i18n="arch_note">
+          注：<code>skills/</code> 存放具体能力实现，<code>library/</code> 提供公开目录。检索工具仍在规划中，页面不会把拟议接口当作可用命令。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 2. R&D SOP ==================== -->
+<section class="section" id="workflow">
+  <div class="container">
+    <div class="sec-kicker">02 · R&amp;D Workflow</div>
+    <h2 class="sec-title" data-i18n="sop_title">研发 SOP：五阶段闭环流程</h2>
+    <p class="sec-lead" data-i18n="sop_lead">从任务分析到能力沉淀是常见的完整路径。具体研究工作可根据已有能力和目标，从适合的阶段切入。</p>
+
+    <div class="sop-bezel">
+      <div class="sop-screen">
+        <img id="sopImg" src="assets/sop-zh.png" alt="CapSule 研发 SOP 流程图" />
+      </div>
+      <div class="sop-caption">
+        <span data-i18n="sop_fig_note">v1 SOP 图稿 · 视觉反馈支撑与真机阶段的连接将持续优化</span>
+        <div class="sop-links">
+          <a id="sopPngLink" href="assets/sop-zh.png" target="_blank">PNG ↗</a>
+          <a id="sopSvgLink" href="assets/sop-zh.svg" target="_blank">SVG ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-grid" id="stageGrid"></div>
+    <div class="loops-grid" id="loopsGrid"></div>
+
+    <div class="aux-bar">
+      <strong data-i18n="aux_label">辅助输入与支撑：</strong>
+      <span class="aux-chip" data-i18n="aux_1">人类示范</span>
+      <span class="aux-chip" data-i18n="aux_2">局部干预</span>
+      <span class="aux-chip" data-i18n="aux_3">模型辅助开发</span>
+      <span class="aux-chip" data-i18n="aux_4">全局感知</span>
+      <span class="aux-chip" data-i18n="aux_5">局部视觉反馈</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3. THREE CORE ASSETS ==================== -->
+<section class="section band-alt" id="assets">
+  <div class="container">
+    <div class="sec-kicker">03 · Core Assets</div>
+    <h2 class="sec-title" data-i18n="assets_title">三类核心资产</h2>
+    <p class="sec-lead" data-i18n="assets_lead">所有成果按可执行能力、可继承场景与结构化经验三类统一组织，并通过版本与关联关系彼此连接。</p>
+    <div class="asset-grid" id="assetGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== 4. HIERARCHICAL SKILL TREE ==================== -->
+<section class="section" id="tree">
+  <div class="container">
+    <div class="sec-kicker">04 · Layered Skills &amp; Call Tree</div>
+    <h2 class="sec-title" data-i18n="tree_title">分层技能与可展开调用树</h2>
+    <p class="sec-lead" data-i18n="tree_lead">层级用于描述封装范围。不同任务按感知需求与控制精度选择拆分方式，支持跨层调用、分支出口和子技能独立复用。</p>
+    <div class="levels-strip" id="levelsStrip"></div>
+    <div class="tree-layout">
+      <div class="tree-panel">
+        <div class="tree-head">
+          <strong data-i18n="tree_panel_title">笔入笔筒 · 调用树（设计示意）</strong>
+          <span class="tree-hint" data-i18n="tree_panel_hint">点击展开/折叠，选中节点查看接口示意</span>
+        </div>
+        <ul class="tree-list" id="skillTreeRoot"></ul>
+      </div>
+      <div class="inspector" id="treeInspector"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 5. GLOBAL LIBRARY ==================== -->
+<section class="section band-alt" id="library">
+  <div class="container">
+    <div class="sec-kicker">05 · Global Library</div>
+    <h2 class="sec-title" data-i18n="lib_title">全局能力目录（框架视图）</h2>
+    <p class="sec-lead" data-i18n="lib_lead">统一服务人类浏览与 Agent 检索，提供 Skills、Scenes、Experience 三个视图。</p>
+
+    <div class="notice-banner" data-i18n="lib_notice">
+      当前展示包含已迁移条目与待整理条目。标为“待整理”的条目只用于说明迁移范围，源码和证据迁入并核验后才会提供调用入口。检索和加载工具仍在规划中。
+    </div>
+
+    <div class="lib-tabs" role="tablist">
+      <button class="lib-tab active" data-tab="skills" onclick="switchLibTab('skills')">Skills</button>
+      <button class="lib-tab" data-tab="scenes" onclick="switchLibTab('scenes')">Scenes</button>
+      <button class="lib-tab" data-tab="experience" onclick="switchLibTab('experience')">Experience</button>
+    </div>
+
+    <div class="filter-row" id="skillFilters">
+      <input type="search" class="filter-input" id="fQuery" oninput="renderLibrary()" placeholder="搜索关键词 / Skill ID..." />
+      <select class="filter-select" id="fEnv" onchange="renderLibrary()">
+        <option value="all">环境：全部</option><option value="sim">仿真 (Sim)</option><option value="real">真机 (Real)</option><option value="cross">跨环境工具</option>
+      </select>
+      <select class="filter-select" id="fPlat" onchange="renderLibrary()">
+        <option value="all">平台：全部</option><option value="generic">通用接口</option><option value="single">单臂</option><option value="dual">双臂</option>
+      </select>
+      <select class="filter-select" id="fLevel" onchange="renderLibrary()">
+        <option value="all">层级：全部</option><option value="L0">L0 Primitive</option><option value="L1">L1 Atomic</option><option value="L2">L2 Composite</option><option value="L3">L3 Task</option>
+      </select>
+      <select class="filter-select" id="fStatus" onchange="renderLibrary()">
+        <option value="all">验证状态：全部</option><option value="verified">已验证</option><option value="stage">阶段实验</option><option value="pending">待验证</option><option value="blueprint">结构示意</option>
+      </select>
+    </div>
+
+    <div class="lib-grid" id="libGrid"></div>
+
+    <div class="agent-flow">
+      <strong data-i18n="af_label">Agent 基础使用流程：</strong>
+      <span class="af-step" data-i18n="af_1">检索目录</span><span class="af-arrow">→</span>
+      <span class="af-step" data-i18n="af_2">阅读说明与依赖</span><span class="af-arrow">→</span>
+      <span class="af-step" data-i18n="af_3">核对任务条件</span><span class="af-arrow">→</span>
+      <span class="af-step" data-i18n="af_4">组合或适配脚本</span><span class="af-arrow">→</span>
+      <span class="af-step" data-i18n="af_5">验证结果</span><span class="af-arrow">→</span>
+      <span class="af-step" data-i18n="af_6">贡献新版本</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 6. VERSIONING & CONTRIBUTION ==================== -->
+<section class="section" id="contribute">
+  <div class="container">
+    <div class="sec-kicker">06 · Versioning &amp; Contribution</div>
+    <h2 class="sec-title" data-i18n="contrib_title">命名、版本规则与协作 SOP</h2>
+    <p class="sec-lead" data-i18n="contrib_lead">不同技术路线使用独立 Skill ID；同一路线通过不可变版本号演进，版本号与验证状态分离展示。</p>
+
+    <div class="two-col" style="margin-bottom: 30px;">
+      <div>
+        <h3 style="margin:0 0 8px; font-size:17px;" data-i18n="ver_id_t">按技术路线区分 Skill ID</h3>
+        <div class="code-block">grasp-geometric<br/>grasp-visual-servo<br/>grasp-learned-policy</div>
+        <p style="font-size:13px; color:var(--ink-2); margin:8px 0 0;" data-i18n="ver_id_d">
+          实验性版本允许入库，但必须清晰记录当前验证状态与限制；外部索引可追加已知问题、替代建议和推荐状态，并注明更新时间。
+        </p>
+      </div>
+      <div>
+        <h3 style="margin:0 0 8px; font-size:17px;" data-i18n="ver_dir_t">不可变版本目录结构</h3>
+        <div class="code-block"><span class="hl">grasp-visual-servo/</span><br/>├── <span class="gr">1.0.0/</span>   <span class="cm"># 历史版本持续可见、可选</span><br/>├── <span class="gr">1.1.0/</span><br/>└── <span class="gr">2.0.0/</span>   <span class="cm"># 维护者可标记推荐版本</span></div>
+        <p style="font-size:13px; color:var(--ink-2); margin:8px 0 0;" data-i18n="ver_dir_d">
+          高层 Skill 锁定子 Skill 的具体版本，场景及相关依赖保留可追溯的版本信息，避免悄悄破坏既有复现结果。
+        </p>
+      </div>
+    </div>
+
+    <h3 style="margin:0 0 12px; font-size:18px;" data-i18n="contrib_sop_t">协作与贡献流程</h3>
+    <div class="contrib-steps" id="contribSteps"></div>
+    <p style="font-size:13px; color:var(--ink-2); margin:0 0 15px;" data-i18n="contrib_fork_d">
+      个人研究、团队长期实验和独立机器人开发路线可使用 Fork；主库登记相关成果及来源，成熟能力经检查与维护者审查后通过 PR 回流。
+    </p>
+    <table class="clean" id="contribTable"></table>
+  </div>
+</section>
+
+<!-- ==================== 7. CASES, SOURCES & LICENSE ==================== -->
+<section class="section band-alt" id="license">
+  <div class="container">
+    <div class="sec-kicker">07 · Cases, Attribution &amp; License</div>
+    <h2 class="sec-title" data-i18n="lic_title">研究案例方向、来源与许可</h2>
+    <p class="sec-lead" data-i18n="lic_lead">各项研究案例分别标明验证范围、人工参与和完成边界；录像、轨迹与模型资源通过版本、来源和校验信息按需获取。</p>
+
+    <div class="case-grid" id="caseGrid"></div>
+    <div class="video-grid" id="videoGrid"></div>
+
+    <div class="license-bar">
+      <div>
+        <strong data-i18n="lic_badge">源码公开，供非商业用途使用</strong><br/>
+        <span data-i18n="lic_sub">Source-available for non-commercial use. 具体条款以仓库 LICENSE 与第三方说明为准。</span>
+      </div>
+      <a class="btn btn-green" href="https://github.com/efc-robot/CapSule" target="_blank" rel="noopener" data-i18n="lic_btn">查看仓库条款 ↗</a>
+    </div>
+
+    <table class="clean" id="licenseTable" style="margin-bottom:18px;"></table>
+
+    <p style="font-size:13px; color:var(--ink-2); margin:0;" data-i18n="attribution">
+      <strong>致谢与来源：</strong>早期的仿真资产构建、技能分层思想与脚本迭代方法源于 <strong>Table-1000</strong> 项目积累；具体复用内容均保留各自原始来源与许可声明。
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <span><strong>CapSule</strong> — Code-as-Policy Sim–Real Units with Loop-verified Evidence</span>
+    <span><a href="https://github.com/efc-robot/CapSule" target="_blank" rel="noopener">github.com/efc-robot/CapSule</a></span>
+  </div>
+</footer>
+
+<script>
+const CONSOLE_DOCS = [
+  {
+    id: 'overview', code: 'DOC · 01', dot: 'var(--blue)',
+    groupZh: 'FRAMEWORK', labelZh: '框架总览', labelEn: 'Overview',
+    crumb: 'capsule / overview',
+    titleZh: '可执行技能共享基石', titleEn: 'Shared Skill Foundation',
+    leadZh: '把仿真与真机研究中验证过的操作脚本、场景与经验组织成可检索、可组合、可追溯的能力胶囊。',
+    leadEn: 'Organize verified robot scripts, scenes, and experience into searchable, composable, traceable capsules.',
+    cardsZh: [['仿真开发 (Real→Sim)', '搭建物理场景、结合示范迭代脚本，提取候选技能。'], ['真机拟合 (Sim→Real)', '对齐感知、标定、接触与控制差异，建立闭环验证。']],
+    cardsEn: [['Simulation (Real→Sim)', 'Build physical scenes, refine scripts, extract candidate skills.'], ['Hardware Fit (Sim→Real)', 'Close perception, calibration, contact, and control gaps.']],
+    codeHtml: `<span class="cm"># Conceptual schema (planned)</span>\n<span class="kw">Skill</span>      → L0–L3 executable unit\n<span class="kw">Scene</span>      → reusable sim / real env\n<span class="kw">Experience</span> → markdown lessons &amp; bounds`
+  },
+  {
+    id: 'levels', code: 'L0–L3', dot: 'var(--green)',
+    groupZh: 'STRUCTURE', labelZh: '分层技能粒度', labelEn: 'Skill Levels',
+    crumb: 'capsule / taxonomy / levels',
+    titleZh: '四个参考封装层次', titleEn: 'Four Reference Levels',
+    leadZh: '按感知需求、执行连续性和控制精度选择拆分方式，允许跨层调用与混合粒度组合。',
+    leadEn: 'Split tasks based on sensing needs and precision; cross-level composition is supported.',
+    cardsZh: [['L0 · Primitive / L1 · Atomic', '取图、夹爪、轨迹；局部对中、试抬与持握检查。'], ['L2 · Composite / L3 · Task', '完整抓取、交接、搬运；笔入笔筒、倾倒、搭塔。']],
+    cardsEn: [['L0 Primitive / L1 Atomic', 'Capture, gripper, motion; align, trial lift, checks.'], ['L2 Composite / L3 Task', 'Grasp, handover, carry; insert, pour, stack.']],
+    codeHtml: `<span class="str">pen-into-holder</span> (L3)\n ├── pick-pen (L2)\n │    └── wrist-visual-align (L1)\n └── insert-into-holder (L2)`
+  },
+  {
+    id: 'version', code: 'VER · 03', dot: 'var(--amber)',
+    groupZh: 'CONVENTIONS', labelZh: '命名与版本', labelEn: 'Versioning',
+    crumb: 'capsule / versioning',
+    titleZh: '不可变版本与路线 ID', titleEn: 'Immutable Versions',
+    leadZh: '不同技术路线用独立 Skill ID，同路线通过不可变版本号演进，并与验证状态分开展示。',
+    leadEn: 'Distinct routes use distinct Skill IDs; versions are immutable and tracked separately from status.',
+    cardsZh: [['路线命名', 'grasp-geometric · grasp-visual-servo'], ['复现锁定', '高层 Skill 锁定子 Skill 的具体版本号。']],
+    cardsEn: [['Route IDs', 'grasp-geometric · grasp-visual-servo'], ['Reproducible', 'High-level skills pin exact subskill versions.']],
+    codeHtml: `<span class="kw">grasp-visual-servo/</span>\n ├── <span class="str">1.0.0/</span>  <span class="cm"># preserved</span>\n ├── <span class="str">1.1.0/</span>\n └── <span class="str">2.0.0/</span>  <span class="cm"># recommended</span>`
+  },
+  {
+    id: 'agent', code: 'AGT · 04', dot: 'var(--blue)',
+    groupZh: 'WORKFLOW', labelZh: 'Agent 协作', labelEn: 'Agent Flow',
+    crumb: 'capsule / workflow / agent',
+    titleZh: '研究者与 Agent 协同', titleEn: 'Human + Agent Workflow',
+    leadZh: 'Agent 阅读规范、检索资产与组合脚本；研究者设定目标、提供示范与审核贡献。',
+    leadEn: 'Agents discover specs and compose scripts; researchers set goals, guide demos, and review PRs.',
+    cardsZh: [['基础路径', '检索目录 → 核对条件 → 组合适配 → 验证。'], ['回流机制', '成熟的新能力与经验通过 PR 回流主库。']],
+    cardsEn: [['Core Loop', 'Search → check specs → compose → verify.'], ['Contribute', 'Mature skills & lessons flow back via PR.']],
+    codeHtml: `<span class="cm"># Proposed interfaces (not yet active)</span>\n<span class="kw">Status</span>: catalog schema &amp; docs first\n<span class="kw">Scope</span>:  discovery → adapt → PR review`
+  },
+  {
+    id: 'contrib', code: 'PR · 05', dot: 'var(--orange)',
+    groupZh: 'COMMUNITY', labelZh: '贡献与许可', labelEn: 'Contribute',
+    crumb: 'capsule / contributing',
+    titleZh: 'Fork → PR 审查闭环', titleEn: 'Fork → PR Review Loop',
+    leadZh: '所有贡献遵循统一模板，经自动检查与维护者审查后合入目录。',
+    leadEn: 'Contributions follow shared templates with automated checks and maintainer review.',
+    cardsZh: [['四类贡献', '新 Skill · 新版本 · 新 Scene · Experience'], ['开源许可', '代码 PolyForm NC · 文档 CC BY-NC 4.0']],
+    cardsEn: [['Four Types', 'Skill · Version · Scene · Experience'], ['Licensing', 'Code PolyForm NC · Docs CC BY-NC 4.0']],
+    codeHtml: `<span class="str">Fork</span> → Search → Reuse/Build → Check\n     → <span class="kw">Pull Request</span> → Review → Merge`
+  }
+];
+
+const I18N = {
+  zh: {
+    nav_intro: '项目介绍', nav_workflow: '研发流程', nav_assets: '三类资产', nav_tree: '技能树',
+    nav_library: '能力目录', nav_contribute: '使用与贡献', nav_license: '来源与许可',
+    hero_eyebrow: '面向机器人研究与工程开发的可执行技能共享基石',
+    hero_tagline: '从一次实验，积累下一项任务可以复用的能力。',
+    hero_desc: 'CapSule 汇集不同粒度的机器人 Skill、可复用场景与实验经验，连接仿真开发、真机拟合和泛化验证，为研究者与 AI Agent 提供共同开发的基础。',
+    hp_1_t: '分层能力', hp_1_d: 'L0–L3 自由组合与复用',
+    hp_2_t: '可复用场景', hp_2_d: '仿真资产与真机布置',
+    hp_3_t: '实验经验', hp_3_d: '差异分析与适用边界',
+    cta_library: '浏览能力库 →', cta_workflow: '理解研发流程',
+    deck_hint: '拖动切换控制台视图',
+    intro_title: '项目介绍与四层系统架构',
+    intro_lead: '将分散在实验中的操作脚本、感知方法、场景资产和实验经验组织成可检索、可组合、可持续扩展的公共基石。',
+    intro_p1: 'CapSule 以不同粒度的 <strong>Skill</strong> 为基本能力单元，支持从底层执行到完整任务的分层组合。仿真与真机分别积累自己的技能与验证证据，通过任务迁移、反馈迭代和经验总结建立联系。',
+    intro_p2: '研究者及其 AI Agent 可以从已有成果出发，检索所需能力、阅读使用条件、组合执行脚本、开发缺失技能，并通过 PR 将新成果贡献回来。长期支撑机器人操作、感知、仿真、Real2Sim、Sim2Real、传感器与工程系统等研究方向。',
+    role_agent_t: 'AI Agent 的职责', role_agent_d: '阅读规范、检索资产、理解接口、组合脚本并辅助开发缺失能力。',
+    role_human_t: '研究者的职责', role_human_d: '提出研究目标、提供示范与反馈、查看实验结果并审查合入贡献。',
+    arch_l1_t: '使用入口', arch_l1_d: '官网、Library 目录与 Agent 工作规范，用于发现和理解已有成果。',
+    arch_l2_t: '资产组织', arch_l2_d: '统一保存可复用的可执行能力、场景资产与结构化实验积累。',
+    arch_l3_t: '开发约定', arch_l3_d: '资产描述格式、不可变版本号、依赖锁定与 PR 贡献规范。',
+    arch_l4_t: '实际执行', arch_l4_d: '仿真环境、机器人 SDK、传感器与设备接口，在对应环境中运行与验证。',
+    arch_note: '注：<code>skills/</code> 存放具体能力实现，<code>library/</code> 提供公开目录。检索工具仍在规划中，页面不会把拟议接口当作可用命令。',
+    sop_title: '研发 SOP：五阶段闭环流程',
+    sop_lead: '从任务分析到能力沉淀是常见的完整路径。具体研究工作可根据已有能力和目标，从适合的阶段切入。',
+    sop_fig_note: 'v1 SOP 图稿 · 视觉反馈支撑与真机阶段的连接将持续优化',
+    aux_label: '辅助输入与支撑：',
+    aux_1: '人类示范', aux_2: '局部干预', aux_3: '模型辅助开发', aux_4: '全局感知', aux_5: '局部视觉反馈',
+    assets_title: '三类核心资产',
+    assets_lead: '所有成果按可执行能力、可继承场景与结构化经验三类统一组织，并通过版本与关联关系彼此连接。',
+    tree_title: '分层技能与可展开调用树',
+    tree_lead: '层级用于描述封装范围。不同任务按感知需求与控制精度选择拆分方式，支持跨层调用、分支出口和子技能独立复用。',
+    tree_panel_title: '笔入笔筒 · 调用树（设计示意）',
+    tree_panel_hint: '点击展开/折叠，选中节点查看接口示意',
+    lib_title: '全局能力目录（框架视图）',
+    lib_lead: '统一服务人类浏览与 Agent 检索，提供 Skills、Scenes、Experience 三个视图。',
+    lib_notice: '当前展示包含已迁移条目与待整理条目。标为“待整理”的条目只用于说明迁移范围，源码和证据迁入并核验后才会提供调用入口。检索和加载工具仍在规划中。',
+    af_label: 'Agent 基础使用流程：',
+    af_1: '检索目录', af_2: '阅读说明与依赖', af_3: '核对任务条件', af_4: '组合或适配脚本', af_5: '验证结果', af_6: '贡献新版本',
+    contrib_title: '命名、版本规则与协作 SOP',
+    contrib_lead: '不同技术路线使用独立 Skill ID；同一路线通过不可变版本号演进，版本号与验证状态分离展示。',
+    ver_id_t: '按技术路线区分 Skill ID',
+    ver_id_d: '实验性版本允许入库，但必须清晰记录当前验证状态与限制；外部索引可追加已知问题、替代建议和推荐状态，并注明更新时间。',
+    ver_dir_t: '不可变版本目录结构',
+    ver_dir_d: '高层 Skill 锁定子 Skill 的具体版本，场景及相关依赖保留可追溯的版本信息，避免悄悄破坏既有复现结果。',
+    contrib_sop_t: '协作与贡献流程',
+    contrib_fork_d: '个人研究、团队长期实验和独立机器人开发路线可使用 Fork；主库登记相关成果及来源，成熟能力经检查与维护者审查后通过 PR 回流。',
+    lic_title: '研究案例方向、来源与许可',
+    lic_lead: '各项研究案例分别标明验证范围、人工参与和完成边界；录像、轨迹与模型资源通过版本、来源和校验信息按需获取。',
+    lic_badge: '源码公开，供非商业用途使用',
+    lic_sub: 'Source-available for non-commercial use. 具体条款以仓库 LICENSE 与第三方说明为准。',
+    lic_btn: '查看仓库条款 ↗',
+    attribution: '<strong>致谢与来源：</strong>早期的仿真资产构建、技能分层思想与脚本迭代方法源于 <strong>Table-1000</strong> 项目积累；具体复用内容均保留各自原始来源与许可声明。'
+  },
+  en: {
+    nav_intro: 'Overview', nav_workflow: 'Workflow', nav_assets: 'Assets', nav_tree: 'Skill Tree',
+    nav_library: 'Library', nav_contribute: 'Contribute', nav_license: 'License',
+    hero_eyebrow: 'A shared foundation of executable skills for robotics research and engineering',
+    hero_tagline: 'Build on what has already been learned.',
+    hero_desc: 'CapSule brings together executable robot skills, reusable scenes, and experimental experience across simulation and real-world development. Researchers and AI agents can discover, compose, adapt, and contribute capabilities with traceable versions and verification evidence.',
+    hp_1_t: 'Layered Skills', hp_1_d: 'L0–L3 composable units',
+    hp_2_t: 'Reusable Scenes', hp_2_d: 'Sim & real setup guides',
+    hp_3_t: 'Experience', hp_3_d: 'Gaps, failures & bounds',
+    cta_library: 'Explore the Library →', cta_workflow: 'Explore the Workflow',
+    deck_hint: 'Slide to switch console view',
+    intro_title: 'Overview & Four-Layer Architecture',
+    intro_lead: 'Organizing manipulation scripts, perception routines, scene assets, and experimental lessons into a searchable, composable, extensible foundation.',
+    intro_p1: 'CapSule treats multi-granularity <strong>Skills</strong> as its fundamental unit, enabling layered composition from low-level execution to full tasks. Simulation and real-world tracks accumulate their own skills and evidence while staying connected through transfer and feedback.',
+    intro_p2: 'Researchers and their AI agents start from existing work—retrieving capabilities, checking preconditions, composing scripts, developing missing skills, and contributing back via PRs. It supports manipulation, perception, simulation, Real2Sim, Sim2Real, sensing, and engineering systems.',
+    role_agent_t: 'Role of AI Agents', role_agent_d: 'Read conventions, search assets, inspect interfaces, compose scripts, and assist with developing missing skills.',
+    role_human_t: 'Role of Researchers', role_human_d: 'Define goals, provide demonstrations and feedback, evaluate results, and review incoming contributions.',
+    arch_l1_t: 'Entry Layer', arch_l1_d: 'Website, Library catalog, and Agent conventions for discovering existing work.',
+    arch_l2_t: 'Asset Layer', arch_l2_d: 'Unified storage for reusable Skills, Scenes, and structured Experience.',
+    arch_l3_t: 'Contract Layer', arch_l3_d: 'Metadata schemas, immutable versions, dependency pinning, and PR guidelines.',
+    arch_l4_t: 'Execution Layer', arch_l4_d: 'Simulators, robot SDKs, sensors, and hardware interfaces where skills run and verify.',
+    arch_note: 'Note: <code>skills/</code> hosts implementations and <code>library/</code> provides the public catalog. Search tooling remains planned and is not presented as an active command.',
+    sop_title: 'R&D SOP: Five-Stage Closed Loop',
+    sop_lead: 'From task analysis to capability accumulation represents the full path; projects may enter at the stage that matches existing assets and research goals.',
+    sop_fig_note: 'v1 SOP figure · Visual feedback links to real-world adaptation will be refined',
+    aux_label: 'Supporting Inputs: ',
+    aux_1: 'Human demos', aux_2: 'Local intervention', aux_3: 'Model-assisted dev', aux_4: 'Global perception', aux_5: 'Local visual feedback',
+    assets_title: 'Three Core Asset Types',
+    assets_lead: 'Every contribution is organized as an executable Skill, an inheritable Scene, or structured Experience—linked together with traceable versions.',
+    tree_title: 'Layered Skills & Interactive Call Tree',
+    tree_lead: 'Levels describe encapsulation scope. Tasks choose splits based on sensing needs and control precision, allowing cross-level calls and independent subskill reuse.',
+    tree_panel_title: 'Pen-into-Holder · Call Tree (Blueprint)',
+    tree_panel_hint: 'Click to expand/collapse; select a node to inspect',
+    lib_title: 'Global Library (Framework View)',
+    lib_lead: 'One unified catalog for human browsing and Agent retrieval across Skills, Scenes, and Experience.',
+    lib_notice: 'The catalog includes migrated entries and migration targets. Migration targets describe scope only. Code and evidence links become callable entries after migration and verification. Search and loading tools remain planned.',
+    af_label: 'Basic Agent Workflow: ',
+    af_1: 'Search catalog', af_2: 'Read specs & deps', af_3: 'Check conditions', af_4: 'Compose or adapt', af_5: 'Verify results', af_6: 'Contribute version',
+    contrib_title: 'Naming, Versioning & Contribution SOP',
+    contrib_lead: 'Distinct technical routes get distinct Skill IDs; each route evolves via immutable versions tracked separately from verification status.',
+    ver_id_t: 'Route-based Skill IDs',
+    ver_id_d: 'Experimental versions may be archived if their current status and limitations are explicitly documented; external indexes can append known issues and recommendations.',
+    ver_dir_t: 'Immutable Version Layout',
+    ver_dir_d: 'Higher-level skills pin exact subskill versions; scenes and dependencies keep traceable version metadata to preserve reproducibility.',
+    contrib_sop_t: 'Contribution Workflow',
+    contrib_fork_d: 'Individual studies and independent robot platforms may develop in forks; mature capabilities flow back into the main catalog through reviewed PRs.',
+    lic_title: 'Case Directions, Attribution & License',
+    lic_lead: 'Each case states its verified scope, human involvement, and boundaries. Large media, trajectories, and models are linked with version and checksum metadata.',
+    lic_badge: 'Source-available for non-commercial use',
+    lic_sub: 'Refer to repository LICENSE files and third-party notices for complete terms.',
+    lic_btn: 'View Terms on GitHub ↗',
+    attribution: '<strong>Attribution:</strong> Early simulation assets, skill layering, and iterative scripting patterns originated from <strong>Table-1000</strong>. Reused third-party content retains its original source and license.'
+  }
+};
+
+const STAGES = {
+  zh: [
+    ['01', '任务分析', '明确目标与成功判据，检索技能、场景和经验，构建技能组合计划。', '产出：复用清单、缺口与初步技能树'],
+    ['02', '仿真开发', '构建物理场景，结合示范迭代脚本，测试扰动与关键环节。', '产出：仿真技能、场景与候选方法'],
+    ['03', '真机拟合', '处理感知、标定、接触与控制差异，按实际观测需求细化局部逻辑。', '产出：真机技能与待测版本'],
+    ['04', '泛化验证', '面向新物体、新布局或新任务测试冻结版本，记录结果与干预。', '产出：适用范围、结果与缺口'],
+    ['05', '能力沉淀', '整理技能、场景、经验和证据，提交 PR 并经审查入库。', '产出：可检索复用的版本化资产', true]
+  ],
+  en: [
+    ['01', 'Task Analysis', 'Define goals and criteria; search skills, scenes, and experience; draft the skill tree.', 'Output: Reuse list, gaps & draft tree'],
+    ['02', 'Simulation', 'Build physical scenes, iterate scripts with demos, and test under disturbances.', 'Output: Sim skills, scenes & candidates'],
+    ['03', 'Real-world Fit', 'Bridge perception, calibration, contact, and control gaps; refine local observation steps.', 'Output: Hardware skills & test version'],
+    ['04', 'Generalization', 'Test frozen versions on new objects, layouts, or tasks; log results and intervention.', 'Output: Verified scope & gap list'],
+    ['05', 'Accumulation', 'Package skills, scenes, experience, and evidence; submit a PR for review.', 'Output: Versioned reusable assets', true]
+  ]
+};
+
+const LOOPS = {
+  zh: [
+    ['green', '已有能力复用', '任务分析发现合适技能时，直接进入真机拟合或验证。'],
+    ['orange', '阶段内部迭代', '仿真或真机出现偏差时，定位问题、修改实现并重新验证。'],
+    ['orange', '泛化反馈回流', '新任务暴露能力缺口时，返回相应的仿真开发或真机拟合。'],
+    ['green', '持续积累闭环', '通过审查的成果进入能力库，成为下一项任务的起点。']
+  ],
+  en: [
+    ['green', 'Direct Reuse', 'When suitable skills exist, jump straight to real-world fit or verification.'],
+    ['orange', 'In-stage Iteration', 'When sim or real execution deviates, diagnose, revise, and re-verify.'],
+    ['orange', 'Transfer Feedback', 'When new tasks reveal gaps, return to simulation or hardware adaptation.'],
+    ['green', 'Continuous Growth', 'Reviewed assets enter the Library and serve as the next task’s baseline.']
+  ]
+};
+
+const ASSETS = {
+  zh: [
+    { badge: 'SKILL', cls: 'pb-blue', title: 'Skill（可执行技能）', desc: '不同层次的可执行脚本与代码模块统一称为 Skill，支持底层工具到完整任务的组合调用。', items: [['环境与平台', '仿真 / 真机 / 跨环境'], ['层级与版本', 'L0–L3 · 推荐与历史版本'], ['使用与条件', '入口、参数、观测与标定'], ['组合与验证', '子 Skill 版本 · 实测范围'], ['关联资料', '方法特点 · Scene · Experience']] },
+    { badge: 'SCENE', cls: 'pb-green', title: 'Scene（可复用场景）', desc: '场景本身是可以继承和复用的研究资产。同型号机器人与夹爪共用平台能力，运行时绑定现场标定。', items: [['仿真场景', '机器人、物体、几何与物理'], ['仿真配置', '相机、初态与任务布局'], ['真机场景', '工作台布置与物体尺寸'], ['初始化', '重置方法与参考照片'], ['标定要求', '设备与相机标定约束']] },
+    { badge: 'EXPERIENCE', cls: 'pb-orange', title: 'Experience（实验经验）', desc: '以 Markdown 为主要载体，便于研究者阅读，也便于 AI Agent 按当前问题精准检索查阅。', items: [['方法解释', '为什么采用当前实现'], ['失败分析', '典型偏差与根因归类'], ['迁移差异', 'Sim 到 Real 的关键 gap'], ['适用边界', '有效条件与人工介入说明'], ['版本关联', '绑定 Skill / Scene 版本']] }
+  ],
+  en: [
+    { badge: 'SKILL', cls: 'pb-blue', title: 'Skill (Executable)', desc: 'Executable scripts and code modules across all granularities, composable from low-level tools to full tasks.', items: [['Env & Platform', 'Sim / Real / Cross-env'], ['Level & Version', 'L0–L3 · Recommended & history'], ['Usage & Precond', 'Entry, args, obs & calibration'], ['Deps & Scope', 'Subskill versions · Evidence'], ['Links', 'Trade-offs · Scene · Experience']] },
+    { badge: 'SCENE', cls: 'pb-green', title: 'Scene (Reusable Env)', desc: 'Inheritable environment assets. Same robot/gripper models share platform skills while binding local calibration at runtime.', items: [['Sim Scene', 'Robot, objects, geometry & physics'], ['Sim Config', 'Cameras, init states & layout'], ['Real Scene', 'Workbench layout & object sizes'], ['Setup', 'Reset procedure & reference photos'], ['Calibration', 'Required sensor/frame checks']] },
+    { badge: 'EXPERIENCE', cls: 'pb-orange', title: 'Experience (Notes)', desc: 'Markdown-first knowledge cards readable by both researchers and AI agents debugging specific failure modes.', items: [['Rationale', 'Why a method was chosen'], ['Failure Analysis', 'Typical deviations & root causes'], ['Transfer Gap', 'Key Sim-to-Real differences'], ['Boundaries', 'Valid scope & human involvement'], ['Links', 'Bound to Skill / Scene versions']] }
+  ]
+};
+
+const LEVELS = {
+  zh: [['L0', 'Primitive Skill', '取图、状态读取、夹爪动作、轨迹执行'], ['L1', 'Atomic Skill', '局部对中、试抬、持握检查'], ['L2', 'Composite Skill', '完整抓取、双臂交接、搬运'], ['L3', 'Task Skill', '笔入笔筒、倾倒、搭塔']],
+  en: [['L0', 'Primitive Skill', 'Image capture, state read, gripper, trajectory'], ['L1', 'Atomic Skill', 'Local align, trial lift, grasp check'], ['L2', 'Composite Skill', 'Full grasp, handover, carry'], ['L3', 'Task Skill', 'Pen-into-holder, pouring, stacking']]
+};
+
+const SKILL_TREE = {
+  id: 'pen-root', lv: 'L3', nameZh: '笔入笔筒', nameEn: 'Pen-into-Holder',
+  descZh: '完整任务示意：将桌面上的笔抓起、搬运、对准笔筒口并稳定放入后撤离。支持按节点独立查看与复用子技能。',
+  descEn: 'Illustrative full task: pick up a pen, carry it to the holder, align the tip, insert under control, release, and retreat.',
+  ver: 'blueprint (example)', preZh: '笔与笔筒在工作空间内可见；机器人与相机标定有效', preEn: 'Pen and holder visible; robot & cameras calibrated',
+  postZh: '笔稳定直立于笔筒内，机械臂安全撤离', postEn: 'Pen resting inside holder; arm safely retreated',
+  branchZh: '任一关键检查失败时转入安全停止或局部重规划出口', branchEn: 'Safe stop or local retry on failed check',
+  children: [
+    {
+      id: 'pick-pen', lv: 'L2', nameZh: '取笔', nameEn: 'Pick Pen', shared: true,
+      descZh: '可复用的长细物体抓取组合技能，可单独用于其他桌面任务。', descEn: 'Reusable composite skill for grasping elongated objects.',
+      ver: 'blueprint', preZh: '目标物体未持握，夹爪张开', preEn: 'Target ungrasped; gripper open', postZh: '物体稳定持握并离开桌面', postEn: 'Object stably held above desk',
+      branchZh: '对中或试抬失败 → 回退重新定位或停止', branchEn: 'Align/lift fail → re-localize or stop',
+      children: [
+        { id: 'loc-pen', lv: 'L1', nameZh: '定位目标', nameEn: 'Locate Target', descZh: '利用全局感知估计目标粗略区域与抓取方向。', descEn: 'Estimate coarse pose and grasp axis using global view.', ver: 'blueprint', preZh: '全局相机帧可用', preEn: 'Global camera frame ready', postZh: '获得有效目标候选位姿', postEn: 'Valid target pose candidate', branchZh: '遮挡/低置信 → 重新观察', branchEn: 'Occlusion → re-observe' },
+        { id: 'approach', lv: 'L0', nameZh: '高位接近', nameEn: 'Pre-grasp Approach', descZh: '规划无碰撞轨迹抵达目标上方安全高度。', descEn: 'Plan collision-free motion above the target.', ver: 'blueprint', preZh: '已获取目标候选位姿', preEn: 'Target candidate available', postZh: '末端到达预抓位', postEn: 'End-effector at pre-grasp pose', branchZh: '无解/碰撞风险 → 安全中止', branchEn: 'IK/collision risk → abort' },
+        { id: 'wrist-align', lv: 'L1', nameZh: '腕部视觉对中', nameEn: 'Wrist Visual Align', shared: true, exit: true, descZh: '共享原子能力：使用局部腕部相机收敛横向与角度误差。', descEn: 'Shared atomic skill: converge XY/angle offset via wrist camera.', ver: 'blueprint', preZh: '腕部视角清晰看到目标', preEn: 'Target visible in wrist view', postZh: '对中误差低于阈值', postEn: 'Alignment offset within tolerance', branchZh: '持续漂移 → 抬升复测（失败出口）', branchEn: 'Drift → lift & retry (exit)' },
+        { id: 'close-grip', lv: 'L0', nameZh: '闭爪', nameEn: 'Close Gripper', descZh: '按目标直径与力控/开度参数闭合夹爪。', descEn: 'Close gripper with object-appropriate width/force.', ver: 'blueprint', preZh: '完成对中并降至抓取高度', preEn: 'Aligned at grasp height', postZh: '夹爪到位并读回反馈', postEn: 'Gripper state read back', branchZh: '空夹检测 → 触发重试', branchEn: 'Empty close → retry' },
+        { id: 'lift-check', lv: 'L1', nameZh: '试抬与持握检查', nameEn: 'Trial Lift & Check', shared: true, exit: true, descZh: '共享原子能力：小幅抬升并核验物体是否稳定随动。', descEn: 'Shared atomic skill: lift slightly and confirm stable grasp.', ver: 'blueprint', preZh: '夹爪已完成闭合', preEn: 'Gripper closed', postZh: '确认持握稳定，允许搬运', postEn: 'Stable hold confirmed', branchZh: '滑脱/空抓 → 返回定位或停机', branchEn: 'Slip/drop → re-locate or stop' }
+      ]
+    },
+    { id: 'carry', lv: 'L2', nameZh: '搬运至笔筒', nameEn: 'Carry to Holder', descZh: '保持持握安全姿态，从取笔区过渡到笔筒上方预备位。', descEn: 'Transport pen safely above the holder workspace.', ver: 'blueprint', preZh: '持握检查通过', preEn: 'Grasp check passed', postZh: '笔尖抵达笔筒上方安全高度', postEn: 'Pen positioned above holder rim', branchZh: '异常中断 → 保持持握原地悬停', branchEn: 'Fault → hold safely in place' },
+    {
+      id: 'insert', lv: 'L2', nameZh: '插入笔筒', nameEn: 'Insert into Holder', descZh: '围绕筒口定位与细粒度下降组织的放置组合技能。', descEn: 'Composite insertion sequence centered on rim alignment.',
+      ver: 'blueprint', preZh: '持笔抵达笔筒上方', preEn: 'Holding pen above holder', postZh: '笔进入筒内并确认支撑稳定', postEn: 'Pen inside holder and stable', branchZh: '遇阻/偏心 → 抬起重新对中', branchEn: 'Contact/offset → retract & realign',
+      children: [
+        { id: 'loc-rim', lv: 'L1', nameZh: '定位筒口', nameEn: 'Locate Holder Rim', descZh: '结合全局/局部视觉估计筒口中心与口径范围。', descEn: 'Estimate holder opening center and radius.', ver: 'blueprint', preZh: '笔筒位于相机视野内', preEn: 'Holder visible', postZh: '获得筒口中心与安全裕度', postEn: 'Rim center & margin estimated', branchZh: '视角受遮挡 → 调整观察位', branchEn: 'Occluded → adjust viewpoint' },
+        { id: 'tip-align', lv: 'L1', nameZh: '笔尖对中', nameEn: 'Tip Alignment', shared: true, exit: true, descZh: '复用对中思路，将笔尖与筒口中心对齐。', descEn: 'Reuses alignment primitive for tip-to-rim centering.', ver: 'blueprint', preZh: '筒口与笔尖位置可观测', preEn: 'Tip & rim observable', postZh: '水平偏差处于可插入范围', postEn: 'Offset inside insertion margin', branchZh: '偏差超界 → 禁止下降（保护出口）', branchEn: 'Out of margin → block descent' },
+        { id: 'descent', lv: 'L0', nameZh: '受控下降', nameEn: 'Controlled Descent', exit: true, descZh: '低速分段下降，配合状态回读防止磕碰倾倒。', descEn: 'Slow segmented descent with state monitoring.', ver: 'blueprint', preZh: '笔尖对中完成', preEn: 'Tip aligned', postZh: '抵达目标插入深度', postEn: 'Target depth reached', branchZh: '异常阻力 → 立即停止并回退', branchEn: 'High resistance → halt & retract' },
+        { id: 'place-check', lv: 'L1', nameZh: '放置检查', nameEn: 'Placement Check', descZh: '通过视觉与末端状态判断笔是否处于筒内稳定位置。', descEn: 'Verify pen rests securely inside holder.', ver: 'blueprint', preZh: '下降完成', preEn: 'Descent complete', postZh: '允许进入释放阶段', postEn: 'Cleared for release', branchZh: '未入筒 → 禁止张爪', branchEn: 'Not inside → hold release' }
+      ]
+    },
+    { id: 'release', lv: 'L2', nameZh: '释放与撤离', nameEn: 'Release & Retreat', shared: true, descZh: '张开夹爪、竖直平滑撤离至安全位，避免碰倒目标。', descEn: 'Open gripper and retract smoothly to clear workspace.', ver: 'blueprint', preZh: '放置检查通过', preEn: 'Placement verified', postZh: '任务完成，机械臂回到安全姿态', postEn: 'Task finished; arm safely cleared', branchZh: '撤离后做最终终态确认', branchEn: 'Final post-retreat verification' }
+  ]
+};
+
+const LIB_DATA = {
+  skills: [
+    { id: 'camera-capture', nameZh: '取图与状态读取', nameEn: 'Image & State Read', ver: '0.1.0 (示意)', env: 'cross', plat: 'generic', level: 'L0', status: 'blueprint', descZh: '读取相机帧、时间戳及关节/夹爪状态。', descEn: 'Read camera frames, timestamps, and robot joint/gripper states.' },
+    { id: 'wrist-visual-align', nameZh: '腕部视觉对中', nameEn: 'Wrist Visual Align', ver: '0.1.0 (示意)', env: 'real', plat: 'single', level: 'L1', status: 'stage', descZh: '结合腕部局部反馈收敛末端对中偏差。', descEn: 'Converge end-effector offset via local wrist camera feedback.' },
+    { id: 'trial-lift-check', nameZh: '试抬与持握检查', nameEn: 'Trial Lift & Check', ver: '0.1.0 (示意)', env: 'cross', plat: 'generic', level: 'L1', status: 'blueprint', descZh: '小幅抬升验证物体是否随动，避免空抓进入搬运。', descEn: 'Verify stable grasp via small trial lift before transport.' },
+    { id: 'grasp-geometric', nameZh: '几何抓取路线', nameEn: 'Geometric Grasp', ver: '1.0.0 (示意)', env: 'sim', plat: 'single', level: 'L2', status: 'blueprint', descZh: '基于几何与规划约束生成候选抓取。', descEn: 'Generate grasp candidates from geometry and planner constraints.' },
+    { id: 'grasp-visual-servo', nameZh: '视觉伺服抓取路线', nameEn: 'Visual-Servo Grasp', ver: '1.1.0 (示意)', env: 'real', plat: 'single', level: 'L2', status: 'stage', descZh: '独立 Skill ID 路线示例：闭环修正抓取对中误差。', descEn: 'Distinct route ID example: closed-loop grasp alignment.' },
+    { id: 'dual-arm-handover', nameZh: '双臂交接', nameEn: 'Dual-Arm Handover', ver: '0.1.0 (示意)', env: 'sim', plat: 'dual', level: 'L2', status: 'blueprint', descZh: '在双臂工作空间内安全交接持握物体。', descEn: 'Coordinate safe object handover between two arms.' },
+    { id: 'pen-into-holder', nameZh: '笔入笔筒', nameEn: 'Pen-into-Holder', ver: '0.1.0 (示意)', env: 'real', plat: 'single', level: 'L3', status: 'stage', descZh: '抓取、搬运、筒口对中、受控插入与撤离组合验证。', descEn: 'Pick, carry, rim-align, insert, release, and retreat case.' },
+    { id: 'granular-pour', nameZh: '颗粒倾倒', nameEn: 'Granular Pouring', ver: '0.1.0 (示意)', env: 'cross', plat: 'single', level: 'L3', status: 'pending', descZh: '涉及分段倾倒与状态反馈，真机完整效果待进一步验证。', descEn: 'Segmented pouring with state feedback; real-world verification pending.' },
+    { id: 'block-stacking', nameZh: '搭塔阶段实验', nameEn: 'Block Stacking', ver: '0.1.0 (示意)', env: 'cross', plat: 'dual', level: 'L3', status: 'stage', descZh: '探索长程操作拆分、阶段边界与稳定放置。', descEn: 'Long-horizon task decomposition, boundaries, and stable placement.' }
+  ],
+  scenes: [
+    { id: 'sim-tabletop-base', nameZh: '桌面操作仿真基座', nameEn: 'Tabletop Sim Base', ver: 'template', descZh: '包含机器人、桌面几何、物理参数、相机位与初态布局模板。', descEn: 'Template with robot, desk geometry, physics, cameras, and init states.' },
+    { id: 'real-workbench-guide', nameZh: '真机工作台布置说明', nameEn: 'Real Workbench Guide', ver: 'template', descZh: '记录工作台摆放、物体尺寸、初始化步骤、参考照片与标定要求。', descEn: 'Documents layout, object sizes, reset routine, photos, and calibration.' },
+    { id: 'desktop-scan-asset', nameZh: '桌面扫描场景资产', nameEn: 'Desktop Scan Scene', ver: 'case', descZh: '通过扫描构建真实桌面场景资产，支撑 Real2Sim 对齐。', descEn: 'Scanned tabletop scene assets supporting Real2Sim alignment.' }
+  ],
+  experience: [
+    { id: 'exp-sim-to-real-gap', nameZh: '感知与标定偏差诊断', nameEn: 'Perception & Calibration Gap', ver: 'md', descZh: '记录如何区分全局定位误差与局部对中偏差，并回流修正。', descEn: 'Distinguishing global localization error from local alignment drift.' },
+    { id: 'exp-task-splitting', nameZh: '面向观测边界的任务拆分', nameEn: 'Observation-Driven Splitting', ver: 'md', descZh: '说明为何在观测会改变下一动作选择处拆分 Skill 边界。', descEn: 'Splitting skills where observations govern the next action choice.' },
+    { id: 'exp-granularity-tradeoff', nameZh: '倾倒与动态反馈经验', nameEn: 'Dynamic Feedback Notes', ver: 'md', descZh: '总结颗粒倾倒等动态任务中的时间节拍、状态回读与待验证项。', descEn: 'Notes on timing, state readback, and open items in pouring tasks.' }
+  ]
+};
+
+const CONTRIB_STEPS = {
+  zh: ['Fork', '检索已有资产', '复用或开发', '完成检查与说明', '提交 PR', '维护者审查', '合入与更新目录'],
+  en: ['Fork', 'Search Assets', 'Reuse or Build', 'Check & Document', 'Open PR', 'Maintainer Review', 'Merge & Index']
+};
+const CONTRIB_ROWS = {
+  zh: [['类型', '提交时需要说明的内容'], ['新 Skill', '实现、接口、调用条件、示例、依赖及当前验证结果'], ['Skill 新版本', '来源版本、变更内容、影响范围与验证记录'], ['新 Scene', '场景构成、初始化方式、资源来源和使用方法'], ['Experience', '背景、观察、分析、适用条件与相关证据']],
+  en: [['Contribution', 'Required Documentation'], ['New Skill', 'Implementation, interface, preconditions, examples, deps & verification'], ['New Skill Version', 'Base version, changes, impact scope & verification record'], ['New Scene', 'Scene composition, reset method, asset source & usage guide'], ['Experience', 'Context, observations, analysis, valid scope & evidence']]
+};
+const VIDEOS = {
+  zh: [
+    ['sim-folding.mp4','仿真叠衣服','柔性物体操作与接管恢复','Simulation · 17.28 s'],
+    ['sim-toast-development.mp4','仿真烤吐司','多阶段任务开发演示','Development demo · 49.88 s'],
+    ['sim-tower-recovery.mp4','仿真搭塔','刚体操作、双臂协作与恢复','Simulation · 37.80 s'],
+    ['sim-mahjong-recovery.mp4','仿真麻将碰杠','推牌、抓取和动作组合','Simulation · 23.88 s'],
+    ['sim-pour-success-suffix.mp4','仿真控流倒水','成功后缀片段，完整任务边界待整理','Success suffix · 5.32 s'],
+    ['real-pen-holder-accelerated.mp4','真机笔入笔筒','复用执行、观测、局部纠偏与抓放能力','Real robot · 4:36'],
+    ['sim-pour-round5.mp4','颗粒倾倒仿真','仿真策略与场景迭代','Simulation · 51.40 s'],
+    ['real-pour-accelerated.mp4','颗粒倾倒真机','仿真结构迁移后的真机执行，入碗比例未计数','Real robot · 3:56'],
+    ['real-tower-showcase-full.mp4','真机搭塔整塔展示','多阶段真机研发与三视角记录','Real robot · 12:41']
+  ],
+  en: [
+    ['sim-folding.mp4','Simulation Folding','Flexible-object operation and recovery','Simulation · 17.28 s'],
+    ['sim-toast-development.mp4','Simulation Toast','Multi-stage task development demo','Development demo · 49.88 s'],
+    ['sim-tower-recovery.mp4','Simulation Tower','Rigid manipulation, bimanual coordination, and recovery','Simulation · 37.80 s'],
+    ['sim-mahjong-recovery.mp4','Simulation Mahjong','Pushing, grasping, and composition','Simulation · 23.88 s'],
+    ['sim-pour-success-suffix.mp4','Simulation Pouring','Success suffix, full task boundary pending','Success suffix · 5.32 s'],
+    ['real-pen-holder-accelerated.mp4','Real Pen Placement','Reuse of execution, observation, local correction, and grasp-place skills','Real robot · 4:36'],
+    ['sim-pour-round5.mp4','Simulation Pouring Round 5','Simulation strategy and scene iteration','Simulation · 51.40 s'],
+    ['real-pour-accelerated.mp4','Real Pouring','Real execution after simulation transfer, pour ratio not counted','Real robot · 3:56'],
+    ['real-tower-showcase-full.mp4','Real Tower Showcase','Multi-stage real-world development record','Real robot · 12:41']
+  ]
+};
+const CASES = {
+  zh: [['仿真任务积累', '构建可复用的物理场景、基础技能与脚本迭代范式。'], ['真机笔入笔筒', '验证抓取、视觉对中、受控插入与释放撤离的分层闭环。'], ['颗粒倾倒（待完整验证）', '探索分段倾倒与状态反馈，明确标注真机待验证边界。'], ['搭塔阶段实验', '开展多阶段操作拆分、局部纠偏与稳定性边界探索。'], ['自主标定', '辅助建立传感器与执行器参考系，支撑真机拟合。'], ['桌面扫描', '探索从真实工作台构建可复用场景资产的 Real2Sim 流程。']],
+  en: [['Simulation Task Archive', 'Reusable physical scenes, base skills, and iterative scripting patterns.'], ['Real Pen-into-Holder', 'Layered loop covering grasp, visual alignment, insertion, and retreat.'], ['Granular Pouring (Pending)', 'Segmented pouring and feedback exploration; real bounds still pending.'], ['Block Stacking Study', 'Exploring multi-stage splits, local correction, and stability bounds.'], ['Auto-Calibration', 'Supporting frame alignment between sensors and manipulators.'], ['Desktop Scanning', 'Real2Sim workflows turning real workbenches into reusable scenes.']]
+};
+const LICENSES = {
+  zh: [['内容类别', '许可方案', '说明'], ['自有代码', 'PolyForm Noncommercial 1.0.0', '源码公开，供非商业用途使用'], ['自有文档、经验与场景媒体', 'CC BY-NC 4.0', '署名、非商业性使用'], ['第三方内容', '各自原始许可', '保留来源标注并遵循原协议']],
+  en: [['Category', 'License', 'Note'], ['Original code', 'PolyForm Noncommercial 1.0.0', 'Source-available for non-commercial use'], ['Original docs, notes & media', 'CC BY-NC 4.0', 'Attribution, non-commercial'], ['Third-party content', 'Original licenses', 'Retains original source & terms']]
+};
+
+let lang = 'zh';
+let consoleIdx = 0;
+let libTab = 'skills';
+let selectedNodeId = 'pen-root';
+const collapsedNodes = new Set();
+
+function renderConsole() {
+  const d = CONSOLE_DOCS[consoleIdx];
+  const z = lang === 'zh';
+  document.getElementById('docSlider').value = consoleIdx;
+  document.getElementById('lcdText').textContent = d.code;
+  document.getElementById('csSide').innerHTML = `
+    <div class="cs-side-title"><span class="brand-orb" style="width:14px;height:14px;"></span><span>CapSule Docs</span></div>
+    ${CONSOLE_DOCS.map((item, i) => `
+      <div class="cs-group">${item.groupZh}</div>
+      <button class="cs-item ${i === consoleIdx ? 'active' : ''}" onclick="setConsole(${i})">
+        <span>${z ? item.labelZh : item.labelEn}</span>
+        <span class="mini-dot" style="background:${item.dot}"></span>
+      </button>
+    `).join('')}
+  `;
+  const cards = z ? d.cardsZh : d.cardsEn;
+  document.getElementById('csMain').innerHTML = `
+    <div class="cs-crumb">${d.crumb}</div>
+    <h3>${z ? d.titleZh : d.titleEn}</h3>
+    <p class="cs-lead">${z ? d.leadZh : d.leadEn}</p>
+    <div class="cs-cards">${cards.map(c => `<div class="cs-card"><strong>${c[0]}</strong><p>${c[1]}</p></div>`).join('')}</div>
+    <pre class="cs-code">${d.codeHtml}</pre>
+  `;
+}
+function setConsole(i) { consoleIdx = i; renderConsole(); }
+function onSlider(v) { consoleIdx = Number(v); renderConsole(); }
+function stepDoc(delta) { consoleIdx = (consoleIdx + delta + CONSOLE_DOCS.length) % CONSOLE_DOCS.length; renderConsole(); }
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const dark = root.getAttribute('data-theme') === 'dark';
+  root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = dark ? '🌙' : '☀️';
+}
+
+function findNode(node, id) {
+  if (node.id === id) return node;
+  if (node.children) for (const c of node.children) { const f = findNode(c, id); if (f) return f; }
+  return null;
+}
+
+function renderI18n() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.getElementById('btnZh').classList.toggle('active', lang === 'zh');
+  document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (I18N[lang][k] !== undefined) el.innerHTML = I18N[lang][k];
+  });
+  document.getElementById('sopImg').src = lang === 'zh' ? 'assets/sop-zh.png' : 'assets/sop-en.png';
+  document.getElementById('sopPngLink').href = lang === 'zh' ? 'assets/sop-zh.png' : 'assets/sop-en.png';
+  document.getElementById('sopSvgLink').href = lang === 'zh' ? 'assets/sop-zh.svg' : 'assets/sop-en.svg';
+
+  document.getElementById('fQuery').placeholder = lang === 'zh' ? '搜索关键词 / Skill ID...' : 'Search keyword / Skill ID...';
+  const sets = lang === 'zh'
+    ? [['fEnv', ['环境：全部', '仿真 (Sim)', '真机 (Real)', '跨环境工具']], ['fPlat', ['平台：全部', '通用接口', '单臂', '双臂']], ['fLevel', ['层级：全部', 'L0 Primitive', 'L1 Atomic', 'L2 Composite', 'L3 Task']], ['fStatus', ['验证状态：全部', '已验证', '阶段实验', '待验证', '结构示意']]]
+    : [['fEnv', ['Env: All', 'Simulation', 'Real-world', 'Cross-env']], ['fPlat', ['Platform: All', 'Generic', 'Single-arm', 'Dual-arm']], ['fLevel', ['Level: All', 'L0 Primitive', 'L1 Atomic', 'L2 Composite', 'L3 Task']], ['fStatus', ['Status: All', 'Verified', 'Stage Study', 'Pending', 'Blueprint']]];
+  sets.forEach(([id, labels]) => Array.from(document.getElementById(id).options).forEach((o, i) => o.text = labels[i]));
+
+  document.getElementById('stageGrid').innerHTML = STAGES[lang].map(s => `<div class="stage-card ${s[4] ? 'end' : ''}"><div class="stage-num">${s[0]}</div><h4>${s[1]}</h4><p>${s[2]}</p><div class="stage-out">${s[3]}</div></div>`).join('');
+  document.getElementById('loopsGrid').innerHTML = LOOPS[lang].map(l => `<div class="loop-item ${l[0]}"><strong>${l[1]}</strong><span>${l[2]}</span></div>`).join('');
+  document.getElementById('assetGrid').innerHTML = ASSETS[lang].map(a => `<div class="asset-card"><span class="asset-badge ${a.cls}">${a.badge}</span><h3>${a.title}</h3><p>${a.desc}</p><ul class="meta-list">${a.items.map(i => `<li><strong>${i[0]}</strong><span>${i[1]}</span></li>`).join('')}</ul></div>`).join('');
+  document.getElementById('levelsStrip').innerHTML = LEVELS[lang].map(l => `<div class="level-box"><span class="lv-tag">${l[0]}</span><strong>${l[1]}</strong><span>${l[2]}</span></div>`).join('');
+  document.getElementById('contribSteps').innerHTML = CONTRIB_STEPS[lang].map((s, i) => `<span class="cs-pill ${i === 6 ? 'green' : ''}">${s}</span>${i < CONTRIB_STEPS[lang].length - 1 ? '<span class="cs-arr">→</span>' : ''}`).join('');
+  document.getElementById('contribTable').innerHTML = CONTRIB_ROWS[lang].map((r, i) => i === 0 ? `<thead><tr><th>${r[0]}</th><th>${r[1]}</th></tr></thead>` : `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td></tr>`).join('');
+  document.getElementById('caseGrid').innerHTML = CASES[lang].map(c => `<div class="case-card"><h4>${c[0]}</h4><p>${c[1]}</p></div>`).join('');
+  document.getElementById('licenseTable').innerHTML = LICENSES[lang].map((r, i) => i === 0 ? `<thead><tr><th>${r[0]}</th><th>${r[1]}</th><th>${r[2]}</th></tr></thead>` : `<tr><td><strong>${r[0]}</strong></td><td><code>${r[1]}</code></td><td>${r[2]}</td></tr>`).join('');
+  document.getElementById('videoGrid').innerHTML = VIDEOS[lang].map(v => '<article class="video-card"><video controls preload="metadata" src="assets/videos/'+v[0]+'"></video><div class="video-card-body"><h4>'+v[1]+'</h4><p>'+v[2]+'</p><div class="video-meta">'+v[3]+'</div></div></article>').join('');
+
+  renderConsole(); renderTree(); renderInspector(); renderLibrary();
+}
+
+function setLang(next) { const y = window.scrollY; lang = next; renderI18n(); window.scrollTo({ top: y, behavior: 'instant' }); }
+
+function buildTreeHtml(node) {
+  const hasKids = node.children && node.children.length > 0;
+  const isCollapsed = collapsedNodes.has(node.id);
+  const z = lang === 'zh';
+  return `<li>
+    <div class="tree-row ${selectedNodeId === node.id ? 'selected' : ''}" onclick="selectNode('${node.id}')">
+      ${hasKids ? `<button class="tree-toggle" onclick="event.stopPropagation(); toggleNode('${node.id}')">${isCollapsed ? '+' : '−'}</button>` : '<span class="tree-spacer"></span>'}
+      <span class="tree-lv">${node.lv}</span>
+      <span class="tree-name">${z ? node.nameZh : node.nameEn}</span>
+      ${node.shared ? `<span class="tree-shared">${z ? '可独立复用' : 'Reusable'}</span>` : ''}
+      ${node.exit ? `<span class="tree-exit">${z ? '失败出口' : 'Fail exit'}</span>` : ''}
+    </div>
+    ${hasKids ? `<ul class="tree-list node-children ${isCollapsed ? 'collapsed' : ''}">${node.children.map(buildTreeHtml).join('')}</ul>` : ''}
+  </li>`;
+}
+function renderTree() { document.getElementById('skillTreeRoot').innerHTML = buildTreeHtml(SKILL_TREE); }
+function toggleNode(id) { collapsedNodes.has(id) ? collapsedNodes.delete(id) : collapsedNodes.add(id); renderTree(); }
+function selectNode(id) { selectedNodeId = id; renderTree(); renderInspector(); }
+
+function renderInspector() {
+  const n = findNode(SKILL_TREE, selectedNodeId) || SKILL_TREE;
+  const z = lang === 'zh';
+  document.getElementById('treeInspector').innerHTML = `
+    <div class="inspector-head"><h4>${z ? n.nameZh : n.nameEn}</h4><span class="pillar-badge pb-blue">${n.lv}</span></div>
+    <p class="inspector-desc">${z ? n.descZh : n.descEn}</p>
+    <table class="kv-table">
+      <tr><td>${z ? '版本' : 'Version'}</td><td><code>${n.ver}</code></td></tr>
+      <tr><td>${z ? '进入条件' : 'Precond'}</td><td>${z ? n.preZh : n.preEn}</td></tr>
+      <tr><td>${z ? '完成条件' : 'Postcond'}</td><td>${z ? n.postZh : n.postEn}</td></tr>
+      <tr><td>${z ? '分支/出口' : 'Branch'}</td><td>${z ? n.branchZh : n.branchEn}</td></tr>
+      <tr><td>${z ? '源码与证据' : 'Code & Ev'}</td><td>${z ? '整理后关联仓库入口与证据链接' : 'To be linked post-inventory'}</td></tr>
+    </table>
+    <div class="inspector-foot">${z ? '示意说明：共享子技能在多处展开时均指向同一实现与版本。' : 'Shared subskills expanded across branches link to the same implementation and version.'}</div>
+  `;
+}
+
+function switchLibTab(tab) {
+  libTab = tab;
+  document.querySelectorAll('.lib-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.getElementById('skillFilters').style.display = tab === 'skills' ? 'flex' : 'none';
+  renderLibrary();
+}
+
+function renderLibrary() {
+  const grid = document.getElementById('libGrid');
+  const z = lang === 'zh';
+  if (libTab === 'skills') {
+    const q = document.getElementById('fQuery').value.trim().toLowerCase();
+    const env = document.getElementById('fEnv').value, plat = document.getElementById('fPlat').value, lv = document.getElementById('fLevel').value, st = document.getElementById('fStatus').value;
+    const envL = { sim: z ? '仿真' : 'Sim', real: z ? '真机' : 'Real', cross: z ? '跨环境' : 'Cross' };
+    const platL = { generic: z ? '通用' : 'Generic', single: z ? '单臂' : 'Single', dual: z ? '双臂' : 'Dual' };
+    const stL = { verified: [z ? '已验证' : 'Verified', 'ok'], stage: [z ? '阶段实验' : 'Stage Study', ''], pending: [z ? '待验证' : 'Pending', 'pend'], blueprint: [z ? '结构示意' : 'Blueprint', ''] };
+    const items = LIB_DATA.skills.filter(s =>
+      (env === 'all' || s.env === env) && (plat === 'all' || s.plat === plat) &&
+      (lv === 'all' || s.level === lv) && (st === 'all' || s.status === st) &&
+      (!q || `${s.id} ${s.nameZh} ${s.nameEn} ${s.descZh} ${s.descEn}`.toLowerCase().includes(q))
+    );
+    grid.innerHTML = items.length ? items.map(s => `
+      <article class="lib-card">
+        <div class="lib-card-top"><span class="lib-id">${s.id}</span><span class="lib-ver">${s.ver}</span></div>
+        <h4>${z ? s.nameZh : s.nameEn}</h4>
+        <p>${z ? s.descZh : s.descEn}</p>
+        <div class="lib-tags"><span class="tag-sm">${s.level}</span><span class="tag-sm">${envL[s.env]}</span><span class="tag-sm">${platL[s.plat]}</span><span class="tag-sm ${stL[s.status][1]}">${stL[s.status][0]}</span></div>
+        <div class="lib-links"><span>${z ? '说明' : 'Spec'}</span><span>${z ? '源码' : 'Code'}</span><span>${z ? '示例' : 'Demo'}</span><span>${z ? '证据' : 'Evidence'}</span><span>${z ? '历史版本' : 'Versions'}</span></div>
+      </article>`).join('') : `<p style="color:var(--ink-3)">${z ? '没有匹配的示例条目。' : 'No matching entries.'}</p>`;
+  } else {
+    grid.innerHTML = LIB_DATA[libTab].map(x => `
+      <article class="lib-card">
+        <div class="lib-card-top"><span class="lib-id">${x.id}</span><span class="lib-ver">${x.ver}</span></div>
+        <h4>${z ? x.nameZh : x.nameEn}</h4>
+        <p>${z ? x.descZh : x.descEn}</p>
+        <div class="lib-links"><span>${z ? '整理后补充仓库入口' : 'Links populated post-inventory'}</span></div>
+      </article>`).join('');
+  }
+}
+
+renderI18n();
+</script>
+</body>
+</html>

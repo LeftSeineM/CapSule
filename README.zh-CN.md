@@ -8,7 +8,7 @@ CapSule 让实验室成员及其 AI Agent 能够检索、调用、组合、验�
 
 ![CapSule 机器人技能研发 SOP](docs/figures/sop-zh.png)
 
-英文首页见 [English README](README.md)。
+英文首页见 [English README](README.en.md)。仓库入口页仍可从 [README.md](README.md) 进入。
 
 ## 快速入口
 

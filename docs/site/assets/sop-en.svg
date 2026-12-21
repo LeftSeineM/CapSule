@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Segoe UI, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" lang="en">
+<title>CapSule · Robot skill development</title><defs>
+<marker id="reuse" markerUnits="userSpaceOnUse" orient="auto" refX="16" refY="8" markerWidth="16" markerHeight="16" viewBox="0 0 16 16"><path fill="#087763" d="M0 0L16 8L0 16L4 8Z"/></marker>
+<marker id="feedback" markerUnits="userSpaceOnUse" orient="auto" refX="16" refY="8" markerWidth="16" markerHeight="16" viewBox="0 0 16 16"><path fill="#B34B15" d="M0 0L16 8L0 16L4 8Z"/></marker>
+<marker id="primary" markerUnits="userSpaceOnUse" orient="auto" refX="16" refY="8" markerWidth="25" markerHeight="25" viewBox="0 0 16 16"><path fill="#1655B8" d="M0 0L16 8L0 16L4 8Z"/></marker>
+</defs>
+<rect x="0" y="0" width="1920" height="1080" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<text x="50" y="72" text-anchor="start" font-size="52" font-weight="750" fill="#1655B8" data-limit="215">CapSule</text>
+<path d="M279 33V82" fill="none" stroke="#C7D5E4" stroke-width="2.5" stroke-linejoin="round"  />
+<text x="310" y="72" text-anchor="start" font-size="44" font-weight="700" fill="#102C4A" data-limit="670">Robot skill development</text>
+<text x="53" y="118" text-anchor="start" font-size="24" font-weight="500" fill="#47617D" data-limit="980">Code-as-Policy Sim–Real Units with Loop-verified Evidence</text>
+<path d="M1160 77h54" fill="none" stroke="#1655B8" stroke-width="8" stroke-linejoin="round" marker-end="url(#primary)" />
+<text x="1226" y="85" text-anchor="start" font-size="23" font-weight="650" fill="#102C4A" data-limit="142">Main path</text>
+<path d="M1375 77h54" fill="none" stroke="#087763" stroke-width="4" stroke-linejoin="round" marker-end="url(#reuse)" />
+<text x="1441" y="85" text-anchor="start" font-size="23" font-weight="650" fill="#102C4A" data-limit="216">Reuse &amp; publish</text>
+<path d="M1660 77h54" fill="none" stroke="#B34B15" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#feedback)" stroke-dasharray="9 5"/>
+<text x="1726" y="85" text-anchor="start" font-size="23" font-weight="650" fill="#102C4A" data-limit="160">Feedback</text>
+<path d="M52 148H1868" fill="none" stroke="#DDE6EF" stroke-width="2" stroke-linejoin="round"  />
+<path d="M208 332V228 Q208 202 234 202 H934 Q960 202 960 228 V329" fill="none" stroke="#087763" stroke-width="4" stroke-linejoin="round" marker-end="url(#reuse)" />
+<rect x="250" y="173" width="668" height="58" rx="29" fill="#E5F7F1" stroke="#8ACDB8" stroke-width="1.5"/>
+<text x="584" y="211" text-anchor="middle" font-size="22" font-weight="650" fill="#087763" data-limit="640">Suitable skills available? Go straight to hardware adaptation.</text>
+<rect x="386" y="257" width="396" height="50" rx="10" fill="#F1F5FA" stroke="none" stroke-width="0"/>
+<text x="584" y="290" text-anchor="middle" font-size="22" font-weight="550" fill="#445F7A" data-limit="380">Demonstrations and feedback</text>
+<path d="M584 307V332" fill="none" stroke="#8198B1" stroke-width="2.4" stroke-linejoin="round"  stroke-dasharray="5 4"/>
+<rect x="1138" y="257" width="396" height="50" rx="10" fill="#F1F5FA" stroke="none" stroke-width="0"/>
+<text x="1336" y="290" text-anchor="middle" font-size="22" font-weight="550" fill="#445F7A" data-limit="380">Global and wrist camera views</text>
+<path d="M1336 307V332" fill="none" stroke="#8198B1" stroke-width="2.4" stroke-linejoin="round"  stroke-dasharray="5 4"/>
+<g id="stage-1">
+<rect x="50" y="332" width="316" height="320" rx="16" fill="#F5F8FD" stroke="#86A9E1" stroke-width="2.5"/>
+<rect x="49" y="331" width="318" height="81" rx="16" fill="#1655B8" stroke="none" stroke-width="0"/>
+<rect x="49" y="380" width="318" height="32" rx="0" fill="#1655B8" stroke="none" stroke-width="0"/>
+<text x="89" y="383" text-anchor="middle" font-size="27" font-weight="700" fill="#C7DCFF" data-limit="49">01</text>
+<path d="M126 350v44" fill="none" stroke="#76A5ED" stroke-width="2" stroke-linejoin="round"  />
+<text x="245" y="383" text-anchor="middle" font-size="27" font-weight="700" fill="white" data-limit="222">Task analysis</text>
+<text x="208" y="466" text-anchor="middle" font-size="22" font-weight="500" fill="#102C4A" data-limit="294">Define success criteria</text>
+<text x="208" y="509" text-anchor="middle" font-size="22" font-weight="500" fill="#102C4A" data-limit="294">Find skills and scenes</text>
+<text x="208" y="552" text-anchor="middle" font-size="22" font-weight="500" fill="#102C4A" data-limit="294">Build the skill tree</text>
+<rect x="64" y="580" width="288" height="55" rx="9" fill="#E0ECFF" stroke="none" stroke-width="0"/>
+<text x="208" y="616" text-anchor="middle" font-size="22" font-weight="700" fill="#144B9D" data-limit="272">Identify gaps</text>
+</g>
+<path d="M374 493h44" fill="none" stroke="#1655B8" stroke-width="9" stroke-linejoin="round" marker-end="url(#primary)" />
+<g id="stage-2">
+<rect x="426" y="332" width="316" height="320" rx="16" fill="#F5F8FD" stroke="#86A9E1" stroke-width="2.5"/>
+<rect x="425" y="331" width="318" height="81" rx="16" fill="#1655B8" stroke="none" stroke-width="0"/>
+<rect x="425" y="380" width="318" height="32" rx="0" fill="#1655B8" stroke="none" stroke-width="0"/>
+<text x="465" y="383" text-anchor="middle" font-size="27" font-weight="700" fill="#C7DCFF" data-limit="49">02</text>
+<path d="M502 350v44" fill="none" stroke="#76A5ED" stroke-width="2" stroke-linejoin="round"  />
+<text x="621" y="383" text-anchor="middle" font-size="27" font-weight="700" fill="white" data-limit="222">Simulation</text>
+<text x="584" y="466" text-anchor="middle" font-size="22" font-weight="500" fill="#102C4A" data-limit="294">Build the scene and assets</text>
+<text x="584" y="509" text-anchor="middle" font-size="22" font-weight="500" fill="#102C4A" data-limit="294">Refine scripts with demos</text>
+<text x="584" y="552" text-anchor="middle" font-size="22" font-weight="500" fill="#102C4A" data-limit="294">Test under disturbances</text>
+<rect x="440" y="580" width="288" height="55" rx="9" fill="#E0ECFF" stroke="none" stroke-width="0"/>
+<text x="584" y="616" text-anchor="middle" font-size="22" font-weight="700" fill="#144B9D" data-limit="272">Extract candidate skills</text>
+</g>
+<path d="M750 493h44" fill="none" stroke="#1655B8" stroke-width="9" stroke-linejoin="round" marker-end="url(#primary)" />
+<g id="stage-3">
+<rect x="802" y="332" width="316" height="320" rx="16" fill="#F5F8FD" stroke="#86A9E1" stroke-width="2.5"/>
+<rect x="801" y="331" width="318" height="81" rx="16" fill="#1655B8" stroke="none" stroke-width="0"/>
+<rect x="801" y="380" width="318" height="32" rx="0" fill="#1655B8" stroke="none" stroke-width="0"/>
+<text x="841" y="383" text-anchor="middle" font-size="27" font-weight="700" fill="#C7DCFF" data-limit="49">03</text>
+<path d="M878 350v44" fill="none" stroke="#76A5ED" stroke-width="2" stroke-linejoin="round"  />
+<text x="997" y="383" text-anchor="middle" font-size="27" font-weight="700" fill="white" data-limit="222">Real-world fit</text>
+<text x="960" y="466" text-anchor="middle" font-size="22" font-weight="500" fill="#102C4A" data-limit="294">Check sensor calibration</text>
+<text x="960" y="509" text-anchor="middle" font-size="22" font-weight="500" fill="#102C4A" data-limit="294">Split steps at decisions</text>
+<text x="960" y="552" text-anchor="middle" font-size="22" font-weight="500" fill="#102C4A" data-limit="294">Act and verify feedback</text>
+<rect x="816" y="580" width="288" height="55" rx="9" fill="#E0ECFF" stroke="none" stroke-width="0"/>
+<text x="960" y="616" text-anchor="middle" font-size="22" font-weight="700" fill="#144B9D" data-limit="272">Freeze the test version</text>
+</g>
+<path d="M1126 493h44" fill="none" stroke="#1655B8" stroke-width="9" stroke-linejoin="round" marker-end="url(#primary)" />
+<g id="stage-4">
+<rect x="1178" y="332" width="316" height="320" rx="16" fill="#F5F8FD" stroke="#86A9E1" stroke-width="2.5"/>
+<rect x="1177" y="331" width="318" height="81" rx="16" fill="#1655B8" stroke="none" stroke-width="0"/>
+<rect x="1177" y="380" width="318" height="32" rx="0" fill="#1655B8" stroke="none" stroke-width="0"/>
+<text x="1217" y="383" text-anchor="middle" font-size="27" font-weight="700" fill="#C7DCFF" data-limit="49">04</text>
+<path d="M1254 350v44" fill="none" stroke="#76A5ED" stroke-width="2" stroke-linejoin="round"  />
+<text x="1373" y="383" text-anchor="middle" font-size="27" font-weight="700" fill="white" data-limit="222">Generalization</text>
+<text x="1336" y="466" text-anchor="middle" font-size="22" font-weight="500" fill="#102C4A" data-limit="294">Change object or layout</text>
+<text x="1336" y="509" text-anchor="middle" font-size="22" font-weight="500" fill="#102C4A" data-limit="294">Test the frozen version</text>
+<text x="1336" y="552" text-anchor="middle" font-size="22" font-weight="500" fill="#102C4A" data-limit="294">Log results and assistance</text>
+<rect x="1192" y="580" width="288" height="55" rx="9" fill="#E0ECFF" stroke="none" stroke-width="0"/>
+<text x="1336" y="616" text-anchor="middle" font-size="22" font-weight="700" fill="#144B9D" data-limit="272">Define verified scope</text>
+</g>
+<path d="M1502 493h44" fill="none" stroke="#1655B8" stroke-width="9" stroke-linejoin="round" marker-end="url(#primary)" />
+<g id="stage-5">
+<rect x="1554" y="332" width="316" height="320" rx="16" fill="#F1FAF7" stroke="#5DAC96" stroke-width="2.5"/>
+<rect x="1553" y="331" width="318" height="81" rx="16" fill="#087763" stroke="none" stroke-width="0"/>
+<rect x="1553" y="380" width="318" height="32" rx="0" fill="#087763" stroke="none" stroke-width="0"/>
+<text x="1593" y="383" text-anchor="middle" font-size="27" font-weight="700" fill="#B3F0DF" data-limit="49">05</text>
+<path d="M1630 350v44" fill="none" stroke="#70B6A8" stroke-width="2" stroke-linejoin="round"  />
+<text x="1749" y="383" text-anchor="middle" font-size="27" font-weight="700" fill="white" data-limit="222">Skill library</text>
+<text x="1712" y="466" text-anchor="middle" font-size="22" font-weight="500" fill="#102C4A" data-limit="294">Package reusable skills</text>
+<text x="1712" y="509" text-anchor="middle" font-size="22" font-weight="500" fill="#102C4A" data-limit="294">Link scenes and evidence</text>
+<text x="1712" y="552" text-anchor="middle" font-size="22" font-weight="500" fill="#102C4A" data-limit="294">Document findings in a PR</text>
+<rect x="1568" y="580" width="288" height="55" rx="9" fill="#D2F2E8" stroke="none" stroke-width="0"/>
+<text x="1712" y="616" text-anchor="middle" font-size="22" font-weight="700" fill="#087763" data-limit="272">Publish after review</text>
+</g>
+<rect x="432" y="710" width="304" height="103" rx="14" fill="#FFF7F0" stroke="#E8A47A" stroke-width="2"/>
+<text x="584" y="750" text-anchor="middle" font-size="24" font-weight="700" fill="#A7410E" data-limit="284">Simulation failed</text>
+<text x="584" y="788" text-anchor="middle" font-size="21" font-weight="500" fill="#783916" data-limit="288">Reproduce and revise</text>
+<path d="M538 654V708" fill="none" stroke="#B34B15" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#feedback)" stroke-dasharray="10 7"/>
+<path d="M630 710V655" fill="none" stroke="#B34B15" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#feedback)" stroke-dasharray="10 7"/>
+<rect x="808" y="710" width="304" height="103" rx="14" fill="#FFF7F0" stroke="#E8A47A" stroke-width="2"/>
+<text x="960" y="750" text-anchor="middle" font-size="24" font-weight="700" fill="#A7410E" data-limit="284">Execution drifted</text>
+<text x="960" y="788" text-anchor="middle" font-size="21" font-weight="500" fill="#783916" data-limit="288">Adjust sensing or control</text>
+<path d="M914 654V708" fill="none" stroke="#B34B15" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#feedback)" stroke-dasharray="10 7"/>
+<path d="M1006 710V655" fill="none" stroke="#B34B15" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#feedback)" stroke-dasharray="10 7"/>
+<rect x="1184" y="710" width="304" height="103" rx="14" fill="#FFF7F0" stroke="#E8A47A" stroke-width="2"/>
+<text x="1336" y="750" text-anchor="middle" font-size="24" font-weight="700" fill="#A7410E" data-limit="284">Transfer failed</text>
+<text x="1336" y="788" text-anchor="middle" font-size="21" font-weight="500" fill="#783916" data-limit="288">Find the missing subskill</text>
+<path d="M1336 654V708" fill="none" stroke="#B34B15" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#feedback)" stroke-dasharray="10 7"/>
+<path d="M1336 813 V858Q1336 881 1313 881H401Q382 881 382 862V698Q382 680 400 680H450Q463 680 463 666V655" fill="none" stroke="#B34B15" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#feedback)" stroke-dasharray="10 7"/>
+<path d="M1138 881 V698Q1138 680 1120 680H1090Q1081 680 1081 671V655" fill="none" stroke="#B34B15" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#feedback)" stroke-dasharray="10 7"/>
+<circle cx="1138" cy="881" r="5" fill="#B34B15"/>
+<rect x="477" y="855" width="590" height="52" rx="20" fill="#FFF4E8" stroke="none" stroke-width="0"/>
+<text x="772" y="889" text-anchor="middle" font-size="21" font-weight="650" fill="#9E4110" data-limit="572">Return to simulation or hardware adaptation as needed</text>
+<path d="M1712 654V963Q1712 988 1687 988H233Q208 988 208 963V655" fill="none" stroke="#087763" stroke-width="4" stroke-linejoin="round" marker-end="url(#reuse)" />
+<rect x="474" y="938" width="972" height="100" rx="20" fill="#E5F7F1" stroke="#77BEAC" stroke-width="2"/>
+<text x="775" y="998" text-anchor="middle" font-size="26" font-weight="700" fill="#087763" data-limit="544">Retrieve assets for the next task</text>
+<path d="M1065 963V1013" fill="none" stroke="#91C9BB" stroke-width="2" stroke-linejoin="round"  />
+<text x="1253" y="998" text-anchor="middle" font-size="24" font-weight="600" fill="#087763" data-limit="347">Skill  ·  Scene  ·  Experience</text>
+</svg>

@@ -1,5 +1,7 @@
 # CapSule Library
 
+中文版本。English version is [README.en.md](README.en.md).
+
 This is the public index for people and AI agents. It points to executable Skills, Scenes, and Experience.
 
 ## Search order
@@ -8,9 +10,9 @@ Search by goal, environment, platform, sensor, object, level, status, and tags. 
 
 ## Index files
 
-- [skills.md](skills.md) lists Skill names, levels, environments, recommended versions, and entry links.
-- [scenes.md](scenes.md) lists Scene environments and evidence.
-- [experience.md](experience.md) lists transfer notes and decisions.
+- [skills.md](skills.md) lists Skill names, levels, environments, recommended versions, and entry links. English index: [skills.en.md](skills.en.md).
+- [scenes.md](scenes.md) lists Scene environments and evidence. English index: [scenes.en.md](scenes.en.md).
+- [experience.md](experience.md) lists transfer notes and decisions. English index: [experience.en.md](experience.en.md).
 - [catalog.json](catalog.json) is machine-readable.
 
 ## Skill tree example

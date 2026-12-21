@@ -1,39 +1,36 @@
+<div align="center">
+
 # CapSule
 
-## Code-as-Policy Sim–Real Units with Loop-verified Evidence
+**Code-as-Policy Sim–Real Units with Loop-verified Evidence**
 
-**CapSule is a shared foundation for executable robot skills.**
+面向机器人研究与工程开发的可执行技能共享基石。
 
-CapSule helps laboratory agents discover, call, compose, test, and extend robot skills across simulation and real-world systems. Skills are scripts and code modules at different levels of granularity. Scenes provide reusable physical and operational context. Experience records the evidence and decisions that explain when a skill works.
+[English](README.en.md) · [能力库](library/README.md) · [研发 SOP](docs/SOP.md) · [参与贡献](CONTRIBUTING.md)
 
-![CapSule robot skill development SOP](docs/figures/sop-en.png)
+[![CapSule 研发闭环](docs/figures/sop-zh.png)](docs/SOP.md)
 
-中文说明见 [中文首页](README.zh-CN.md)。
+</div>
 
-## Start here
+## 从已有能力开始
 
-| Need | Read |
-| --- | --- |
-| Browse all assets | [Library](library/README.md) |
-| Understand the system | [Architecture](docs/ARCHITECTURE.md) |
-| Follow the development loop | [SOP](docs/SOP.md) |
-| Add or update a skill | [Contributing](CONTRIBUTING.md) |
-| Give an agent repository rules | [AGENTS.md](AGENTS.md) |
+| Skill | Scene | Experience |
+| --- | --- | --- |
+| 查找原语、局部技能、组合和任务脚本 | 查找可复用的仿真场景和真机布置 | 查看验证证据、迁移方法和适用范围 |
+| [技能目录](library/skills.md) | [场景目录](library/scenes.md) | [经验目录](library/experience.md) |
 
-## Core model
+CapSule 将仿真与真机的实现和证据分别登记。高层 Skill 可以调用低层 Skill，调用树支持跨层组合。参见[架构说明](docs/ARCHITECTURE.md)与[笔入笔筒调用树示意](docs/SKILL_TREE.md)。
 
-Skill is the only executable asset type. A skill may be a small script, a local operation, a composed procedure, or a complete task. L0–L4 describe its current encapsulation level. A task may choose a different decomposition at each stage.
+## 跑一个离线示例
 
-Scene captures the environment in which a skill is developed or tested. Experience records observations, decisions, failure causes, transfer conditions, and evidence links.
+    python skills/shared/pixel-error/1.0.0/example.py
 
-Simulation and real-world skills have separate implementations and verification scope. Table-1000 is cited as an important source for early simulation assets and iteration history. CapSule keeps its own structure, entry points, versions, and contribution rules.
+该示例计算目标和夹爪之间的图像像素误差。[源码](skills/shared/pixel-error/1.0.0/skill.py) · [验证记录](skills/shared/pixel-error/1.0.0/evidence/validation.json)。目录中标为待迁移的能力仍在整理。
 
-## Repository layout
+## 研究案例与协作
 
-skills/ executable skills · scenes/ scene assets · experience/ Markdown knowledge · library/ catalog · platforms/ adapters · docs/ rules and methods
+[案例与素材索引](docs/CASES.md) · [静态站点源码](docs/site/index.html) · [Agent 指南](AGENTS.md)
 
-Published versions are immutable. A change creates a new version such as 1.1.0. Use a Fork for independent research or a different robot route. Send reusable results back through a pull request.
+同一路线的改动通过新版本发布。独立路线使用新 Skill ID，独立研究可使用 Fork。已有版本继续保留，由维护者审核 PR 并更新推荐版本。
 
-## License
-
-CapSule source and skills use PolyForm Noncommercial 1.0.0. Documentation and experience use CC BY-NC 4.0 where applicable. Third-party code, assets, models, and data retain their original licenses. See LICENSE and NOTICE.
+CapSule 独立建设。早期仿真资产和方法参考了 Table-1000。自有代码采用 PolyForm Noncommercial 1.0.0，适用文档与媒体采用 CC BY-NC 4.0。第三方内容沿用其原始条款。[许可](LICENSE) · [来源](NOTICE)

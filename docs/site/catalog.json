@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "project": "CapSule",
+  "skills": [
+    {"id": "observe-wrist", "environment": "real", "level": "L0", "recommended_version": null, "status": "migration-target"},
+    {"id": "pixel-error", "environment": "shared", "level": "L0", "recommended_version": "1.0.0", "status": "verified", "manifest": "../skills/shared/pixel-error/1.0.0/skill.yaml"},
+    {"id": "align-visual-servo", "environment": "real", "level": "L1", "recommended_version": null, "status": "migration-target"},
+    {"id": "test-lift", "environment": "real", "level": "L1", "recommended_version": null, "status": "migration-target"},
+    {"id": "grasp-geometric", "environment": "sim", "level": "L2", "recommended_version": null, "status": "migration-target"},
+    {"id": "grasp-visual-servo", "environment": "real", "level": "L2", "recommended_version": null, "status": "migration-target"},
+    {"id": "place-pen-in-holder", "environment": "real", "level": "L3", "recommended_version": null, "status": "migration-target"},
+    {"id": "pour-particles", "environment": "sim", "level": "L3", "recommended_version": null, "status": "migration-target"}
+  ],
+  "scenes": [
+    {"id": "desktop-pouring-85-sim", "environment": "sim", "status": "verified", "entry": "../scenes/README.md"},
+    {"id": "desktop-pouring-85-real", "environment": "real", "status": "partial", "entry": "../scenes/README.md"},
+    {"id": "pen-holder-85-real", "environment": "real", "status": "verified", "entry": "../scenes/README.md"}
+  ],
+  "experience": [
+    {"id": "pouring-sim-to-real", "status": "partial", "entry": "../experience/README.md"},
+    {"id": "wrist-visual-alignment", "status": "experimental", "entry": "../experience/README.md"},
+    {"id": "pen-holder-placement", "status": "verified", "entry": "../experience/README.md"}
+  ]
+}

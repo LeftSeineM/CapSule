@@ -1,5 +1,7 @@
 # Contributing to CapSule
 
+中文版本。English version is [CONTRIBUTING.en.md](CONTRIBUTING.en.md).
+
 CapSule accepts contributions through Forks and pull requests. The repository is public, while merging is reserved for designated maintainers.
 
 ## All executable work is a Skill

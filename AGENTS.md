@@ -1,5 +1,7 @@
 # CapSule Agent Instructions
 
+中文版本。English version is [AGENTS.en.md](AGENTS.en.md).
+
 CapSule is a shared foundation for executable robot skills. Keep simulation and real-world implementations separate, and link them through scenes and experience records.
 
 Before changing files, read README.md, library/README.md, docs/ARCHITECTURE.md, and CONTRIBUTING.md. Search the Library before adding a skill. Check whether the requested capability already exists under another implementation name or version.
