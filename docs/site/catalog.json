@@ -272,5 +272,11 @@
       "inventory": "../docs/assets/ex001-65-simulation.md"
     }
   ],
-  "experience": []
+  "experience": [
+    {
+      "id": "ex001-tower-archive-replay",
+      "status": "partial",
+      "entry": "../experience/real2sim/ex001-tower-archive-replay.md"
+    }
+  ]
 }
