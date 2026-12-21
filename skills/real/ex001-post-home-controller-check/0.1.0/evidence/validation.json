@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/65-real/post_home_recovery.py",
+    "symbol": "valid_home",
+    "public_sha256": "e38fbbe26e7577908b4f03418e71900a88be46e50ea59008dcc04c887a63d9d0"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

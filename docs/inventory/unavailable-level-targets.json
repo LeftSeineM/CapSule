@@ -1,0 +1,28 @@
+{
+  "count": 2,
+  "skills_counted": 0,
+  "level_targets": [
+    {
+      "id": "table1000-agent-orchestration",
+      "environment": "sim",
+      "level": "L4",
+      "archive_source": "table1000-sim/experts/identity.py",
+      "symbol": "check_identity",
+      "description_zh": "校验跨任务智能体身份和协调上下文",
+      "description": "Check agent identity and context for cross-task orchestration",
+      "status": "design-target-not-registered",
+      "reason": "The indexed source is present, but its high-level orchestration boundary and runtime adapter are not independently callable from this package."
+    },
+    {
+      "id": "ex00165-task-orchestration",
+      "environment": "sim",
+      "level": "L4",
+      "archive_source": "65-real/qwen_skill_choice.py",
+      "symbol": "make_request",
+      "description_zh": "构造带来源的任务技能选择请求",
+      "description": "Build a provenance-aware task skill selection request",
+      "status": "design-target-not-registered",
+      "reason": "The indexed source is present, but its high-level orchestration boundary and runtime adapter are not independently callable from this package."
+    }
+  ]
+}

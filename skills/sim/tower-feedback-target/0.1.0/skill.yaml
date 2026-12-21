@@ -1,0 +1,37 @@
+{
+  "id": "tower-feedback-target",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Compute a bounded tower feedback target",
+  "description_zh": "计算有界的搭塔反馈目标",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "actual, goal, tools, references, spacing, degrees"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "numpy",
+    "preflight_model",
+    "scipy.spatial.transform"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/feedback_target.py",
+    "symbol": "bounded_target",
+    "public_sha256": "992a3803f99d77c1b7bc3d1f7c5a2cab2e0fd25afea121472d8f5ec418e5b699"
+  }
+}

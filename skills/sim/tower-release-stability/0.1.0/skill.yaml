@@ -1,0 +1,39 @@
+{
+  "id": "tower-release-stability",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Check stability in after-release pose samples",
+  "description_zh": "检查释放后姿态样本稳定性",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "samples, position_limit=0.002, angle_limit_deg=2.0"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "entry_state",
+    "numpy",
+    "scipy.optimize",
+    "scipy.spatial",
+    "scipy.spatial.transform"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/support_release.py",
+    "symbol": "stability_report",
+    "public_sha256": "64ce658a4cd4a3cc21d8182bc96c5c17c30e15e5217896e00f5546775d9334ea"
+  }
+}

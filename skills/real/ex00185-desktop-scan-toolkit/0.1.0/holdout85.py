@@ -13,4 +13,3 @@ for z in trials:
 Path('holdout85.json').write_text(json.dumps(results,indent=2))
 for key in ['driver','description']:
  print(key,[(k,np.median([r[k] for r in results if r['key']==key],axis=0).round(1)) for k in ['relative_error','front_delta','rear_delta']])
-

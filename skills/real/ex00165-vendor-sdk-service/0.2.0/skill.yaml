@@ -1,0 +1,52 @@
+{
+  "id": "ex00165-vendor-sdk-service",
+  "version": "0.2.0",
+  "level": "L2",
+  "environment": "real",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "EX001 65 single-owner vendor SDK service for staged observation, state readback, gripper and trajectory feedback, and recording.",
+  "platforms": [
+    "EX001"
+  ],
+  "inputs": [],
+  "preconditions": [
+    "Configure CAPSULE_EX001_HOST and CAPSULE_EX001_SERIAL in the approved local platform adapter",
+    "Install the original SDK and declared runtime",
+    "Verify live identity, current state, protections, and workspace before any action"
+  ],
+  "postconditions": [
+    "Returns a source result or reports the original runtime failure"
+  ],
+  "dependencies": [
+    "configured local platform adapter",
+    "approved vendor SDK",
+    "original runtime and scene dependencies"
+  ],
+  "coverage": {
+    "verified": [
+      "public source snapshot and manifest structure",
+      "device-specific strings replaced by local configuration markers"
+    ],
+    "untested": [
+      "original runtime integration",
+      "live SDK readback",
+      "live device action"
+    ]
+  },
+  "strengths": [
+    "preserves source session, feedback and protection boundaries"
+  ],
+  "limitations": [
+    "The archive contains historical callbacks that require platform-specific service objects. This package entrypoint fails closed until that platform adapter is installed. No vendor SDK binary or live execution is included."
+  ],
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "origin": "EX001 65 vendor session and observation sources",
+    "source_commit": null,
+    "source_sha256": null
+  }
+}

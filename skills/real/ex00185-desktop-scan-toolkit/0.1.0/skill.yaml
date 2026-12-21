@@ -1,28 +1,40 @@
-id: ex00185-desktop-scan-toolkit
-version: 0.1.0
-level: L2
-environment: real
-status: experimental
-runtime_verified: false
-entrypoint: skill.py:run_approach
-description: "EX001 85 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out."
-platforms: []
-inputs: []
-preconditions:
-  - original runtime and dependencies declared in SKILL.md
-postconditions: []
-dependencies: []
-coverage:
-  verified: []
-  untested:
-    - full original runtime
-strengths:
-  - source preserved with route and version
-limitations:
-  - "Some helpers are excluded; the remaining snapshot is not independently runnable and never commands a device here."
-evidence:
-  - evidence/validation.json
-source:
-  origin: "85 desktop scan archive; filtered source"
-  source_commit: null
-  source_sha256: null
+{
+  "id": "ex00185-desktop-scan-toolkit",
+  "version": "0.1.0",
+  "level": "L2",
+  "environment": "real",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:run_approach",
+  "description": "EX001 85 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out.",
+  "platforms": [],
+  "inputs": [],
+  "preconditions": [
+    "Replace CONFIGURE_DEVICE_IDENTITY with a locally held value for the intended platform",
+    "Install the original SDK/runtime dependencies before importing device entrypoints",
+    "Verify identity, current state, and protection before live use"
+  ],
+  "postconditions": [],
+  "dependencies": [],
+  "coverage": {
+    "verified": [],
+    "untested": [
+      "full original runtime"
+    ]
+  },
+  "strengths": [
+    "source preserved with route and version"
+  ],
+  "limitations": [
+    "Historical device-specific values were replaced with a local configuration marker; configure it on the local approved system before execution.",
+    "No vendor SDK binary or live hardware run is bundled."
+  ],
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "origin": "85 desktop scan archive; filtered source",
+    "source_commit": null,
+    "source_sha256": null
+  }
+}

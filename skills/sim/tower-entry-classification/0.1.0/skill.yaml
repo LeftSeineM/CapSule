@@ -1,0 +1,38 @@
+{
+  "id": "tower-entry-classification",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Classify tower continuation state from history and grip evidence",
+  "description_zh": "从动作历史与夹持观测判断搭塔接续入口",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "history, grip_commands, scene, gripper, contact_neighborhood=0.0015, max_relative_translation=0.005, max_relative_angle_deg=5.0"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "numpy",
+    "scipy.optimize",
+    "scipy.spatial",
+    "scipy.spatial.transform"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/entry_state.py",
+    "symbol": "classify_entry",
+    "public_sha256": "2910dbf6dcbd907eb71d185c898ce611094c84cf1f0ca6e8f843383cb75bd6ee"
+  }
+}

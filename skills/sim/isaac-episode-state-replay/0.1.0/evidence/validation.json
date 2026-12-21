@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/table1000-sim/sim/isaaclab/replay.py",
+    "symbol": "set_state",
+    "public_sha256": "ed2b70e2d0772c3d6015bb063119e245b500e36e41a44188530e5902b620216e"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

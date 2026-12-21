@@ -1,0 +1,37 @@
+{
+  "id": "joint-angle-legal-representative",
+  "version": "0.1.0",
+  "environment": "shared",
+  "level": "L0",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Select the nearest legal equivalent joint representation",
+  "description_zh": "从等价关节角表示中选择最近的合法值",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "raw, current, types, urdf_limits, hard_limits, soft_limits"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "math",
+    "numpy",
+    "xml.etree.ElementTree"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/legal_joint_representative.py",
+    "symbol": "nearest_legal",
+    "public_sha256": "8083f4664d49508fb65b0eb7cdadd92685660785976ab5e91afd35292380c891"
+  }
+}

@@ -47,4 +47,3 @@ def simulate(ctx,robot,cams,order,exposure,run):
                  by_stage_max_rad=[float(seg.max()) for seg in np.split(err,counts.cumsum()[:-1])])
     (run/'summary.json').write_text(json.dumps(summary,indent=2))
     print('RESULT',summary,flush=True)
-

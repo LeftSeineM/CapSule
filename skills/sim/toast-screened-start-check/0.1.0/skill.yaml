@@ -1,0 +1,35 @@
+{
+  "id": "toast-screened-start-check",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Validate a toast replay trajectory against the current start state",
+  "description_zh": "核对烤吐司回放轨迹与当前起点",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "current, screened, result"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "numpy"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/toast/screened_motion_v82.py",
+    "symbol": "validate_replay",
+    "public_sha256": "78f3611941462d884c0cc7a92601a73fe304485bbeb78e6b0115b6952d81c1d2"
+  }
+}

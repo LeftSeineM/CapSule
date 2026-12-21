@@ -1,0 +1,48 @@
+{
+  "id": "sim-tcp-world-displacement",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Move the TCP by a world-frame displacement",
+  "description_zh": "沿世界坐标位移移动工具端",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "ctx, arm, x=0.0, y=0.0, z=0.0, drag=None, least=1.0"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "dataclasses",
+    "numpy",
+    "table_1000.experts.audit.trace",
+    "table_1000.experts.context",
+    "table_1000.experts.skills.base",
+    "table_1000.experts.skills.chain",
+    "table_1000.experts.skills.common",
+    "table_1000.experts.skills.hold.frames",
+    "table_1000.experts.skills.hold.handover",
+    "table_1000.experts.skills.hold.pick",
+    "table_1000.experts.skills.hold.targets",
+    "table_1000.experts.skills.hold.thin",
+    "table_1000.experts.skills.place.strict",
+    "table_1000.experts.skills.push.motion"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+    "symbol": "move_by_displacement",
+    "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+  }
+}

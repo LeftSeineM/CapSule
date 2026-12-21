@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/table1000-sim/planning/rrt.py",
+    "symbol": "parameterize",
+    "public_sha256": "b4850a458e5b6ce2c972ced9aa3b37e4f0f8e497d9b70fb4cb537045b38f5d90"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

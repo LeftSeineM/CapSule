@@ -17,3 +17,8 @@ Experimental hardware-facing source. Importing may depend on vendor modules and 
 ## 来源
 
 EX001 65 vendor session and observation sources
+
+
+设备身份已改为本地配置项，需按批准的平台现场设置。
+
+设备身份使用本地配置标记；需要按获批平台设置后才能执行。

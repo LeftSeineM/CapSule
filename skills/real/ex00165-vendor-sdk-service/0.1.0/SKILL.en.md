@@ -19,3 +19,6 @@ Experimental hardware-facing source. Importing may depend on vendor modules and 
 ## Provenance
 
 EX001 65 vendor session and observation sources
+
+
+Device identities are represented by a local configuration marker and must be configured for the approved target.

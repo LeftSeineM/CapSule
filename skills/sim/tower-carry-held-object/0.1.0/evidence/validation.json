@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+    "symbol": "carry_held_object",
+    "public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

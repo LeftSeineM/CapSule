@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/rim_frames.py",
+    "symbol": "wall_aligned_rotation",
+    "public_sha256": "479fdef660a4676e5e1ed18e1b67cbb142b7c99717066c75654b3fac8053fb68"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

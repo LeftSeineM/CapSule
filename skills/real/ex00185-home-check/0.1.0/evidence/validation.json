@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/85-real-scan/native_home85.py",
+    "symbol": "startcheck",
+    "public_sha256": "9002552e6f1bc3f125cf99cb004929420e43ebfaf37824f46042251e3b5d3a10"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

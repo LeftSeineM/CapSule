@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/table1000-sim/sim/isaaclab/contacts.py",
+    "symbol": "Contacts",
+    "public_sha256": "a61756e01e157e0603206e6c6343d080d0f9e8dfdd3988f90244a4d8a01a7c6d"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

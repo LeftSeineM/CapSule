@@ -1,0 +1,44 @@
+{
+  "id": "tower-pick-place-block",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L2",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Pick and place a block with target support checks",
+  "description_zh": "抓放积木并按目标支撑条件验收",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "rt, object_id, arm, goal, support_ids=(), allow_table=False, goal_yaw_symmetries=None, return_home=True, task_upright_yaw_free=False"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "copy",
+    "json",
+    "measured_geometry",
+    "numpy",
+    "pathlib",
+    "planner",
+    "preflight_model",
+    "scipy.spatial.transform",
+    "skill_contract",
+    "support_release"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+    "symbol": "pick_place_block",
+    "public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
+  }
+}

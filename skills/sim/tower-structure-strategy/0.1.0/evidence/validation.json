@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/tower_strategy.py",
+    "symbol": "run",
+    "public_sha256": "8246c475892f1b5418e60a075a28e02019b604f3c5ab1815d77f7ae93ff40cd9"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

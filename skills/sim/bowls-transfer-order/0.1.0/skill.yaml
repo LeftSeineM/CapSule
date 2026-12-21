@@ -1,0 +1,35 @@
+{
+  "id": "bowls-transfer-order",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Select a transfer order from object and arm-base positions",
+  "description_zh": "按物体与臂基座位置选择移运顺序",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "object_xy, target_arm_base_xy"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "math"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/order_selector.py",
+    "symbol": "select_order",
+    "public_sha256": "a6b940c067f5ec4a63bb618a566c22812dc61e9d42f7a1ad7eb0899e2641142e"
+  }
+}

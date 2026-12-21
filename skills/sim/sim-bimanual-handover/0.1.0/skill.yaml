@@ -1,0 +1,48 @@
+{
+  "id": "sim-bimanual-handover",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L2",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Transfer a held object between arms",
+  "description_zh": "将已持物体交接给另一只手",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "ctx, obj, *, to=None, need=None"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "dataclasses",
+    "numpy",
+    "table_1000.experts.audit.trace",
+    "table_1000.experts.context",
+    "table_1000.experts.skills.base",
+    "table_1000.experts.skills.chain",
+    "table_1000.experts.skills.common",
+    "table_1000.experts.skills.hold.frames",
+    "table_1000.experts.skills.hold.handover",
+    "table_1000.experts.skills.hold.pick",
+    "table_1000.experts.skills.hold.targets",
+    "table_1000.experts.skills.hold.thin",
+    "table_1000.experts.skills.place.strict",
+    "table_1000.experts.skills.push.motion"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+    "symbol": "handover",
+    "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+  }
+}

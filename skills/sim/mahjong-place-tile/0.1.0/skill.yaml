@@ -1,0 +1,45 @@
+{
+  "id": "mahjong-place-tile",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L2",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Place a bonus tile using same-job held-object evidence",
+  "description_zh": "利用同一任务持物参考放置补牌",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "env, emit_action, out, receiver_reference, expected_job_id"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "finish_primitives",
+    "grip_continuity",
+    "hashlib",
+    "json",
+    "json_safety",
+    "legal_joint_representative",
+    "math",
+    "numpy",
+    "pathlib",
+    "re",
+    "rightmost_target"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/place.py",
+    "symbol": "run_place",
+    "public_sha256": "f6856cd7474cfb479fe9ef5b262e28e1ba76a7517934ecf38b1eb83ac31eca10"
+  }
+}

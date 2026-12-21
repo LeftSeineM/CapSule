@@ -1,0 +1,39 @@
+{
+  "id": "mahjong-topple-tile",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Topple one standing tile from a guarded approach state",
+  "description_zh": "从已核验接近姿态推倒单张站立牌",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "motion, label"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "motion",
+    "numpy",
+    "place",
+    "rightmost_target",
+    "style"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/__init__.py",
+    "symbol": "topple_tile",
+    "public_sha256": "83aa318d9226edd6c3bb40271a51af07e29b6e6cfb5c25afac62b0137345cdb4"
+  }
+}

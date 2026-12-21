@@ -1,0 +1,37 @@
+{
+  "id": "toast-screened-trajectory-replay",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L2",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Execute screened replay and check tracking in the original expert host",
+  "description_zh": "在原专家宿主执行受检轨迹并观察到位",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "expert, robot, target, result, start, stage"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "numpy"
+  ],
+  "skill_dependencies": [
+    "sim/toast-screened-start-check@0.1.0"
+  ],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/toast/screened_motion_v82.py",
+    "symbol": "execute_replay",
+    "public_sha256": "78f3611941462d884c0cc7a92601a73fe304485bbeb78e6b0115b6952d81c1d2"
+  }
+}

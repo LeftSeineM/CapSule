@@ -8,7 +8,7 @@ rows={}
 for name in ['lower4','headok']:
  p=next(src.glob('probe85-'+name+'-*.json'))
  d=json.loads(p.read_bytes())
- assert d['identity']['device_sn']=='XREX21ZD2602030085'
+ assert d['identity']['device_sn']=='CONFIGURE_DEVICE_IDENTITY'
  (out/p.name).write_bytes(p.read_bytes())
  row=rows[name]=dict(source=p.name,pose=d.get('after',d.get('final_state')),frames={})
  for cam,info in d['final_frames'].items():

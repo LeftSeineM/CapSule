@@ -1,0 +1,39 @@
+{
+  "id": "tower-support-contact",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Check support geometry and contact clearance",
+  "description_zh": "检查支撑接触与物体尺度间隙",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "object_pose, object_vertices, supports, required_count=1, table_height=None, gap_limits=(-0.001, 0.003)"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "entry_state",
+    "numpy",
+    "scipy.optimize",
+    "scipy.spatial",
+    "scipy.spatial.transform"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/support_release.py",
+    "symbol": "support_report",
+    "public_sha256": "64ce658a4cd4a3cc21d8182bc96c5c17c30e15e5217896e00f5546775d9334ea"
+  }
+}

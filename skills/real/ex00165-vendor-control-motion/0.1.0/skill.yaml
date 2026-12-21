@@ -1,29 +1,42 @@
-id: ex00165-vendor-control-motion
-version: 0.1.0
-level: L2
-environment: real
-status: experimental
-runtime_verified: false
-entrypoint: skill.py:Control
-description: "EX001 65 reviewed session manager and motion dispatch sources covering SDK mode, joint and end pose requests, lift, head, gripper, home, stop and postconditions."
-platforms: [ex001]
-inputs: []
-preconditions:
-  - authorized live EX001 environment with original vendor SDK
-  - current device identity, protection and workspace checks
-postconditions: []
-dependencies: []
-coverage:
-  verified: []
-  untested:
-    - live robot connection and motion
-strengths:
-  - preserves source session, feedback and protection boundaries
-limitations:
-  - "Experimental hardware-facing source. It contains reviewed-operation policy and preconditions and is not an unconditional command API. No live motion, mode switch or home command was sent during this audit."
-evidence:
-  - evidence/validation.json
-source:
-  origin: "EX001 65 vendor control and motion sources"
-  source_commit: null
-  source_sha256: null
+{
+  "id": "ex00165-vendor-control-motion",
+  "version": "0.1.0",
+  "level": "L2",
+  "environment": "real",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:Control",
+  "description": "EX001 65 reviewed session manager and motion dispatch sources covering SDK mode, joint and end pose requests, lift, head, gripper, home, stop and postconditions.",
+  "platforms": [
+    "ex001"
+  ],
+  "inputs": [],
+  "preconditions": [
+    "Replace CONFIGURE_DEVICE_IDENTITY with a locally held value for the intended platform",
+    "Install the original SDK/runtime dependencies before importing device entrypoints",
+    "Verify identity, current state, and protection before live use"
+  ],
+  "postconditions": [],
+  "dependencies": [],
+  "coverage": {
+    "verified": [],
+    "untested": [
+      "live robot connection and motion"
+    ]
+  },
+  "strengths": [
+    "preserves source session, feedback and protection boundaries"
+  ],
+  "limitations": [
+    "Historical device-specific values were replaced with a local configuration marker; configure it on the local approved system before execution.",
+    "No vendor SDK binary or live hardware run is bundled."
+  ],
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "origin": "EX001 65 vendor control and motion sources",
+    "source_commit": null,
+    "source_sha256": null
+  }
+}

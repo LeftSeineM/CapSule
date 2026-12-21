@@ -4,7 +4,7 @@ opened=False
 names=['left_arm_joint'+str(i) for i in range(1,7)]
 def safety():
  guard();bus()
- assert r.system.get_static_info(timeout=2).device_sn=='XREX21ZD2602030085'
+ assert r.system.get_static_info(timeout=2).device_sn=='CONFIGURE_DEVICE_IDENTITY'
  ss=subprocess.check_output(['ss','-Htnp','state','established','dport = :50051'],text=True)
  assert ss.strip() and all('pid='+str(os.getpid())+',' in line for line in ss.splitlines()),'SDK peer changed'
  assert not subprocess.check_output(['ss','-Hltn','sport = :8770']).strip()

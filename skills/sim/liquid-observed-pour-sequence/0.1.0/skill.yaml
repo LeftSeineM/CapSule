@@ -1,0 +1,43 @@
+{
+  "id": "liquid-observed-pour-sequence",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L3",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Run the observation-driven staged pouring sequence",
+  "description_zh": "按观测运行分段倾倒逻辑",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "env, emit, last, out, plan"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "json",
+    "numpy",
+    "pathlib",
+    "scipy.spatial.transform",
+    "time",
+    "tower_cap.finish_primitives",
+    "tower_cap.legal_joint_representative",
+    "tower_cap.motion",
+    "tower_cap.rightmost_target"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/85-sim-pour/liquid_semantic_skill.py",
+    "symbol": "run",
+    "public_sha256": "d5acfe0d0a122c08dc47e792ae48fdd2dd78291a1ac7d156fa7e6ed254311f66"
+  }
+}

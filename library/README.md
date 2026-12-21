@@ -2,7 +2,7 @@
 
 中文版本。English version: [README.en.md](README.en.md)。
 
-Library 是面向研究者和 AI Agent 的公开目录，指向可执行 Skill、可复用 Scene 和 Experience。
+Library 面向研究者和 AI Agent，提供 Skill、Scene、Experience 和归档源码的检索入口。全量源码 Library 有 728 份来源记录、684 个原始摘要（44 个重复副本、724 份公开源码或说明占位页）。当前目录有 92 个 Skill。39 个源码摘要映射到 69 个 Skill ID，源文件别名与历史副本按哈希保持对应。其余来源仍可按路径、摘要和导入依赖检索。环境及 L0–L4 分布记录在 catalog.json。
 
 ## 检索顺序
 
@@ -11,9 +11,10 @@ Library 是面向研究者和 AI Agent 的公开目录，指向可执行 Skill�
 ## 目录文件
 
 - [skills.md](skills.md)：Skill 名称、层级、环境、推荐版本、状态和入口。
-- [scenes.md](scenes.md)：Scene 环境、范围、状态和入口；65 号仿真资产正在整理，见 [EX001 仿真资产清单](../docs/assets/ex001-65-simulation.md)。
+- [scenes.md](scenes.md) 汇总 Scene 环境、范围、状态和入口，包含 65 号模型、场景与回放数据的技术快照。
 - [experience.md](experience.md)：迁移经验、失败边界和关联证据。
-- [catalog.json](catalog.json)：机器可读目录。
+- [catalog.json](catalog.json) 提供机器可读目录，可查 Skill 版本清单、环境和验证状态。
+- [源码资产索引](source-assets.md) 和 [source-assets.json](source-assets.json) 提供来源路径、原始与公开文件摘要、导入依赖、关联 Skill 版本及适配提示。源码副本和版本快照都可按来源清单回查。
 
 ## 调用树示例
 
@@ -31,6 +32,10 @@ place-pen-in-holder@1.0.0
 
 调用树是设计示例，说明上层脚本如何组织和锁定依赖。实际任务可以采用不同形状，并混合使用不同层级。
 
-目录中的状态分为已整理实现、实验版本和迁移目标。当前可运行的离线示例只有 `pixel-error@1.0.0`；标记为 `migration-target` 的条目仍在整理，不代表已经迁入代码。
+## 验证状态
+
+`pixel-error@1.0.0` 的示例输入已离线验证。`ex001-tower-real2sim-replay@0.1.0` 为 `partial`，离线核验覆盖三条归档轨迹的 50 个端点。`python scripts/verify.py --scope offline` 运行这两项检查。[像素误差验证记录](../skills/shared/pixel-error/1.0.0/evidence/validation.json) · [归档回放说明](../skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md)
+
+`experimental` 表示实验版本。源码路径、入口符号或包结构的检查记录仅覆盖对应项目。原环境运行、真机执行和任务验收以各版本证据为准。`migration-target` 条目用于追踪待迁入能力。
 
 `capsule search`、`capsule inspect`、`library.load` 等接口仍是规划，未实现前不作为可用命令。

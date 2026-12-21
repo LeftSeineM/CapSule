@@ -1,0 +1,37 @@
+{
+  "id": "particle-pour-region-classification",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Classify particles inside the bottle or bowl in the source pouring scene",
+  "description_zh": "将特定倾倒场景的颗粒按瓶内与碗内分类",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "particles, bottle_pose"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "json",
+    "numpy",
+    "pathlib"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/85-sim-pour/audit_desktop85.py",
+    "symbol": "classify_particles",
+    "public_sha256": "a773f64715e32c4141e6bf8f5796049f57e049e375228014033b413bd4f69035"
+  }
+}

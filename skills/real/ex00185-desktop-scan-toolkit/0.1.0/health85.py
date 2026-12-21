@@ -69,4 +69,3 @@ class Health:
             if len(self.seen)==7:break
             time.sleep(.1)
         return self.check()
-

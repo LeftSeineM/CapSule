@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/legal_joint_representative.py",
+    "symbol": "nearest_legal",
+    "public_sha256": "8083f4664d49508fb65b0eb7cdadd92685660785976ab5e91afd35292380c891"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

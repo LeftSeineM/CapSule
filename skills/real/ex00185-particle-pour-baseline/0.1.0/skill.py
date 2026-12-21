@@ -279,4 +279,3 @@ if s['left_arm_gripper']>.68 or phase in ('proof','lift_clear','retract_hold','c
    links.append({'local':local.tolist(),'axis':axis,'joint':name});link=parent
   packet.update(fk_chain=links[::-1],tip_offset=[.217,0.,-.01],measured_start_tcp=pose[0].tolist())
  (task/output).write_text(json.dumps(packet,indent=2))
-

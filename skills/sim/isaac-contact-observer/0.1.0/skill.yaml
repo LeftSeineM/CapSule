@@ -1,0 +1,35 @@
+{
+  "id": "isaac-contact-observer",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L0",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Observe and aggregate simulation contact impulses",
+  "description_zh": "接收并汇总仿真接触冲量",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "see source constructor"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "contextlib"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/sim/isaaclab/contacts.py",
+    "symbol": "Contacts",
+    "public_sha256": "a61756e01e157e0603206e6c6343d080d0f9e8dfdd3988f90244a4d8a01a7c6d"
+  }
+}

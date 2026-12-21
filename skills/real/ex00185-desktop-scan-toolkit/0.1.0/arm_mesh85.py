@@ -31,4 +31,3 @@ PY
    b,rc=run('docker exec ex001-tools-1 cat '+file);assert rc==0,b[:100]
    (out/Path(src).name).write_bytes(b)
 finally:t.close()
-

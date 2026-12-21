@@ -1,0 +1,35 @@
+{
+  "id": "tower-grip-aperture-check",
+  "version": "0.1.0",
+  "environment": "shared",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Check grasp aperture and drift for object types",
+  "description_zh": "检查物体夹持开度与漂移",
+  "platforms": [],
+  "route": "extracted-primitive",
+  "inputs": [
+    "g, kind, arms, close_reference=None"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "numpy"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/65-real/evidence.py",
+    "symbol": "grip_check",
+    "public_sha256": "3e0b8a8b35dfe79d43d2706b4f83955c7d7c42e2a1e43e61ab364d2f13911a1a"
+  }
+}

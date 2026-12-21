@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/85-sim-pour/liquid_semantic_skill.py",
+    "symbol": "run",
+    "public_sha256": "d5acfe0d0a122c08dc47e792ae48fdd2dd78291a1ac7d156fa7e6ed254311f66"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

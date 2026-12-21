@@ -1,0 +1,46 @@
+{
+  "id": "mahjong-bonus-suffix",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L3",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Compose bonus-tile pickup, handover and placement",
+  "description_zh": "串联补牌抓取、交接与放置流程",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "env, emit_action, out"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "bonus_handover",
+    "bonus_pickup",
+    "grip_continuity",
+    "json",
+    "json_safety",
+    "pathlib",
+    "place",
+    "rightmost_target"
+  ],
+  "skill_dependencies": [
+    "sim/mahjong-bonus-pickup@0.1.0",
+    "sim/mahjong-bonus-handover@0.1.0",
+    "sim/mahjong-place-tile@0.1.0"
+  ],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_suffix.py",
+    "symbol": "run",
+    "public_sha256": "d56cb99e75be6ac254c132ea5ac8bce4376f159cfef54f3c2808c56b9a7d84fb"
+  }
+}

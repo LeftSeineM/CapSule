@@ -915,7 +915,7 @@
     <p class="sec-lead" data-i18n="lib_lead">统一服务人类浏览与 Agent 检索，提供 Skills、Scenes、Experience 三个视图。</p>
 
     <div class="notice-banner" data-i18n="lib_notice">
-      当前展示包含已迁移条目与待整理条目。标为“待整理”的条目只用于说明迁移范围，源码和证据迁入并核验后才会提供调用入口。检索和加载工具仍在规划中。
+      公开目录含 92 个版本化 Skill 和全量源码索引。实验版本仍需依据各自清单核对运行时与证据。
     </div>
 
     <div class="lib-tabs" role="tablist">
@@ -941,6 +941,7 @@
     </div>
 
     <div class="lib-grid" id="libGrid"></div>
+    <p><a href="https://github.com/efc-robot/CapSule/blob/main/library/skills.md" data-i18n="lib_repo_link">打开 GitHub 上的完整 Skill 与源码 Library ↗</a></p>
 
     <div class="agent-flow">
       <strong data-i18n="af_label">Agent 基础使用流程：</strong>
@@ -1115,7 +1116,8 @@ const I18N = {
     tree_panel_hint: '点击展开/折叠，选中节点查看接口示意',
     lib_title: '全局能力目录（框架视图）',
     lib_lead: '统一服务人类浏览与 Agent 检索，提供 Skills、Scenes、Experience 三个视图。',
-    lib_notice: '当前展示包含已迁移条目与待整理条目。标为“待整理”的条目只用于说明迁移范围，源码和证据迁入并核验后才会提供调用入口。检索和加载工具仍在规划中。',
+    lib_notice: '公开目录含 92 个版本化 Skill 和全量源码索引。实验版本仍需依据各自清单核对运行时与证据。',
+    lib_repo_link: '打开 GitHub 上完整的 Skill 和源码 Library ↗',
     af_label: 'Agent 基础使用流程：',
     af_1: '检索目录', af_2: '阅读说明与依赖', af_3: '核对任务条件', af_4: '组合或适配脚本', af_5: '验证结果', af_6: '贡献新版本',
     contrib_title: '命名、版本规则与协作 SOP',
@@ -1168,7 +1170,8 @@ const I18N = {
     tree_panel_hint: 'Click to expand/collapse; select a node to inspect',
     lib_title: 'Global Library (Framework View)',
     lib_lead: 'One unified catalog for human browsing and Agent retrieval across Skills, Scenes, and Experience.',
-    lib_notice: 'The catalog includes migrated entries and migration targets. Migration targets describe scope only. Code and evidence links become callable entries after migration and verification. Search and loading tools remain planned.',
+    lib_notice: 'The public catalog contains 92 versioned Skills and a full source index. Experimental packages still require their declared runtimes and evidence.',
+    lib_repo_link: 'Open the complete Skill and source Library on GitHub ↗',
     af_label: 'Basic Agent Workflow: ',
     af_1: 'Search catalog', af_2: 'Read specs & deps', af_3: 'Check conditions', af_4: 'Compose or adapt', af_5: 'Verify results', af_6: 'Contribute version',
     contrib_title: 'Naming, Versioning & Contribution SOP',
@@ -1471,16 +1474,37 @@ function switchLibTab(tab) {
   renderLibrary();
 }
 
+let publicSkills = null;
+
+async function loadCapabilityIndex() {
+  try {
+    const response = await fetch('capability-index.json', { cache: 'no-cache' });
+    if (!response.ok) throw new Error('Catalog returned ' + response.status);
+    const catalog = await response.json();
+    publicSkills = catalog.skills.map(skill => ({
+      id: skill.id, nameZh: skill.nameZh, nameEn: skill.nameEn,
+      descZh: skill.descZh, descEn: skill.descEn, env: skill.environment,
+      plat: 'generic', level: skill.level, ver: skill.version,
+      status: skill.runtime_verified ? 'verified' : 'pending',
+      links: { spec: skill.spec, specEn: skill.specEn, code: skill.code, evidence: skill.evidence, versions: skill.manifest, source: skill.archive }
+    }));
+    renderLibrary();
+  } catch (error) {
+    document.getElementById('libGrid').innerHTML = '<p>' + (lang === 'zh' ? '完整目录暂时无法加载。请打开 GitHub Library。' : 'The full catalog is temporarily unavailable. Open the GitHub Library.') + '</p>';
+  }
+}
+
 function renderLibrary() {
   const grid = document.getElementById('libGrid');
   const z = lang === 'zh';
   if (libTab === 'skills') {
+    if (!publicSkills) return;
     const q = document.getElementById('fQuery').value.trim().toLowerCase();
     const env = document.getElementById('fEnv').value, plat = document.getElementById('fPlat').value, lv = document.getElementById('fLevel').value, st = document.getElementById('fStatus').value;
     const envL = { sim: z ? '仿真' : 'Sim', real: z ? '真机' : 'Real', cross: z ? '跨环境' : 'Cross' };
     const platL = { generic: z ? '通用' : 'Generic', single: z ? '单臂' : 'Single', dual: z ? '双臂' : 'Dual' };
     const stL = { verified: [z ? '已验证' : 'Verified', 'ok'], stage: [z ? '阶段实验' : 'Stage Study', ''], pending: [z ? '待验证' : 'Pending', 'pend'], blueprint: [z ? '结构示意' : 'Blueprint', ''] };
-    const items = LIB_DATA.skills.filter(s =>
+    const items = publicSkills.filter(s =>
       (env === 'all' || s.env === env) && (plat === 'all' || s.plat === plat) &&
       (lv === 'all' || s.level === lv) && (st === 'all' || s.status === st) &&
       (!q || `${s.id} ${s.nameZh} ${s.nameEn} ${s.descZh} ${s.descEn}`.toLowerCase().includes(q))
@@ -1491,7 +1515,7 @@ function renderLibrary() {
         <h4>${z ? s.nameZh : s.nameEn}</h4>
         <p>${z ? s.descZh : s.descEn}</p>
         <div class="lib-tags"><span class="tag-sm">${s.level}</span><span class="tag-sm">${envL[s.env]}</span><span class="tag-sm">${platL[s.plat]}</span><span class="tag-sm ${stL[s.status][1]}">${stL[s.status][0]}</span></div>
-        <div class="lib-links"><span>${z ? '说明' : 'Spec'}</span><span>${z ? '源码' : 'Code'}</span><span>${z ? '示例' : 'Demo'}</span><span>${z ? '证据' : 'Evidence'}</span><span>${z ? '历史版本' : 'Versions'}</span></div>
+        <div class="lib-links"><a href="${z ? s.links.spec : s.links.specEn}" target="_blank" rel="noopener">${z ? '说明 ↗' : 'Spec ↗'}</a><a href="${s.links.code}" target="_blank" rel="noopener">${z ? '源码 ↗' : 'Code ↗'}</a><a href="${s.links.evidence}" target="_blank" rel="noopener">${z ? '证据 ↗' : 'Evidence ↗'}</a><a href="${s.links.versions}" target="_blank" rel="noopener">${z ? '清单 ↗' : 'Manifest ↗'}</a><a href="${s.links.source}" target="_blank" rel="noopener">${z ? '来源 ↗' : 'Source ↗'}</a></div>
       </article>`).join('') : `<p style="color:var(--ink-3)">${z ? '没有匹配的示例条目。' : 'No matching entries.'}</p>`;
   } else {
     grid.innerHTML = LIB_DATA[libTab].map(x => `
@@ -1505,6 +1529,7 @@ function renderLibrary() {
 }
 
 renderI18n();
+loadCapabilityIndex();
 </script>
 </body>
 </html>

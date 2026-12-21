@@ -1,0 +1,39 @@
+{
+  "id": "ex001-post-home-controller-check",
+  "version": "0.1.0",
+  "environment": "real",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Check homing samples against source recovery preconditions",
+  "description_zh": "检查归位状态样本是否满足原恢复规程",
+  "platforms": [
+    "ex001"
+  ],
+  "route": "source-adapter",
+  "inputs": [
+    "sample"
+  ],
+  "preconditions": [
+    "Use matching local calibration and the configured, supervised owner session for live calls."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "dataclasses",
+    "math",
+    "time"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/65-real/post_home_recovery.py",
+    "symbol": "valid_home",
+    "public_sha256": "e38fbbe26e7577908b4f03418e71900a88be46e50ea59008dcc04c887a63d9d0"
+  }
+}

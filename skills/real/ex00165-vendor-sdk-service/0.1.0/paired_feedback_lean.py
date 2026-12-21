@@ -140,4 +140,3 @@ def run(req, current, send, stamp, require):
             tick_number += 1
         stamp('paired_endpoint', segment=segment_id, q=actual.tolist(), target=b.tolist(),
               relative_error=relative_error.tolist(), tcp=points.tolist(), grip=grips)
-

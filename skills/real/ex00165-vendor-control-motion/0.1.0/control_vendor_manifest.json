@@ -1,6 +1,6 @@
 {
-  "host": "xr-msi-ex001-65",
-  "serial_from_verified_running_owner": "XREX21ZD2602030065",
+  "host": "CONFIGURE_DEVICE_IDENTITY",
+  "serial_from_verified_running_owner": "CONFIGURE_DEVICE_IDENTITY",
   "boot_id": "10346baa-ba52-4c75-8ef0-6dc25b514dbe",
   "wall_s": 1797144340.915418,
   "installed_sdk_version": "1.0.9",

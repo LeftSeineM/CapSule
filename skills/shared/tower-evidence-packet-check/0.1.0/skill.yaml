@@ -1,0 +1,35 @@
+{
+  "id": "tower-evidence-packet-check",
+  "version": "0.1.0",
+  "environment": "shared",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Check image depth encoder and ordering evidence",
+  "description_zh": "校验图像深度关节与时间顺序证据",
+  "platforms": [],
+  "route": "extracted-primitive",
+  "inputs": [
+    "packet, previous=None, *, joint_limits"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "numpy"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/65-real/evidence.py",
+    "symbol": "validate_packet",
+    "public_sha256": "3e0b8a8b35dfe79d43d2706b4f83955c7d7c42e2a1e43e61ab364d2f13911a1a"
+  }
+}

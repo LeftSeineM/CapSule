@@ -17,3 +17,8 @@ Experimental hardware-facing source. It contains reviewed-operation policy and p
 ## 来源
 
 EX001 65 vendor control and motion sources
+
+
+设备身份已改为本地配置项，需按批准的平台现场设置。
+
+设备身份使用本地配置标记；需要按获批平台设置后才能执行。

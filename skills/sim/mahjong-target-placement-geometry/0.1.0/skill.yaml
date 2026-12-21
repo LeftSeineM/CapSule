@@ -1,0 +1,39 @@
+{
+  "id": "mahjong-target-placement-geometry",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Construct a bonus-tile goal from poses and bounds",
+  "description_zh": "从物体位姿和尺寸构造补牌目标",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "objects, bounds_by_label, gap_m=0.008"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "itertools",
+    "json",
+    "numpy",
+    "pathlib",
+    "re"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/rightmost_target.py",
+    "symbol": "compute_target",
+    "public_sha256": "5e86188eda7093d3febab30c2a8afcb5d96fb1cafc5642d3e01e3e16e82045dd"
+  }
+}

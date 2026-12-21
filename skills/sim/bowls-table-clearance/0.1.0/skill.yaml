@@ -1,0 +1,37 @@
+{
+  "id": "bowls-table-clearance",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Compute tabletop clearance from vertices and object pose",
+  "description_zh": "从物体顶点和姿态计算离桌净空",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "vertices, object_pose_env, env_origin, tabletop_world"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "copy",
+    "hashlib",
+    "numpy"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/table_lift_evidence.py",
+    "symbol": "signed_clearance",
+    "public_sha256": "51d1b4b1ef3c1b64423364c755b76eecde580419921ac90f845c1b8b7d06bf5d"
+  }
+}

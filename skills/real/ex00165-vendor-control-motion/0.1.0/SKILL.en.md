@@ -19,3 +19,6 @@ Experimental hardware-facing source. It contains reviewed-operation policy and p
 ## Provenance
 
 EX001 65 vendor control and motion sources
+
+
+Device identities are represented by a local configuration marker and must be configured for the approved target.

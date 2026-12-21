@@ -1,22 +1,95 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "project": "CapSule",
+  "full_source_archive": {
+    "raw_files": 728,
+    "unique_assets": 684,
+    "duplicate_file_count": 44,
+    "source_snapshot": 724,
+    "redacted_for_publication": 167,
+    "local_only": 4,
+    "source_formats": {
+      ".py": 724,
+      ".md": 4
+    },
+    "direct_source_links": 39,
+    "publication": {
+      "source-snapshot": 557,
+      "parameterize-site-config": 167,
+      "local-original": 4
+    },
+    "index": "source-assets.json"
+  },
   "skills": [
     {
-      "id": "align-visual-servo",
+      "id": "ex001-post-home-controller-check",
       "environment": "real",
       "level": "L1",
-      "recommended_version": null,
-      "status": "migration-target"
-    },
-    {
-      "id": "ex001-tower-real2sim-replay",
-      "environment": "sim",
-      "level": "L2",
       "recommended_version": "0.1.0",
-      "status": "partial",
-      "runtime_verified": true,
-      "manifest": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.yaml"
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Check homing samples against source recovery preconditions",
+      "description_zh": "检查归位状态样本是否满足原恢复规程",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex001-post-home-controller-check/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "dataclasses",
+        "math",
+        "time"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/65-real/post_home_recovery.py",
+        "symbol": "valid_home",
+        "public_sha256": "e38fbbe26e7577908b4f03418e71900a88be46e50ea59008dcc04c887a63d9d0"
+      },
+      "inputs": [
+        "sample"
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex001-post-home-controller-check/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex001-post-home-controller-check/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L1",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "dataclasses",
+            "math",
+            "time"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex001-post-home-controller-check/0.1.0/skill.py",
+      "evidence": "../skills/real/ex001-post-home-controller-check/0.1.0/evidence/validation.json"
     },
     {
       "id": "ex00165-align-worker",
@@ -25,52 +98,1115 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest": "../skills/real/ex00165-align-worker/0.1.0/skill.yaml"
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "65 号搭塔视觉闭环",
+      "description": "在给定目标与观测上运行残差计算和局部对齐工作单元。",
+      "description_zh": "在给定目标与观测上运行残差计算和局部对齐工作单元。",
+      "entrypoint": "skill.py:Align",
+      "manifest": "../skills/real/ex00165-align-worker/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "65 号搭塔视觉闭环",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "依赖原任务标定与输入格式；不直接控制实机。"
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/real/ex00165-align-worker/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00165-align-worker/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/real/ex00165-align-worker/0.1.0/skill.py",
+      "demo": "../skills/real/ex00165-align-worker/0.1.0/example.py",
+      "evidence": "../skills/real/ex00165-align-worker/0.1.0/evidence/validation.json"
     },
     {
-      "id": "ex00165-kinematics-planning",
-      "environment": "sim",
+      "id": "ex00165-gripper-feedback",
+      "environment": "real",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Verify grasp bounds in the paired feedback loop",
+      "description_zh": "验证双臂反馈循环中的夹持边界",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00165-gripper-feedback/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "math",
+        "numpy",
+        "time"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/65-real/paired_feedback_lean.py",
+        "symbol": "run",
+        "public_sha256": "1de2730c0c2d75aa7d76c210e37db076251ccf645399aae0e8ce3d4cba855cac"
+      },
+      "inputs": [
+        "req, current, send, stamp, require"
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex00165-gripper-feedback/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00165-gripper-feedback/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L0",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "math",
+            "numpy",
+            "time"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00165-gripper-feedback/0.1.0/skill.py",
+      "evidence": "../skills/real/ex00165-gripper-feedback/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex00165-motion-guard",
+      "environment": "real",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Prepare a bounded action with independent planner review",
+      "description_zh": "使用独立证据审核有界动作",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00165-motion-guard/0.1.0/skill.yaml",
+      "route": "guarded-session",
+      "dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "source": {
+        "archive_path": "archive/source/65-real/sdk65_sol_client.py",
+        "symbol": "SolClient.prepare",
+        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+      },
+      "inputs": [
+        "owner, *args, **kwargs"
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex00165-motion-guard/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00165-motion-guard/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L0",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "configured original EX001 owner client and Unix socket"
+          ],
+          "skill_dependencies": [
+            "real/ex00165-sdk-session@0.1.0"
+          ],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00165-motion-guard/0.1.0/skill.py",
+      "evidence": "../skills/real/ex00165-motion-guard/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex00165-observation-clock-check",
+      "environment": "real",
       "level": "L1",
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest": "../skills/sim/ex00165-kinematics-planning/0.1.0/skill.yaml"
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Validate camera and actuator timestamps with fault latching",
+      "description_zh": "校验相机与执行器采样时间并锁存异常",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00165-observation-clock-check/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "PIL",
+        "json",
+        "numpy",
+        "pathlib",
+        "robot",
+        "scipy.ndimage",
+        "scipy.spatial.transform",
+        "vision"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/65-real/sdk_observation.py",
+        "symbol": "Readback",
+        "public_sha256": "4d1c71664e47d3359e9f8c1dee179ec448cd60252e90e3b84e7fc4cf9571a679"
+      },
+      "inputs": [
+        "see source constructor"
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex00165-observation-clock-check/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00165-observation-clock-check/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L1",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "PIL",
+            "json",
+            "numpy",
+            "pathlib",
+            "robot",
+            "scipy.ndimage",
+            "scipy.spatial.transform",
+            "vision"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00165-observation-clock-check/0.1.0/skill.py",
+      "evidence": "../skills/real/ex00165-observation-clock-check/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex00165-readback-observe",
+      "environment": "real",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Read a synchronized observation snapshot",
+      "description_zh": "读取同步观测快照",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00165-readback-observe/0.1.0/skill.yaml",
+      "route": "guarded-session",
+      "dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "source": {
+        "archive_path": "archive/source/65-real/sdk65_sol_client.py",
+        "symbol": "SolClient.observe",
+        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+      },
+      "inputs": [
+        "owner, *args, **kwargs"
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex00165-readback-observe/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00165-readback-observe/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L0",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "configured original EX001 owner client and Unix socket"
+          ],
+          "skill_dependencies": [
+            "real/ex00165-sdk-session@0.1.0"
+          ],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00165-readback-observe/0.1.0/skill.py",
+      "evidence": "../skills/real/ex00165-readback-observe/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex00165-sdk-read",
+      "environment": "real",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Call a read-only method registered by the owner service",
+      "description_zh": "调用服务目录登记的只读方法",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00165-sdk-read/0.1.0/skill.yaml",
+      "route": "guarded-session",
+      "dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "source": {
+        "archive_path": "archive/source/65-real/sdk65_sol_client.py",
+        "symbol": "SolClient.read",
+        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+      },
+      "inputs": [
+        "owner, *args, **kwargs"
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex00165-sdk-read/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00165-sdk-read/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L0",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "configured original EX001 owner client and Unix socket"
+          ],
+          "skill_dependencies": [
+            "real/ex00165-sdk-session@0.1.0"
+          ],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00165-sdk-read/0.1.0/skill.py",
+      "evidence": "../skills/real/ex00165-sdk-read/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex00165-sdk-release",
+      "environment": "real",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Release an unarmed session through protection checks",
+      "description_zh": "在保护检查下释放未激活会话",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00165-sdk-release/0.1.0/skill.yaml",
+      "route": "guarded-session",
+      "dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "source": {
+        "archive_path": "archive/source/65-real/sdk65_sol_client.py",
+        "symbol": "SolClient.release_unarmed",
+        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+      },
+      "inputs": [
+        "owner, *args, **kwargs"
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex00165-sdk-release/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00165-sdk-release/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L0",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "configured original EX001 owner client and Unix socket"
+          ],
+          "skill_dependencies": [
+            "real/ex00165-sdk-session@0.1.0"
+          ],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00165-sdk-release/0.1.0/skill.py",
+      "evidence": "../skills/real/ex00165-sdk-release/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex00165-sdk-result",
+      "environment": "real",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Read the action receipt and execution status",
+      "description_zh": "查询动作回执与执行状态",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00165-sdk-result/0.1.0/skill.yaml",
+      "route": "guarded-session",
+      "dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "source": {
+        "archive_path": "archive/source/65-real/sdk65_sol_client.py",
+        "symbol": "SolClient.result",
+        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+      },
+      "inputs": [
+        "owner, *args, **kwargs"
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex00165-sdk-result/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00165-sdk-result/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L0",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "configured original EX001 owner client and Unix socket"
+          ],
+          "skill_dependencies": [
+            "real/ex00165-sdk-session@0.1.0"
+          ],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00165-sdk-result/0.1.0/skill.py",
+      "evidence": "../skills/real/ex00165-sdk-result/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex00165-sdk-rgbd",
+      "environment": "real",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Read paired RGB-D observations",
+      "description_zh": "读取已配对的 RGB-D 观测",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00165-sdk-rgbd/0.1.0/skill.yaml",
+      "route": "guarded-session",
+      "dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "source": {
+        "archive_path": "archive/source/65-real/sdk65_sol_client.py",
+        "symbol": "SolClient.rgbd",
+        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+      },
+      "inputs": [
+        "owner, *args, **kwargs"
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex00165-sdk-rgbd/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00165-sdk-rgbd/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L0",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "configured original EX001 owner client and Unix socket"
+          ],
+          "skill_dependencies": [
+            "real/ex00165-sdk-session@0.1.0"
+          ],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00165-sdk-rgbd/0.1.0/skill.py",
+      "evidence": "../skills/real/ex00165-sdk-rgbd/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex00165-sdk-run-reviewed",
+      "environment": "real",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Submit a previously reviewed action receipt once",
+      "description_zh": "执行一次已经审核的动作回执",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00165-sdk-run-reviewed/0.1.0/skill.yaml",
+      "route": "guarded-session",
+      "dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "source": {
+        "archive_path": "archive/source/65-real/sdk65_sol_client.py",
+        "symbol": "SolClient.run",
+        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+      },
+      "inputs": [
+        "owner, *args, **kwargs"
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex00165-sdk-run-reviewed/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00165-sdk-run-reviewed/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L0",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "configured original EX001 owner client and Unix socket"
+          ],
+          "skill_dependencies": [
+            "real/ex00165-sdk-session@0.1.0"
+          ],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00165-sdk-run-reviewed/0.1.0/skill.py",
+      "evidence": "../skills/real/ex00165-sdk-run-reviewed/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex00165-sdk-session",
+      "environment": "real",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Bind to an existing single-owner SDK session",
+      "description_zh": "绑定到已有唯一 SDK 会话",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00165-sdk-session/0.1.0/skill.yaml",
+      "route": "guarded-session",
+      "dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/65-real/sdk65_sol_client.py",
+        "symbol": "SolClient",
+        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+      },
+      "inputs": [
+        "runtime_dir, *, source_root, expected_serial"
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex00165-sdk-session/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00165-sdk-session/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L0",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "configured original EX001 owner client and Unix socket"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00165-sdk-session/0.1.0/skill.py",
+      "evidence": "../skills/real/ex00165-sdk-session/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex00165-sdk-status",
+      "environment": "real",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Read robot protection and session status",
+      "description_zh": "查询设备保护和会话状态",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00165-sdk-status/0.1.0/skill.yaml",
+      "route": "guarded-session",
+      "dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "source": {
+        "archive_path": "archive/source/65-real/sdk65_sol_client.py",
+        "symbol": "SolClient.status",
+        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+      },
+      "inputs": [
+        "owner, *args, **kwargs"
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex00165-sdk-status/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00165-sdk-status/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L0",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "configured original EX001 owner client and Unix socket"
+          ],
+          "skill_dependencies": [
+            "real/ex00165-sdk-session@0.1.0"
+          ],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00165-sdk-status/0.1.0/skill.py",
+      "evidence": "../skills/real/ex00165-sdk-status/0.1.0/evidence/validation.json"
     },
     {
       "id": "ex00165-vendor-control-motion",
       "environment": "real",
       "level": "L2",
-      "recommended_version": "0.1.0",
+      "recommended_version": "0.2.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest": "../skills/real/ex00165-vendor-control-motion/0.1.0/skill.yaml"
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "EX001 65 vendor control and motion sources",
+      "description": "EX001 65 reviewed session manager and motion dispatch sources covering SDK mode, joint and end pose requests, lift, head, gripper, home, stop and postconditions.",
+      "description_zh": "EX001 65 reviewed session manager and motion dispatch sources covering SDK mode, joint and end pose requests, lift, head, gripper, home, stop and postconditions.",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00165-vendor-control-motion/0.2.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [
+        "configured local platform adapter",
+        "approved vendor SDK",
+        "original runtime and scene dependencies"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "EX001 65 vendor control and motion sources",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "Configure CAPSULE_EX001_HOST and CAPSULE_EX001_SERIAL in the approved local platform adapter",
+        "Install the original SDK and declared runtime",
+        "Verify live identity, current state, protections, and workspace before any action"
+      ],
+      "postconditions": [
+        "Returns a source result or reports the original runtime failure"
+      ],
+      "limitations": [
+        "The archive contains historical callbacks that require platform-specific service objects. This package entrypoint fails closed until that platform adapter is installed. No vendor SDK binary or live execution is included."
+      ],
+      "verification": "existing-record",
+      "platforms": [
+        "EX001"
+      ],
+      "spec_zh": "../skills/real/ex00165-vendor-control-motion/0.2.0/SKILL.md",
+      "spec_en": "../skills/real/ex00165-vendor-control-motion/0.2.0/SKILL.en.md",
+      "versions": [
+        "0.1.0",
+        "0.2.0"
+      ],
+      "hosts": [
+        {
+          "platform": "EX001",
+          "level": "L2",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "configured local platform adapter",
+            "approved vendor SDK",
+            "original runtime and scene dependencies"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "Configure CAPSULE_EX001_HOST and CAPSULE_EX001_SERIAL in the approved local platform adapter",
+            "Install the original SDK and declared runtime",
+            "Verify live identity, current state, protections, and workspace before any action"
+          ],
+          "postconditions": [
+            "Returns a source result or reports the original runtime failure"
+          ],
+          "limitations": [
+            "The archive contains historical callbacks that require platform-specific service objects. This package entrypoint fails closed until that platform adapter is installed. No vendor SDK binary or live execution is included."
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00165-vendor-control-motion/0.2.0/skill.py",
+      "demo": "../skills/real/ex00165-vendor-control-motion/0.2.0/example.py",
+      "evidence": "../skills/real/ex00165-vendor-control-motion/0.2.0/evidence/validation.json"
     },
     {
       "id": "ex00165-vendor-sdk-service",
       "environment": "real",
       "level": "L2",
-      "recommended_version": "0.1.0",
+      "recommended_version": "0.2.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest": "../skills/real/ex00165-vendor-sdk-service/0.1.0/skill.yaml"
-    },
-    {
-      "id": "ex00185-desktop-pour-round5",
-      "environment": "sim",
-      "level": "L3",
-      "recommended_version": "0.5.0",
-      "status": "experimental",
-      "runtime_verified": false,
-      "manifest": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/skill.yaml"
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "EX001 65 vendor session and observation sources",
+      "description": "EX001 65 single-owner vendor SDK service for staged observation, state readback, gripper and trajectory feedback, and recording.",
+      "description_zh": "EX001 65 single-owner vendor SDK service for staged observation, state readback, gripper and trajectory feedback, and recording.",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00165-vendor-sdk-service/0.2.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [
+        "configured local platform adapter",
+        "approved vendor SDK",
+        "original runtime and scene dependencies"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "EX001 65 vendor session and observation sources",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "Configure CAPSULE_EX001_HOST and CAPSULE_EX001_SERIAL in the approved local platform adapter",
+        "Install the original SDK and declared runtime",
+        "Verify live identity, current state, protections, and workspace before any action"
+      ],
+      "postconditions": [
+        "Returns a source result or reports the original runtime failure"
+      ],
+      "limitations": [
+        "The archive contains historical callbacks that require platform-specific service objects. This package entrypoint fails closed until that platform adapter is installed. No vendor SDK binary or live execution is included."
+      ],
+      "verification": "existing-record",
+      "platforms": [
+        "EX001"
+      ],
+      "spec_zh": "../skills/real/ex00165-vendor-sdk-service/0.2.0/SKILL.md",
+      "spec_en": "../skills/real/ex00165-vendor-sdk-service/0.2.0/SKILL.en.md",
+      "versions": [
+        "0.1.0",
+        "0.2.0"
+      ],
+      "hosts": [
+        {
+          "platform": "EX001",
+          "level": "L2",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "configured local platform adapter",
+            "approved vendor SDK",
+            "original runtime and scene dependencies"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "Configure CAPSULE_EX001_HOST and CAPSULE_EX001_SERIAL in the approved local platform adapter",
+            "Install the original SDK and declared runtime",
+            "Verify live identity, current state, protections, and workspace before any action"
+          ],
+          "postconditions": [
+            "Returns a source result or reports the original runtime failure"
+          ],
+          "limitations": [
+            "The archive contains historical callbacks that require platform-specific service objects. This package entrypoint fails closed until that platform adapter is installed. No vendor SDK binary or live execution is included."
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00165-vendor-sdk-service/0.2.0/skill.py",
+      "demo": "../skills/real/ex00165-vendor-sdk-service/0.2.0/example.py",
+      "evidence": "../skills/real/ex00165-vendor-sdk-service/0.2.0/evidence/validation.json"
     },
     {
       "id": "ex00185-desktop-scan-toolkit",
       "environment": "real",
       "level": "L2",
+      "recommended_version": "0.2.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "85 desktop scan archive; filtered source",
+      "description": "EX001 85 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out.",
+      "description_zh": "EX001 85 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out.",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00185-desktop-scan-toolkit/0.2.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [
+        "configured local platform adapter",
+        "approved vendor SDK",
+        "original runtime and scene dependencies"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "85 desktop scan archive; filtered source",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "Configure CAPSULE_EX001_HOST and CAPSULE_EX001_SERIAL in the approved local platform adapter",
+        "Install the original SDK and declared runtime",
+        "Verify live identity, current state, protections, and workspace before any action"
+      ],
+      "postconditions": [
+        "Returns a source result or reports the original runtime failure"
+      ],
+      "limitations": [
+        "The archive contains historical callbacks that require platform-specific service objects. This package entrypoint fails closed until that platform adapter is installed. No vendor SDK binary or live execution is included."
+      ],
+      "verification": "existing-record",
+      "platforms": [
+        "EX001"
+      ],
+      "spec_zh": "../skills/real/ex00185-desktop-scan-toolkit/0.2.0/SKILL.md",
+      "spec_en": "../skills/real/ex00185-desktop-scan-toolkit/0.2.0/SKILL.en.md",
+      "versions": [
+        "0.1.0",
+        "0.2.0"
+      ],
+      "hosts": [
+        {
+          "platform": "EX001",
+          "level": "L2",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "configured local platform adapter",
+            "approved vendor SDK",
+            "original runtime and scene dependencies"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "Configure CAPSULE_EX001_HOST and CAPSULE_EX001_SERIAL in the approved local platform adapter",
+            "Install the original SDK and declared runtime",
+            "Verify live identity, current state, protections, and workspace before any action"
+          ],
+          "postconditions": [
+            "Returns a source result or reports the original runtime failure"
+          ],
+          "limitations": [
+            "The archive contains historical callbacks that require platform-specific service objects. This package entrypoint fails closed until that platform adapter is installed. No vendor SDK binary or live execution is included."
+          ],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00185-desktop-scan-toolkit/0.2.0/skill.py",
+      "demo": "../skills/real/ex00185-desktop-scan-toolkit/0.2.0/example.py",
+      "evidence": "../skills/real/ex00185-desktop-scan-toolkit/0.2.0/evidence/validation.json"
+    },
+    {
+      "id": "ex00185-home-check",
+      "environment": "real",
+      "level": "L1",
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest": "../skills/real/ex00185-desktop-scan-toolkit/0.1.0/skill.yaml"
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Check device, initial-state and recording conditions before home",
+      "description_zh": "核对归位前的设备、初态与录像",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00185-home-check/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "x2robot.sdk"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/85-real-scan/native_home85.py",
+        "symbol": "startcheck",
+        "public_sha256": "9002552e6f1bc3f125cf99cb004929420e43ebfaf37824f46042251e3b5d3a10"
+      },
+      "inputs": [
+        ""
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex00185-home-check/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00185-home-check/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L1",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "x2robot.sdk"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00185-home-check/0.1.0/skill.py",
+      "evidence": "../skills/real/ex00185-home-check/0.1.0/evidence/validation.json"
     },
     {
       "id": "ex00185-offline-visual-servo-assessment",
@@ -79,16 +1215,39 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/skill.yaml"
-    },
-    {
-      "id": "ex00185-particle-pour-audit",
-      "environment": "sim",
-      "level": "L1",
-      "recommended_version": "0.1.0",
-      "status": "experimental",
-      "runtime_verified": false,
-      "manifest": "../skills/sim/ex00185-particle-pour-audit/0.1.0/skill.yaml"
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "85 号笔入笔筒离线评估",
+      "description": "读取已保存的标签、事件与标定，计算腕部图像误差和动作能力边界。",
+      "description_zh": "读取已保存的标签、事件与标定，计算腕部图像误差和动作能力边界。",
+      "entrypoint": "skill.py:main",
+      "manifest": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "85 号笔入笔筒离线评估",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "只做离线评估，不发送动作，不从像素直接产生运动量。"
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/skill.py",
+      "demo": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/example.py",
+      "evidence": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/evidence/validation.json"
     },
     {
       "id": "ex00185-particle-pour-baseline",
@@ -97,21 +1256,441 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest": "../skills/real/ex00185-particle-pour-baseline/0.1.0/skill.yaml"
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "85 real particle pour archive; filtered source",
+      "description": "Real-world EX001 85 particle-pour sources covering tilt/IK inspection, descend planning and timeline rendering. Network and credential helpers are filtered out.",
+      "description_zh": "Real-world EX001 85 particle-pour sources covering tilt/IK inspection, descend planning and timeline rendering. Network and credential helpers are filtered out.",
+      "entrypoint": "skill.py:tilt_pose",
+      "manifest": "../skills/real/ex00185-particle-pour-baseline/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "85 real particle pour archive; filtered source",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "original runtime and dependencies declared in SKILL.md"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "Source snapshot only; hardware was not re-executed and claims keep the original evidence bounds."
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/real/ex00185-particle-pour-baseline/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00185-particle-pour-baseline/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/real/ex00185-particle-pour-baseline/0.1.0/skill.py",
+      "demo": "../skills/real/ex00185-particle-pour-baseline/0.1.0/example.py",
+      "evidence": "../skills/real/ex00185-particle-pour-baseline/0.1.0/evidence/validation.json"
     },
     {
-      "id": "grasp-geometric",
-      "environment": "sim",
-      "level": "L2",
-      "recommended_version": null,
-      "status": "migration-target"
+      "id": "ex00185-pen-label-error",
+      "environment": "real",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Compute wrist-image error from pen-holder and gripper labels",
+      "description_zh": "用笔筒和夹爪标注计算腕图误差",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00185-pen-label-error/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "argparse",
+        "json",
+        "math",
+        "pathlib"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/85-real-pen/offline_visual_servo85.py",
+        "symbol": "pixel_error",
+        "public_sha256": "62482cd40b2c245022de60fcde52533a33bf8ccd89cc2b9fcf957eddec7fd53d"
+      },
+      "inputs": [
+        "x"
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex00185-pen-label-error/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00185-pen-label-error/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L1",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "argparse",
+            "json",
+            "math",
+            "pathlib"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00185-pen-label-error/0.1.0/skill.py",
+      "evidence": "../skills/real/ex00185-pen-label-error/0.1.0/evidence/validation.json"
     },
     {
-      "id": "grasp-visual-servo",
+      "id": "ex00185-reviewed-approach",
       "environment": "real",
       "level": "L2",
-      "recommended_version": null,
-      "status": "migration-target"
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Generate a continuous approach and hand it to the executor after callback review",
+      "description_zh": "生成连续接近轨迹并经回调审核后交给执行器",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00185-reviewed-approach/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "ast",
+        "hashlib",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "time"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/85-real-scan/whole85.py",
+        "symbol": "run_approach",
+        "public_sha256": "772c0a34499c0f4d5859310d4dae078974d2a559d9c13190480c64a6787f5d6d"
+      },
+      "inputs": [
+        "start, targets, right, review, execute_checked"
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex00185-reviewed-approach/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00185-reviewed-approach/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L2",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "ast",
+            "hashlib",
+            "json",
+            "math",
+            "numpy",
+            "pathlib",
+            "time"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00185-reviewed-approach/0.1.0/skill.py",
+      "evidence": "../skills/real/ex00185-reviewed-approach/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex00185-wrist-observation",
+      "environment": "real",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Project calibrated wrist rays onto the known work surface",
+      "description_zh": "将腕图校准像素射线投影到已知桌面",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/real/ex00185-wrist-observation/0.1.0/skill.yaml",
+      "route": "extracted-primitive",
+      "dependencies": [
+        "numpy",
+        "opencv-python-headless"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/85-real-scan/wrist85.py",
+        "symbol": "project",
+        "public_sha256": "b68f1574eb1b46d8242da12e01e34896466de8e5745b7a8986d1bcefd527f033"
+      },
+      "inputs": [
+        "cam, pixels, h, *, K, D, cf"
+      ],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [
+        "ex001"
+      ],
+      "spec_zh": "../skills/real/ex00185-wrist-observation/0.1.0/SKILL.md",
+      "spec_en": "../skills/real/ex00185-wrist-observation/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [
+        {
+          "platform": "ex001",
+          "level": "L1",
+          "entrypoint": "skill.py:call",
+          "dependencies": [
+            "numpy",
+            "opencv-python-headless"
+          ],
+          "skill_dependencies": [],
+          "preconditions": [
+            "Use matching local calibration and the configured, supervised owner session for live calls."
+          ],
+          "postconditions": [
+            "Returns the source result or raises its failure."
+          ],
+          "limitations": [],
+          "evidence": [
+            "evidence/validation.json"
+          ]
+        }
+      ],
+      "code": "../skills/real/ex00185-wrist-observation/0.1.0/skill.py",
+      "evidence": "../skills/real/ex00185-wrist-observation/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex001-board-relative-height",
+      "environment": "shared",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Estimate board relative height within a validated reference bracket",
+      "description_zh": "在经核验参考范围内估计板件相对高度",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/shared/ex001-board-relative-height/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "cv2",
+        "numpy",
+        "scipy.optimize",
+        "scipy.spatial.transform"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/65-real/boardheight.py",
+        "symbol": "relative_height",
+        "public_sha256": "a86e095fc290a75fdcbdb480eca5b52dcaec9a4521a8914de554f6464d7619bd"
+      },
+      "inputs": [
+        "ref, side, signature, measurements, drift_mm, rotation_deg, opening_change_rad"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/shared/ex001-board-relative-height/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/ex001-board-relative-height/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/ex001-board-relative-height/0.1.0/skill.py",
+      "evidence": "../skills/shared/ex001-board-relative-height/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex001-paired-feedback-phase",
+      "environment": "shared",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Advance paired feedback from tracking error",
+      "description_zh": "根据跟踪误差推进双臂反馈阶段",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/shared/ex001-paired-feedback-phase/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "math",
+        "numpy",
+        "time"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/65-real/paired_feedback_lean.py",
+        "symbol": "choose_phase",
+        "public_sha256": "1de2730c0c2d75aa7d76c210e37db076251ccf645399aae0e8ce3d4cba855cac"
+      },
+      "inputs": [
+        "previous, candidate, progress, length, error"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/shared/ex001-paired-feedback-phase/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/ex001-paired-feedback-phase/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/ex001-paired-feedback-phase/0.1.0/skill.py",
+      "evidence": "../skills/shared/ex001-paired-feedback-phase/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "joint-angle-legal-representative",
+      "environment": "shared",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Select the nearest legal equivalent joint representation",
+      "description_zh": "从等价关节角表示中选择最近的合法值",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/shared/joint-angle-legal-representative/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "math",
+        "numpy",
+        "xml.etree.ElementTree"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/legal_joint_representative.py",
+        "symbol": "nearest_legal",
+        "public_sha256": "8083f4664d49508fb65b0eb7cdadd92685660785976ab5e91afd35292380c891"
+      },
+      "inputs": [
+        "raw, current, types, urdf_limits, hard_limits, soft_limits"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/shared/joint-angle-legal-representative/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/joint-angle-legal-representative/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/joint-angle-legal-representative/0.1.0/skill.py",
+      "evidence": "../skills/shared/joint-angle-legal-representative/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "liquid-boundary-readback",
+      "environment": "shared",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Validate rigid-body and fluid data at an exact sample",
+      "description_zh": "按采样编号校验刚体与粒子数据边界",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/shared/liquid-boundary-readback/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "json",
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/85-sim-pour/liquid_state_audit.py",
+        "symbol": "validate_boundary",
+        "public_sha256": "559d3568862e8798460d443b66aec3424a7f323f0f1325c0bee3d7dea90e8276"
+      },
+      "inputs": [
+        "data, step"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/shared/liquid-boundary-readback/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/liquid-boundary-readback/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/liquid-boundary-readback/0.1.0/skill.py",
+      "evidence": "../skills/shared/liquid-boundary-readback/0.1.0/evidence/validation.json"
     },
     {
       "id": "liquid-state-audit",
@@ -120,14 +1699,86 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest": "../skills/shared/liquid-state-audit/0.1.0/skill.yaml"
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "85 号桌面颗粒仿真回读审计",
+      "description": "核查记录与回读的刚体、关节和液体粒子字段并返回最大绝对偏差。",
+      "description_zh": "核查记录与回读的刚体、关节和液体粒子字段并返回最大绝对偏差。",
+      "entrypoint": "skill.py:compare_readback",
+      "manifest": "../skills/shared/liquid-state-audit/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "85 号桌面颗粒仿真回读审计",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "只比较已记录字段；不证明求解器完整状态或下一状态一致。"
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/shared/liquid-state-audit/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/liquid-state-audit/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/liquid-state-audit/0.1.0/skill.py",
+      "demo": "../skills/shared/liquid-state-audit/0.1.0/example.py",
+      "evidence": "../skills/shared/liquid-state-audit/0.1.0/evidence/validation.json"
     },
     {
-      "id": "observe-wrist",
-      "environment": "real",
+      "id": "parallel-grasp-edge-measure",
+      "environment": "shared",
       "level": "L0",
-      "recommended_version": null,
-      "status": "migration-target"
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Measure opposing edges in a rectified image",
+      "description_zh": "用整平图像测量平行夹持的一对边缘",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/shared/parallel-grasp-edge-measure/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "cv2",
+        "dataclasses",
+        "itertools",
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/65-real/parallel_grasp.py",
+        "symbol": "measure_edges",
+        "public_sha256": "4e048eda8a37ec3b4196315b56723f15fa35c7e0eae56ea98d081a6bda4ce6f7"
+      },
+      "inputs": [
+        "image_bgr, mm_per_pixel, jaw_span_mm"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/shared/parallel-grasp-edge-measure/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/parallel-grasp-edge-measure/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/parallel-grasp-edge-measure/0.1.0/skill.py",
+      "evidence": "../skills/shared/parallel-grasp-edge-measure/0.1.0/evidence/validation.json"
     },
     {
       "id": "pixel-error",
@@ -136,21 +1787,45 @@
       "recommended_version": "1.0.0",
       "status": "verified",
       "runtime_verified": false,
-      "manifest": "../skills/shared/pixel-error/1.0.0/skill.yaml"
-    },
-    {
-      "id": "place-pen-in-holder",
-      "environment": "real",
-      "level": "L3",
-      "recommended_version": null,
-      "status": "migration-target"
-    },
-    {
-      "id": "pour-particles",
-      "environment": "sim",
-      "level": "L3",
-      "recommended_version": null,
-      "status": "migration-target"
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "local visual-servo assessment example",
+      "description": "Compute image-space error between a target and gripper center.",
+      "description_zh": "Compute image-space error between a target and gripper center.",
+      "entrypoint": "skill.py:run",
+      "manifest": "../skills/shared/pixel-error/1.0.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "local visual-servo assessment example",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [
+        "target_center_px",
+        "gripper_center_px",
+        "image_size"
+      ],
+      "preconditions": [
+        "image coordinates are in the same image"
+      ],
+      "postconditions": [
+        "image-space error is returned"
+      ],
+      "limitations": [
+        "does not estimate depth or issue motion"
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/shared/pixel-error/1.0.0/SKILL.md",
+      "spec_en": "../skills/shared/pixel-error/1.0.0/SKILL.en.md",
+      "versions": [
+        "1.0.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/pixel-error/1.0.0/skill.py",
+      "demo": "../skills/shared/pixel-error/1.0.0/example.py",
+      "evidence": "../skills/shared/pixel-error/1.0.0/evidence/validation.json"
     },
     {
       "id": "pour-target-geometry",
@@ -159,7 +1834,39 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest": "../skills/shared/pour-target-geometry/0.1.0/skill.yaml"
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "85 号颗粒倾倒实验的几何模块",
+      "description": "在调用者坐标系中根据观测瓶姿、腕部估计和目标碗位姿计算倾倒瓶身与 TCP 目标。",
+      "description_zh": "在调用者坐标系中根据观测瓶姿、腕部估计和目标碗位姿计算倾倒瓶身与 TCP 目标。",
+      "entrypoint": "skill.py:targets",
+      "manifest": "../skills/shared/pour-target-geometry/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "85 号颗粒倾倒实验的几何模块",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "输出目标位姿；不执行 IK、碰撞检查或运动。"
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/shared/pour-target-geometry/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/pour-target-geometry/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/pour-target-geometry/0.1.0/skill.py",
+      "demo": "../skills/shared/pour-target-geometry/0.1.0/example.py",
+      "evidence": "../skills/shared/pour-target-geometry/0.1.0/evidence/validation.json"
     },
     {
       "id": "ray-pose-estimation",
@@ -168,79 +1875,39 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest": "../skills/shared/ray-pose-estimation/0.1.0/skill.yaml"
-    },
-    {
-      "id": "robodojo-bottles",
-      "environment": "sim",
-      "level": "L2",
-      "recommended_version": "0.1.0",
-      "status": "experimental",
-      "runtime_verified": false,
-      "manifest": "../skills/sim/robodojo-bottles/0.1.0/skill.yaml"
-    },
-    {
-      "id": "robodojo-bowls",
-      "environment": "sim",
-      "level": "L3",
-      "recommended_version": "0.1.0",
-      "status": "experimental",
-      "runtime_verified": false,
-      "manifest": "../skills/sim/robodojo-bowls/0.1.0/skill.yaml"
-    },
-    {
-      "id": "robodojo-egg",
-      "environment": "sim",
-      "level": "L2",
-      "recommended_version": "0.1.0",
-      "status": "experimental",
-      "runtime_verified": false,
-      "manifest": "../skills/sim/robodojo-egg/0.1.0/skill.yaml"
-    },
-    {
-      "id": "robodojo-fold",
-      "environment": "sim",
-      "level": "L3",
-      "recommended_version": "0.1.0",
-      "status": "experimental",
-      "runtime_verified": false,
-      "manifest": "../skills/sim/robodojo-fold/0.1.0/skill.yaml"
-    },
-    {
-      "id": "robodojo-liquid",
-      "environment": "sim",
-      "level": "L2",
-      "recommended_version": "0.1.0",
-      "status": "experimental",
-      "runtime_verified": false,
-      "manifest": "../skills/sim/robodojo-liquid/0.1.0/skill.yaml"
-    },
-    {
-      "id": "robodojo-mahjong",
-      "environment": "sim",
-      "level": "L3",
-      "recommended_version": "0.1.0",
-      "status": "experimental",
-      "runtime_verified": false,
-      "manifest": "../skills/sim/robodojo-mahjong/0.1.0/skill.yaml"
-    },
-    {
-      "id": "robodojo-toast",
-      "environment": "sim",
-      "level": "L2",
-      "recommended_version": "0.1.0",
-      "status": "experimental",
-      "runtime_verified": false,
-      "manifest": "../skills/sim/robodojo-toast/0.1.0/skill.yaml"
-    },
-    {
-      "id": "robodojo-tower",
-      "environment": "sim",
-      "level": "L3",
-      "recommended_version": "0.1.0",
-      "status": "experimental",
-      "runtime_verified": false,
-      "manifest": "../skills/sim/robodojo-tower/0.1.0/skill.yaml"
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "65 号真机定位与标定材料",
+      "description": "从像素射线、三角化和平面拟合估计局部几何位姿。",
+      "description_zh": "从像素射线、三角化和平面拟合估计局部几何位姿。",
+      "entrypoint": "skill.py:solve_local_pose",
+      "manifest": "../skills/shared/ray-pose-estimation/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "65 号真机定位与标定材料",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "输入几何与标定需有效；不含图像采集与设备控制。"
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/shared/ray-pose-estimation/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/ray-pose-estimation/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/ray-pose-estimation/0.1.0/skill.py",
+      "demo": "../skills/shared/ray-pose-estimation/0.1.0/example.py",
+      "evidence": "../skills/shared/ray-pose-estimation/0.1.0/evidence/validation.json"
     },
     {
       "id": "slow-pour-pacing",
@@ -249,14 +1916,2962 @@
       "recommended_version": "0.1.0",
       "status": "experimental",
       "runtime_verified": false,
-      "manifest": "../skills/shared/slow-pour-pacing/0.1.0/skill.yaml"
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "85 号颗粒倾倒仿真及迁移材料",
+      "description": "把粗粒度倾倒目标关节序列细分为受控的小步命令并保留收尾段。",
+      "description_zh": "把粗粒度倾倒目标关节序列细分为受控的小步命令并保留收尾段。",
+      "entrypoint": "skill.py:paced_commands",
+      "manifest": "../skills/shared/slow-pour-pacing/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "85 号颗粒倾倒仿真及迁移材料",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "仅生成关节目标序列；执行前需由调用者检查设备与安全条件。"
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/shared/slow-pour-pacing/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/slow-pour-pacing/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/slow-pour-pacing/0.1.0/skill.py",
+      "demo": "../skills/shared/slow-pour-pacing/0.1.0/example.py",
+      "evidence": "../skills/shared/slow-pour-pacing/0.1.0/evidence/validation.json"
     },
     {
-      "id": "test-lift",
-      "environment": "real",
+      "id": "tower-contact-veto",
+      "environment": "shared",
       "level": "L1",
-      "recommended_version": null,
-      "status": "migration-target"
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Aggregate contact evidence and flag sides needing adjustment",
+      "description_zh": "汇总接触证据并标记需要调整的侧",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/shared/tower-contact-veto/0.1.0/skill.yaml",
+      "route": "extracted-primitive",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/65-real/align_contact.py",
+        "symbol": "contact_veto",
+        "public_sha256": "31d7ff19135b2da10cd4549bd48c9faa917bc19d602c570ef9229c38ad055959"
+      },
+      "inputs": [
+        "measurements"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/shared/tower-contact-veto/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/tower-contact-veto/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/tower-contact-veto/0.1.0/skill.py",
+      "evidence": "../skills/shared/tower-contact-veto/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "tower-evidence-packet-check",
+      "environment": "shared",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Check image depth encoder and ordering evidence",
+      "description_zh": "校验图像深度关节与时间顺序证据",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/shared/tower-evidence-packet-check/0.1.0/skill.yaml",
+      "route": "extracted-primitive",
+      "dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/65-real/evidence.py",
+        "symbol": "validate_packet",
+        "public_sha256": "3e0b8a8b35dfe79d43d2706b4f83955c7d7c42e2a1e43e61ab364d2f13911a1a"
+      },
+      "inputs": [
+        "packet, previous=None, *, joint_limits"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/shared/tower-evidence-packet-check/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/tower-evidence-packet-check/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/tower-evidence-packet-check/0.1.0/skill.py",
+      "evidence": "../skills/shared/tower-evidence-packet-check/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "tower-grip-aperture-check",
+      "environment": "shared",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Check grasp aperture and drift for object types",
+      "description_zh": "检查物体夹持开度与漂移",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/shared/tower-grip-aperture-check/0.1.0/skill.yaml",
+      "route": "extracted-primitive",
+      "dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/65-real/evidence.py",
+        "symbol": "grip_check",
+        "public_sha256": "3e0b8a8b35dfe79d43d2706b4f83955c7d7c42e2a1e43e61ab364d2f13911a1a"
+      },
+      "inputs": [
+        "g, kind, arms, close_reference=None"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/shared/tower-grip-aperture-check/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/tower-grip-aperture-check/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/tower-grip-aperture-check/0.1.0/skill.py",
+      "evidence": "../skills/shared/tower-grip-aperture-check/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "trajectory-rrt-parameterize",
+      "environment": "shared",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Parameterize and check a planned path",
+      "description_zh": "插值并复核规划候选轨迹",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/shared/trajectory-rrt-parameterize/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/planning/rrt.py",
+        "symbol": "parameterize",
+        "public_sha256": "b4850a458e5b6ce2c972ced9aa3b37e4f0f8e497d9b70fb4cb537045b38f5d90"
+      },
+      "inputs": [
+        "planner, path, time_step, check, *, simplify=None"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/shared/trajectory-rrt-parameterize/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/trajectory-rrt-parameterize/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/trajectory-rrt-parameterize/0.1.0/skill.py",
+      "evidence": "../skills/shared/trajectory-rrt-parameterize/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "wrist-servo-decision",
+      "environment": "shared",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Choose the next alignment step from paired wrist readings",
+      "description_zh": "从双腕读数选择下一步对中动作",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/shared/wrist-servo-decision/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "__future__",
+        "collections",
+        "dataclasses",
+        "math",
+        "recovery",
+        "typing"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/legacy-tower-real/tower/skills/wrist_servo.py",
+        "symbol": "plan",
+        "public_sha256": "fae2d2acc153d8616df51b8aea4ae49fffd173604e9f4a593bd76ecf4ed4e699"
+      },
+      "inputs": [
+        "readings: Sequence[Reading], z_mm: Sequence[float], angles: Sequence[float], cfg: dict"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/shared/wrist-servo-decision/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/wrist-servo-decision/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/wrist-servo-decision/0.1.0/skill.py",
+      "evidence": "../skills/shared/wrist-servo-decision/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "wrist-servo-reading-fusion",
+      "environment": "shared",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Fuse wrist measurements and report disagreement",
+      "description_zh": "融合腕部测量并报告分歧",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/shared/wrist-servo-reading-fusion/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "__future__",
+        "collections",
+        "dataclasses",
+        "math",
+        "recovery",
+        "typing"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/legacy-tower-real/tower/skills/wrist_servo.py",
+        "symbol": "measure",
+        "public_sha256": "fae2d2acc153d8616df51b8aea4ae49fffd173604e9f4a593bd76ecf4ed4e699"
+      },
+      "inputs": [
+        "side: str, edges_mm: Sequence[float], projected_mm: Optional[float], scale: float, cue: Optional[dict], cfg: dict"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/shared/wrist-servo-reading-fusion/0.1.0/SKILL.md",
+      "spec_en": "../skills/shared/wrist-servo-reading-fusion/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/shared/wrist-servo-reading-fusion/0.1.0/skill.py",
+      "evidence": "../skills/shared/wrist-servo-reading-fusion/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "bowls-pregrasp-geometry",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Derive a pregrasp pose from bowl and hand geometry",
+      "description_zh": "根据碗和夹爪几何计算预抓姿态",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/bowls-pregrasp-geometry/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/approach_geometry.py",
+        "symbol": "derive_pregrasp",
+        "public_sha256": "2a6e70d721e10024805493715b0ea4ad766cd2bbe0f3366eef4525bde6235f07"
+      },
+      "inputs": [
+        "grasp, object_poses, object_local_bbox, table, hand_geometry"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/bowls-pregrasp-geometry/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/bowls-pregrasp-geometry/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/bowls-pregrasp-geometry/0.1.0/skill.py",
+      "evidence": "../skills/sim/bowls-pregrasp-geometry/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "bowls-table-clearance",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Compute tabletop clearance from vertices and object pose",
+      "description_zh": "从物体顶点和姿态计算离桌净空",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/bowls-table-clearance/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "copy",
+        "hashlib",
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/table_lift_evidence.py",
+        "symbol": "signed_clearance",
+        "public_sha256": "51d1b4b1ef3c1b64423364c755b76eecde580419921ac90f845c1b8b7d06bf5d"
+      },
+      "inputs": [
+        "vertices, object_pose_env, env_origin, tabletop_world"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/bowls-table-clearance/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/bowls-table-clearance/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/bowls-table-clearance/0.1.0/skill.py",
+      "evidence": "../skills/sim/bowls-table-clearance/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "bowls-transfer-order",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Select a transfer order from object and arm-base positions",
+      "description_zh": "按物体与臂基座位置选择移运顺序",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/bowls-transfer-order/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "math"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/order_selector.py",
+        "symbol": "select_order",
+        "public_sha256": "a6b940c067f5ec4a63bb618a566c22812dc61e9d42f7a1ad7eb0899e2641142e"
+      },
+      "inputs": [
+        "object_xy, target_arm_base_xy"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/bowls-transfer-order/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/bowls-transfer-order/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/bowls-transfer-order/0.1.0/skill.py",
+      "evidence": "../skills/sim/bowls-transfer-order/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "bowls-wall-aligned-frame",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Build a gripper frame aligned to bowl-wall normals",
+      "description_zh": "根据碗壁法向构建夹爪对齐坐标系",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/bowls-wall-aligned-frame/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/rim_frames.py",
+        "symbol": "wall_aligned_rotation",
+        "public_sha256": "479fdef660a4676e5e1ed18e1b67cbb142b7c99717066c75654b3fac8053fb68"
+      },
+      "inputs": [
+        "outer_normal, inner_normal, outward_radial, object_rotation"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/bowls-wall-aligned-frame/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/bowls-wall-aligned-frame/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/bowls-wall-aligned-frame/0.1.0/skill.py",
+      "evidence": "../skills/sim/bowls-wall-aligned-frame/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex001-tower-real2sim-replay",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "partial",
+      "runtime_verified": true,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "EX001 65 Real2Sim replay archive",
+      "description": "Replay the archived EX001 65 MuJoCo trajectories from the separately versioned Scene.",
+      "description_zh": "Replay the archived EX001 65 MuJoCo trajectories from the separately versioned Scene.",
+      "entrypoint": "skill.py:main",
+      "manifest": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [
+        "Scene ex001-tower-65-sim@1.0.0"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "EX001 65 Real2Sim replay archive",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [
+        "optional CLI flag --verify",
+        "optional --track and --event for interactive replay"
+      ],
+      "preconditions": [
+        "NumPy and MuJoCo are installed",
+        "Scene ex001-tower-65-sim 1.0.0 is available in this repository"
+      ],
+      "postconditions": [
+        "verification mode checks saved joint endpoints for all three tracks"
+      ],
+      "limitations": [
+        "kinematic playback of archived trajectories; not a dynamics validation"
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py",
+      "demo": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/example.py",
+      "evidence": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex00165-kinematics-planning",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "65 号仿真与真机控制共用运动学资料",
+      "description": "基于标定提供正运动学、逆解、抓取坐标系和手臂路径规划。",
+      "description_zh": "基于标定提供正运动学、逆解、抓取坐标系和手臂路径规划。",
+      "entrypoint": "skill.py:plan",
+      "manifest": "../skills/sim/ex00165-kinematics-planning/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "65 号仿真与真机控制共用运动学资料",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "只生成运动学与路径结果；需外层运行时检查碰撞、同步与设备约束。"
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/sim/ex00165-kinematics-planning/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/ex00165-kinematics-planning/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/ex00165-kinematics-planning/0.1.0/skill.py",
+      "demo": "../skills/sim/ex00165-kinematics-planning/0.1.0/example.py",
+      "evidence": "../skills/sim/ex00165-kinematics-planning/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "ex00185-desktop-pour-round5",
+      "environment": "sim",
+      "level": "L3",
+      "recommended_version": "0.5.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "85 号仿真第五轮实验",
+      "description": "第五轮颗粒倾倒的操作与控制脚本来源，包含侧抓、右臂让位、向右倾倒、回正和释放流程。",
+      "description_zh": "第五轮颗粒倾倒的操作与控制脚本来源，包含侧抓、右臂让位、向右倾倒、回正和释放流程。",
+      "entrypoint": "skill.py:run_cap",
+      "manifest": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "85 号仿真第五轮实验",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "不可独立运行；作为原运行快照保存。真机整体效果按证据边界标注。"
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/SKILL.md",
+      "spec_en": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/SKILL.en.md",
+      "versions": [
+        "0.5.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/skill.py",
+      "demo": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/example.py",
+      "evidence": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/evidence/validation.json"
+    },
+    {
+      "id": "ex00185-particle-pour-audit",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "85 号桌面颗粒倾倒仿真",
+      "description": "对 PhysX 粒子样本分类瓶内、碗内与碗外颗粒，核对方向估计和入碗持续留存。",
+      "description_zh": "对 PhysX 粒子样本分类瓶内、碗内与碗外颗粒，核对方向估计和入碗持续留存。",
+      "entrypoint": "skill.py:classify_particles",
+      "manifest": "../skills/sim/ex00185-particle-pour-audit/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "85 号桌面颗粒倾倒仿真",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "只核算给定记录；不产生运动，也不等同于真实颗粒计数。"
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/sim/ex00185-particle-pour-audit/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/ex00185-particle-pour-audit/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/ex00185-particle-pour-audit/0.1.0/skill.py",
+      "demo": "../skills/sim/ex00185-particle-pour-audit/0.1.0/example.py",
+      "evidence": "../skills/sim/ex00185-particle-pour-audit/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "isaac-contact-observer",
+      "environment": "sim",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Observe and aggregate simulation contact impulses",
+      "description_zh": "接收并汇总仿真接触冲量",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/isaac-contact-observer/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "contextlib"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/sim/isaaclab/contacts.py",
+        "symbol": "Contacts",
+        "public_sha256": "a61756e01e157e0603206e6c6343d080d0f9e8dfdd3988f90244a4d8a01a7c6d"
+      },
+      "inputs": [
+        "see source constructor"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/isaac-contact-observer/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/isaac-contact-observer/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/isaac-contact-observer/0.1.0/skill.py",
+      "evidence": "../skills/sim/isaac-contact-observer/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "isaac-depth-image",
+      "environment": "sim",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Convert a simulated depth array into a preview image",
+      "description_zh": "将仿真深度数组转换为深度图预览",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/isaac-depth-image/0.1.0/skill.yaml",
+      "route": "extracted-primitive",
+      "dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/sim/isaaclab/cameras.py",
+        "symbol": "depth_image",
+        "public_sha256": "d4d44da2b86ff86db46a00129fca0b1e17d7d26af5fb563ab5a172115a5380dd"
+      },
+      "inputs": [
+        "depth, far=2.0"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/isaac-depth-image/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/isaac-depth-image/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/isaac-depth-image/0.1.0/skill.py",
+      "evidence": "../skills/sim/isaac-depth-image/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "isaac-episode-state-replay",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Restore a recorded state to a compatible simulation environment",
+      "description_zh": "将已记录状态恢复到相容的仿真环境",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/isaac-episode-state-replay/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "h5py",
+        "json",
+        "table_1000.common.serialization",
+        "table_1000.scenes.recordings",
+        "torch"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/sim/isaaclab/replay.py",
+        "symbol": "set_state",
+        "public_sha256": "ed2b70e2d0772c3d6015bb063119e245b500e36e41a44188530e5902b620216e"
+      },
+      "inputs": [
+        "env, state"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/isaac-episode-state-replay/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/isaac-episode-state-replay/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/isaac-episode-state-replay/0.1.0/skill.py",
+      "evidence": "../skills/sim/isaac-episode-state-replay/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "liquid-observed-pour-sequence",
+      "environment": "sim",
+      "level": "L3",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Run the observation-driven staged pouring sequence",
+      "description_zh": "按观测运行分段倾倒逻辑",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/liquid-observed-pour-sequence/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy.spatial.transform",
+        "time",
+        "tower_cap.finish_primitives",
+        "tower_cap.legal_joint_representative",
+        "tower_cap.motion",
+        "tower_cap.rightmost_target"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/85-sim-pour/liquid_semantic_skill.py",
+        "symbol": "run",
+        "public_sha256": "d5acfe0d0a122c08dc47e792ae48fdd2dd78291a1ac7d156fa7e6ed254311f66"
+      },
+      "inputs": [
+        "env, emit, last, out, plan"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/liquid-observed-pour-sequence/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/liquid-observed-pour-sequence/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/liquid-observed-pour-sequence/0.1.0/skill.py",
+      "evidence": "../skills/sim/liquid-observed-pour-sequence/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "mahjong-bonus-handover",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Read pickup evidence and perform bonus-tile handover",
+      "description_zh": "读取抓取证据并执行补牌交接",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/mahjong-bonus-handover/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "hashlib",
+        "json",
+        "json_safety",
+        "math",
+        "numpy",
+        "pathlib",
+        "rightmost_target",
+        "xml.etree.ElementTree"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_handover.py",
+        "symbol": "run_handover",
+        "public_sha256": "e8485378e0a4658f64fc6f64a6d3aa2234d69bc96f35873587e422e3607c6630"
+      },
+      "inputs": [
+        "env, emit_action, out, pickup_subdir='mahjong_bonus_pickup'"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/mahjong-bonus-handover/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/mahjong-bonus-handover/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/mahjong-bonus-handover/0.1.0/skill.py",
+      "evidence": "../skills/sim/mahjong-bonus-handover/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "mahjong-bonus-pickup",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Pick up the bonus tile and preserve handover evidence",
+      "description_zh": "抓起补牌并保留供交接的夹持证据",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/mahjong-bonus-pickup/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "grip_continuity",
+        "hashlib",
+        "json",
+        "json_safety",
+        "legal_joint_representative",
+        "math",
+        "numpy",
+        "pathlib",
+        "right_prepare",
+        "rightmost_target"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_pickup.py",
+        "symbol": "run_bonus",
+        "public_sha256": "87c672489bcd4bb4cb3bc45c25ded70c4cd26341e3c57f1cbbb434115d66acf2"
+      },
+      "inputs": [
+        "env, emit_action, out"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/mahjong-bonus-pickup/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/mahjong-bonus-pickup/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/mahjong-bonus-pickup/0.1.0/skill.py",
+      "evidence": "../skills/sim/mahjong-bonus-pickup/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "mahjong-bonus-suffix",
+      "environment": "sim",
+      "level": "L3",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Compose bonus-tile pickup, handover and placement",
+      "description_zh": "串联补牌抓取、交接与放置流程",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/mahjong-bonus-suffix/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "bonus_handover",
+        "bonus_pickup",
+        "grip_continuity",
+        "json",
+        "json_safety",
+        "pathlib",
+        "place",
+        "rightmost_target"
+      ],
+      "skill_dependencies": [
+        "sim/mahjong-bonus-pickup@0.1.0",
+        "sim/mahjong-bonus-handover@0.1.0",
+        "sim/mahjong-place-tile@0.1.0"
+      ],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_suffix.py",
+        "symbol": "run",
+        "public_sha256": "d56cb99e75be6ac254c132ea5ac8bce4376f159cfef54f3c2808c56b9a7d84fb"
+      },
+      "inputs": [
+        "env, emit_action, out"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/mahjong-bonus-suffix/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/mahjong-bonus-suffix/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/mahjong-bonus-suffix/0.1.0/skill.py",
+      "evidence": "../skills/sim/mahjong-bonus-suffix/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "mahjong-place-tile",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Place a bonus tile using same-job held-object evidence",
+      "description_zh": "利用同一任务持物参考放置补牌",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/mahjong-place-tile/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "finish_primitives",
+        "grip_continuity",
+        "hashlib",
+        "json",
+        "json_safety",
+        "legal_joint_representative",
+        "math",
+        "numpy",
+        "pathlib",
+        "re",
+        "rightmost_target"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/place.py",
+        "symbol": "run_place",
+        "public_sha256": "f6856cd7474cfb479fe9ef5b262e28e1ba76a7517934ecf38b1eb83ac31eca10"
+      },
+      "inputs": [
+        "env, emit_action, out, receiver_reference, expected_job_id"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/mahjong-place-tile/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/mahjong-place-tile/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/mahjong-place-tile/0.1.0/skill.py",
+      "evidence": "../skills/sim/mahjong-place-tile/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "mahjong-reveal-targets",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Reveal selected tiles from the observed entry state",
+      "description_zh": "从已观测入口翻出指定目标牌",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/mahjong-reveal-targets/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "motion",
+        "numpy",
+        "place",
+        "rightmost_target",
+        "style"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/__init__.py",
+        "symbol": "reveal_tiles",
+        "public_sha256": "83aa318d9226edd6c3bb40271a51af07e29b6e6cfb5c25afac62b0137345cdb4"
+      },
+      "inputs": [
+        "env, emit_action, last_command, targets"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/mahjong-reveal-targets/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/mahjong-reveal-targets/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/mahjong-reveal-targets/0.1.0/skill.py",
+      "evidence": "../skills/sim/mahjong-reveal-targets/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "mahjong-target-placement-geometry",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Construct a bonus-tile goal from poses and bounds",
+      "description_zh": "从物体位姿和尺寸构造补牌目标",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/mahjong-target-placement-geometry/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "itertools",
+        "json",
+        "numpy",
+        "pathlib",
+        "re"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/rightmost_target.py",
+        "symbol": "compute_target",
+        "public_sha256": "5e86188eda7093d3febab30c2a8afcb5d96fb1cafc5642d3e01e3e16e82045dd"
+      },
+      "inputs": [
+        "objects, bounds_by_label, gap_m=0.008"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/mahjong-target-placement-geometry/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/mahjong-target-placement-geometry/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/mahjong-target-placement-geometry/0.1.0/skill.py",
+      "evidence": "../skills/sim/mahjong-target-placement-geometry/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "mahjong-topple-tile",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Topple one standing tile from a guarded approach state",
+      "description_zh": "从已核验接近姿态推倒单张站立牌",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/mahjong-topple-tile/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "motion",
+        "numpy",
+        "place",
+        "rightmost_target",
+        "style"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/__init__.py",
+        "symbol": "topple_tile",
+        "public_sha256": "83aa318d9226edd6c3bb40271a51af07e29b6e6cfb5c25afac62b0137345cdb4"
+      },
+      "inputs": [
+        "motion, label"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/mahjong-topple-tile/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/mahjong-topple-tile/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/mahjong-topple-tile/0.1.0/skill.py",
+      "evidence": "../skills/sim/mahjong-topple-tile/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "particle-pour-region-classification",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Classify particles inside the bottle or bowl in the source pouring scene",
+      "description_zh": "将特定倾倒场景的颗粒按瓶内与碗内分类",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/particle-pour-region-classification/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "json",
+        "numpy",
+        "pathlib"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/85-sim-pour/audit_desktop85.py",
+        "symbol": "classify_particles",
+        "public_sha256": "a773f64715e32c4141e6bf8f5796049f57e049e375228014033b413bd4f69035"
+      },
+      "inputs": [
+        "particles, bottle_pose"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/particle-pour-region-classification/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/particle-pour-region-classification/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/particle-pour-region-classification/0.1.0/skill.py",
+      "evidence": "../skills/sim/particle-pour-region-classification/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "robodojo-bottles",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "upstream worker_skills/bottles",
+      "description": "Simulation bottle pickup, handover, carry and placement sources for the declared original scenario.",
+      "description_zh": "Simulation bottle pickup, handover, carry and placement sources for the declared original scenario.",
+      "entrypoint": "skill.py:acquire",
+      "manifest": "../skills/sim/robodojo-bottles/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "upstream worker_skills/bottles",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "original runtime and dependencies declared in SKILL.md"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "Host runtime and historical reference data are required."
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/sim/robodojo-bottles/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/robodojo-bottles/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/robodojo-bottles/0.1.0/skill.py",
+      "demo": "../skills/sim/robodojo-bottles/0.1.0/example.py",
+      "evidence": "../skills/sim/robodojo-bottles/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "robodojo-bowls",
+      "environment": "sim",
+      "level": "L3",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "upstream worker_skills/bowls",
+      "description": "Simulation bowl-stacking route preserving approach, rim frames, ordering, release and native-adapter sources.",
+      "description_zh": "Simulation bowl-stacking route preserving approach, rim frames, ordering, release and native-adapter sources.",
+      "entrypoint": "skill.py:BowlsExpert",
+      "manifest": "../skills/sim/robodojo-bowls/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "upstream worker_skills/bowls",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "original runtime and dependencies declared in SKILL.md"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "Host runtime is required; not standalone runnable."
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/sim/robodojo-bowls/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/robodojo-bowls/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/robodojo-bowls/0.1.0/skill.py",
+      "demo": "../skills/sim/robodojo-bowls/0.1.0/example.py",
+      "evidence": "../skills/sim/robodojo-bowls/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "robodojo-egg",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "upstream worker_skills/egg",
+      "description": "Native placement motion and planning source for the original egg scenario.",
+      "description_zh": "Native placement motion and planning source for the original egg scenario.",
+      "entrypoint": "skill.py:NativePlacementMotion",
+      "manifest": "../skills/sim/robodojo-egg/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "upstream worker_skills/egg",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "original runtime and dependencies declared in SKILL.md"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "Host dependencies are not completely bundled."
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/sim/robodojo-egg/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/robodojo-egg/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/robodojo-egg/0.1.0/skill.py",
+      "demo": "../skills/sim/robodojo-egg/0.1.0/example.py",
+      "evidence": "../skills/sim/robodojo-egg/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "robodojo-fold",
+      "environment": "sim",
+      "level": "L3",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "旧仿真 worker_skills/fold",
+      "description": "旧仿真叠衣服策略的局部接触、折边与收尾来源。",
+      "description_zh": "旧仿真叠衣服策略的局部接触、折边与收尾来源。",
+      "entrypoint": "skill.py:run_takeover_suffix",
+      "manifest": "../skills/sim/robodojo-fold/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "旧仿真 worker_skills/fold",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "来源快照不包含未满足的宿主依赖，不能按独立包直接执行。"
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/sim/robodojo-fold/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/robodojo-fold/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/robodojo-fold/0.1.0/skill.py",
+      "demo": "../skills/sim/robodojo-fold/0.1.0/example.py",
+      "evidence": "../skills/sim/robodojo-fold/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "robodojo-liquid",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "旧仿真 worker_skills/liquid",
+      "description": "旧仿真倒液体技能的语义决策与分段倾倒来源。",
+      "description_zh": "旧仿真倒液体技能的语义决策与分段倾倒来源。",
+      "entrypoint": "skill.py:run",
+      "manifest": "../skills/sim/robodojo-liquid/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "旧仿真 worker_skills/liquid",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "来源快照不包含未满足的宿主依赖，不能按独立包直接执行。"
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/sim/robodojo-liquid/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/robodojo-liquid/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/robodojo-liquid/0.1.0/skill.py",
+      "demo": "../skills/sim/robodojo-liquid/0.1.0/example.py",
+      "evidence": "../skills/sim/robodojo-liquid/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "robodojo-mahjong",
+      "environment": "sim",
+      "level": "L3",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "upstream mahjong_cap",
+      "description": "Simulation mahjong route preserving push, pickup, handover, placement, continuity and frozen prior data.",
+      "description_zh": "Simulation mahjong route preserving push, pickup, handover, placement, continuity and frozen prior data.",
+      "entrypoint": "skill.py:expert",
+      "manifest": "../skills/sim/robodojo-mahjong/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "upstream mahjong_cap",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "original runtime and dependencies declared in SKILL.md"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "Frozen priors and manifest must match the original release."
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/sim/robodojo-mahjong/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/robodojo-mahjong/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/robodojo-mahjong/0.1.0/skill.py",
+      "demo": "../skills/sim/robodojo-mahjong/0.1.0/example.py",
+      "evidence": "../skills/sim/robodojo-mahjong/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "robodojo-toast",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "upstream worker_skills/toast",
+      "description": "Screened trajectory validation and execution source for the original toast task.",
+      "description_zh": "Screened trajectory validation and execution source for the original toast task.",
+      "entrypoint": "skill.py:execute_replay",
+      "manifest": "../skills/sim/robodojo-toast/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "upstream worker_skills/toast",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "original runtime and dependencies declared in SKILL.md"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "Requires previously screened trajectories and original executor."
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/sim/robodojo-toast/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/robodojo-toast/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/robodojo-toast/0.1.0/skill.py",
+      "demo": "../skills/sim/robodojo-toast/0.1.0/example.py",
+      "evidence": "../skills/sim/robodojo-toast/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "robodojo-tower",
+      "environment": "sim",
+      "level": "L3",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "upstream tower_cap",
+      "description": "Simulation tower route preserving pickup, carry, support release, withdrawal, paired motion, planner and contract modules.",
+      "description_zh": "Simulation tower route preserving pickup, carry, support release, withdrawal, paired motion, planner and contract modules.",
+      "entrypoint": "skill.py:place_board_bimanual",
+      "manifest": "../skills/sim/robodojo-tower/0.1.0/skill.yaml",
+      "route": "existing",
+      "dependencies": [],
+      "skill_dependencies": [],
+      "source": {
+        "origin": "upstream tower_cap",
+        "source_commit": null,
+        "source_sha256": null
+      },
+      "inputs": [],
+      "preconditions": [
+        "original runtime and dependencies declared in SKILL.md"
+      ],
+      "postconditions": [],
+      "limitations": [
+        "Host runtime and model inputs are required; not standalone runnable."
+      ],
+      "verification": "existing-record",
+      "platforms": [],
+      "spec_zh": "../skills/sim/robodojo-tower/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/robodojo-tower/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/robodojo-tower/0.1.0/skill.py",
+      "demo": "../skills/sim/robodojo-tower/0.1.0/example.py",
+      "evidence": "../skills/sim/robodojo-tower/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "sim-arm-ready",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Return idle arms to their ready state",
+      "description_zh": "让空闲臂回到准备位",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/sim-arm-ready/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+        "symbol": "ready",
+        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+      },
+      "inputs": [
+        "ctx"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/sim-arm-ready/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/sim-arm-ready/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/sim-arm-ready/0.1.0/skill.py",
+      "evidence": "../skills/sim/sim-arm-ready/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "sim-bimanual-handover",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Transfer a held object between arms",
+      "description_zh": "将已持物体交接给另一只手",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/sim-bimanual-handover/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+        "symbol": "handover",
+        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+      },
+      "inputs": [
+        "ctx, obj, *, to=None, need=None"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/sim-bimanual-handover/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/sim-bimanual-handover/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/sim-bimanual-handover/0.1.0/skill.py",
+      "evidence": "../skills/sim/sim-bimanual-handover/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "sim-braced-drawer",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Operate an articulated drawer while bracing its cabinet",
+      "description_zh": "扶稳柜体后沿关节方向操作抽屉",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/sim-braced-drawer/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+        "symbol": "braced_drawer",
+        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+      },
+      "inputs": [
+        "ctx, obj, name, amount=None"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/sim-braced-drawer/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/sim-braced-drawer/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/sim-braced-drawer/0.1.0/skill.py",
+      "evidence": "../skills/sim/sim-braced-drawer/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "sim-close-gripper",
+      "environment": "sim",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Close the simulated gripper",
+      "description_zh": "闭合仿真夹爪",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/sim-close-gripper/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+        "symbol": "close_gripper",
+        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+      },
+      "inputs": [
+        "ctx, arm"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/sim-close-gripper/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/sim-close-gripper/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/sim-close-gripper/0.1.0/skill.py",
+      "evidence": "../skills/sim/sim-close-gripper/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "sim-grasp-geometric",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Plan geometric grasp for a named object or part and check contact",
+      "description_zh": "根据场景物体或部件规划几何抓取并验收接触",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/sim-grasp-geometric/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+        "symbol": "grasp",
+        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+      },
+      "inputs": [
+        "ctx, obj, part=None, *, arm=None, shape=None, offset=None, body=None, point=None, approach=None, then=None, max_angle=None"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/sim-grasp-geometric/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/sim-grasp-geometric/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/sim-grasp-geometric/0.1.0/skill.py",
+      "evidence": "../skills/sim/sim-grasp-geometric/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "sim-make-room",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Make workspace available for candidate poses",
+      "description_zh": "为候选目标调整可达空间",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/sim-make-room/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+        "symbol": "make_room",
+        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+      },
+      "inputs": [
+        "ctx, poses, arms=None, path=False"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/sim-make-room/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/sim-make-room/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/sim-make-room/0.1.0/skill.py",
+      "evidence": "../skills/sim/sim-make-room/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "sim-open-gripper",
+      "environment": "sim",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Open the simulated gripper to the requested gap",
+      "description_zh": "将仿真夹爪张开到指定开度",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/sim-open-gripper/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+        "symbol": "open_gripper",
+        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+      },
+      "inputs": [
+        "ctx, arm, gap=None"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/sim-open-gripper/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/sim-open-gripper/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/sim-open-gripper/0.1.0/skill.py",
+      "evidence": "../skills/sim/sim-open-gripper/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "sim-pick-with-lift",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Pick the target and verify actual lift",
+      "description_zh": "抓取目标并以实际抬升验收",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/sim-pick-with-lift/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+        "symbol": "pick",
+        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+      },
+      "inputs": [
+        "ctx, obj, part=None, *, arm=None, shape=None, offset=None, body=None, point=None, approach=None, height=LIFT, max_angle=None, need=None, base=True"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/sim-pick-with-lift/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/sim-pick-with-lift/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/sim-pick-with-lift/0.1.0/skill.py",
+      "evidence": "../skills/sim/sim-pick-with-lift/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "sim-place-held-in-region",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Place a held object in a constrained target region",
+      "description_zh": "将持物放入满足约束的目标区域",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/sim-place-held-in-region/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+        "symbol": "place",
+        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+      },
+      "inputs": [
+        "ctx, obj, region, *, arm=None, near=None, keep_out=(), clearance=PLACE_CLEARANCE, above=PLACE_ABOVE, step=None, margin=None, orientation=None, turns=PLACE_TURNS"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/sim-place-held-in-region/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/sim-place-held-in-region/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/sim-place-held-in-region/0.1.0/skill.py",
+      "evidence": "../skills/sim/sim-place-held-in-region/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "sim-push-object",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Push the designated part along a direction",
+      "description_zh": "沿指定方向推动目标部件",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/sim-push-object/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+        "symbol": "push",
+        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+      },
+      "inputs": [
+        "ctx, obj, part=None, *, direction, distance, arm=None, shape=None, offset=None, body=None"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/sim-push-object/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/sim-push-object/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/sim-push-object/0.1.0/skill.py",
+      "evidence": "../skills/sim/sim-push-object/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "sim-release-retreat",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Release the grasp and retreat",
+      "description_zh": "松开夹爪并沿安全方向撤离",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/sim-release-retreat/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+        "symbol": "release",
+        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+      },
+      "inputs": [
+        "ctx, arm"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/sim-release-retreat/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/sim-release-retreat/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/sim-release-retreat/0.1.0/skill.py",
+      "evidence": "../skills/sim/sim-release-retreat/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "sim-slide-to-table-edge",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Slide a thin object to a graspable table edge",
+      "description_zh": "将薄物体滑到可抓取的桌边",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/sim-slide-to-table-edge/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+        "symbol": "slide_to_edge",
+        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+      },
+      "inputs": [
+        "ctx, obj, part=None, *, arm=None, body=None"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/sim-slide-to-table-edge/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/sim-slide-to-table-edge/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/sim-slide-to-table-edge/0.1.0/skill.py",
+      "evidence": "../skills/sim/sim-slide-to-table-edge/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "sim-tcp-world-displacement",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Move the TCP by a world-frame displacement",
+      "description_zh": "沿世界坐标位移移动工具端",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/sim-tcp-world-displacement/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+        "symbol": "move_by_displacement",
+        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+      },
+      "inputs": [
+        "ctx, arm, x=0.0, y=0.0, z=0.0, drag=None, least=1.0"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/sim-tcp-world-displacement/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/sim-tcp-world-displacement/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/sim-tcp-world-displacement/0.1.0/skill.py",
+      "evidence": "../skills/sim/sim-tcp-world-displacement/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "toast-screened-start-check",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Validate a toast replay trajectory against the current start state",
+      "description_zh": "核对烤吐司回放轨迹与当前起点",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/toast-screened-start-check/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/toast/screened_motion_v82.py",
+        "symbol": "validate_replay",
+        "public_sha256": "78f3611941462d884c0cc7a92601a73fe304485bbeb78e6b0115b6952d81c1d2"
+      },
+      "inputs": [
+        "current, screened, result"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/toast-screened-start-check/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/toast-screened-start-check/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/toast-screened-start-check/0.1.0/skill.py",
+      "evidence": "../skills/sim/toast-screened-start-check/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "toast-screened-trajectory-replay",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Execute screened replay and check tracking in the original expert host",
+      "description_zh": "在原专家宿主执行受检轨迹并观察到位",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/toast-screened-trajectory-replay/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [
+        "sim/toast-screened-start-check@0.1.0"
+      ],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/toast/screened_motion_v82.py",
+        "symbol": "execute_replay",
+        "public_sha256": "78f3611941462d884c0cc7a92601a73fe304485bbeb78e6b0115b6952d81c1d2"
+      },
+      "inputs": [
+        "expert, robot, target, result, start, stage"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/toast-screened-trajectory-replay/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/toast-screened-trajectory-replay/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/toast-screened-trajectory-replay/0.1.0/skill.py",
+      "evidence": "../skills/sim/toast-screened-trajectory-replay/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "tower-carry-held-object",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Plan and transport a held object in the tower runtime",
+      "description_zh": "在原搭塔运行时规划并搬运已持物体",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/tower-carry-held-object/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "copy",
+        "json",
+        "measured_geometry",
+        "numpy",
+        "pathlib",
+        "planner",
+        "preflight_model",
+        "scipy.spatial.transform",
+        "skill_contract",
+        "support_release"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+        "symbol": "carry_held_object",
+        "public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
+      },
+      "inputs": [
+        "rt, object_id, arms, goal, carry_options=None"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/tower-carry-held-object/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/tower-carry-held-object/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/tower-carry-held-object/0.1.0/skill.py",
+      "evidence": "../skills/sim/tower-carry-held-object/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "tower-continuous-ik-choice",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Choose a continuous joint candidate among IK solutions",
+      "description_zh": "从多组逆解中选择连续关节值",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/tower-continuous-ik-choice/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/multisolution.py",
+        "symbol": "choose_continuous_candidate",
+        "public_sha256": "d61969d6d46bbd43889232145f48c523171ba99f5e22051d6bc3b93b5087c3f6"
+      },
+      "inputs": [
+        "planner, goal_tool_poses, current_state, current_q, nearest_legal, limits, diagnose=lambda row: None"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/tower-continuous-ik-choice/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/tower-continuous-ik-choice/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/tower-continuous-ik-choice/0.1.0/skill.py",
+      "evidence": "../skills/sim/tower-continuous-ik-choice/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "tower-entry-classification",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Classify tower continuation state from history and grip evidence",
+      "description_zh": "从动作历史与夹持观测判断搭塔接续入口",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/tower-entry-classification/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "numpy",
+        "scipy.optimize",
+        "scipy.spatial",
+        "scipy.spatial.transform"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/entry_state.py",
+        "symbol": "classify_entry",
+        "public_sha256": "2910dbf6dcbd907eb71d185c898ce611094c84cf1f0ca6e8f843383cb75bd6ee"
+      },
+      "inputs": [
+        "history, grip_commands, scene, gripper, contact_neighborhood=0.0015, max_relative_translation=0.005, max_relative_angle_deg=5.0"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/tower-entry-classification/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/tower-entry-classification/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/tower-entry-classification/0.1.0/skill.py",
+      "evidence": "../skills/sim/tower-entry-classification/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "tower-feedback-target",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Compute a bounded tower feedback target",
+      "description_zh": "计算有界的搭塔反馈目标",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/tower-feedback-target/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "numpy",
+        "preflight_model",
+        "scipy.spatial.transform"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/feedback_target.py",
+        "symbol": "bounded_target",
+        "public_sha256": "992a3803f99d77c1b7bc3d1f7c5a2cab2e0fd25afea121472d8f5ec418e5b699"
+      },
+      "inputs": [
+        "actual, goal, tools, references, spacing, degrees"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/tower-feedback-target/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/tower-feedback-target/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/tower-feedback-target/0.1.0/skill.py",
+      "evidence": "../skills/sim/tower-feedback-target/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "tower-pick-place-block",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Pick and place a block with target support checks",
+      "description_zh": "抓放积木并按目标支撑条件验收",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/tower-pick-place-block/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "copy",
+        "json",
+        "measured_geometry",
+        "numpy",
+        "pathlib",
+        "planner",
+        "preflight_model",
+        "scipy.spatial.transform",
+        "skill_contract",
+        "support_release"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+        "symbol": "pick_place_block",
+        "public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
+      },
+      "inputs": [
+        "rt, object_id, arm, goal, support_ids=(), allow_table=False, goal_yaw_symmetries=None, return_home=True, task_upright_yaw_free=False"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/tower-pick-place-block/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/tower-pick-place-block/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/tower-pick-place-block/0.1.0/skill.py",
+      "evidence": "../skills/sim/tower-pick-place-block/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "tower-place-board-bimanual",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Place a board with two arms and release onto supports",
+      "description_zh": "双臂放置板件并执行支撑释放",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/tower-place-board-bimanual/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "copy",
+        "json",
+        "measured_geometry",
+        "numpy",
+        "pathlib",
+        "planner",
+        "preflight_model",
+        "scipy.spatial.transform",
+        "skill_contract",
+        "support_release"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+        "symbol": "place_board_bimanual",
+        "public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
+      },
+      "inputs": [
+        "rt, object_id, arms, goal, support_ids, return_home=True"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/tower-place-board-bimanual/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/tower-place-board-bimanual/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/tower-place-board-bimanual/0.1.0/skill.py",
+      "evidence": "../skills/sim/tower-place-board-bimanual/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "tower-release-stability",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Check stability in after-release pose samples",
+      "description_zh": "检查释放后姿态样本稳定性",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/tower-release-stability/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "entry_state",
+        "numpy",
+        "scipy.optimize",
+        "scipy.spatial",
+        "scipy.spatial.transform"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/support_release.py",
+        "symbol": "stability_report",
+        "public_sha256": "64ce658a4cd4a3cc21d8182bc96c5c17c30e15e5217896e00f5546775d9334ea"
+      },
+      "inputs": [
+        "samples, position_limit=0.002, angle_limit_deg=2.0"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/tower-release-stability/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/tower-release-stability/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/tower-release-stability/0.1.0/skill.py",
+      "evidence": "../skills/sim/tower-release-stability/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "tower-runtime-support-release",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Release a held object after verifying support",
+      "description_zh": "在验证支撑后释放持物",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/tower-runtime-support-release/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "copy",
+        "json",
+        "measured_geometry",
+        "numpy",
+        "pathlib",
+        "planner",
+        "preflight_model",
+        "scipy.spatial.transform",
+        "skill_contract",
+        "support_release"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+        "symbol": "release_on_support",
+        "public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
+      },
+      "inputs": [
+        "rt, object_id, support_ids, required_count=1, allow_table=False"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/tower-runtime-support-release/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/tower-runtime-support-release/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/tower-runtime-support-release/0.1.0/skill.py",
+      "evidence": "../skills/sim/tower-runtime-support-release/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "tower-structure-strategy",
+      "environment": "sim",
+      "level": "L3",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Run the original tower strategy against a scene structure plan",
+      "description_zh": "按照场景结构计划执行原搭塔策略",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/tower-structure-strategy/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "json",
+        "pathlib",
+        "scene_adapter",
+        "skills"
+      ],
+      "skill_dependencies": [
+        "sim/tower-pick-place-block@0.1.0",
+        "sim/tower-place-board-bimanual@0.1.0"
+      ],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/tower_strategy.py",
+        "symbol": "run",
+        "public_sha256": "8246c475892f1b5418e60a075a28e02019b604f3c5ab1815d77f7ae93ff40cd9"
+      },
+      "inputs": [
+        "env, emit, last, out"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/tower-structure-strategy/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/tower-structure-strategy/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/tower-structure-strategy/0.1.0/skill.py",
+      "evidence": "../skills/sim/tower-structure-strategy/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "tower-support-contact",
+      "environment": "sim",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Check support geometry and contact clearance",
+      "description_zh": "检查支撑接触与物体尺度间隙",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/tower-support-contact/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "entry_state",
+        "numpy",
+        "scipy.optimize",
+        "scipy.spatial",
+        "scipy.spatial.transform"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/support_release.py",
+        "symbol": "support_report",
+        "public_sha256": "64ce658a4cd4a3cc21d8182bc96c5c17c30e15e5217896e00f5546775d9334ea"
+      },
+      "inputs": [
+        "object_pose, object_vertices, supports, required_count=1, table_height=None, gap_limits=(-0.001, 0.003)"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/tower-support-contact/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/tower-support-contact/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/tower-support-contact/0.1.0/skill.py",
+      "evidence": "../skills/sim/tower-support-contact/0.1.0/evidence/validation.json"
+    },
+    {
+      "id": "tower-withdraw-after-release",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest_license": "inherited or unknown; verify source-specific terms",
+      "source_origin": "see source manifest",
+      "description": "Withdraw after release with a protected-object set",
+      "description_zh": "根据保护集合撤离并可选回准备位",
+      "entrypoint": "skill.py:call",
+      "manifest": "../skills/sim/tower-withdraw-after-release/0.1.0/skill.yaml",
+      "route": "source-adapter",
+      "dependencies": [
+        "copy",
+        "json",
+        "measured_geometry",
+        "numpy",
+        "pathlib",
+        "planner",
+        "preflight_model",
+        "scipy.spatial.transform",
+        "skill_contract",
+        "support_release"
+      ],
+      "skill_dependencies": [],
+      "source": {
+        "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+        "symbol": "withdraw_after_release",
+        "public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
+      },
+      "inputs": [
+        "rt, arms, protect=(), return_home=True"
+      ],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "postconditions": [
+        "Returns the source result or raises its failure."
+      ],
+      "limitations": [],
+      "verification": "syntax-and-symbol",
+      "platforms": [],
+      "spec_zh": "../skills/sim/tower-withdraw-after-release/0.1.0/SKILL.md",
+      "spec_en": "../skills/sim/tower-withdraw-after-release/0.1.0/SKILL.en.md",
+      "versions": [
+        "0.1.0"
+      ],
+      "hosts": [],
+      "code": "../skills/sim/tower-withdraw-after-release/0.1.0/skill.py",
+      "evidence": "../skills/sim/tower-withdraw-after-release/0.1.0/evidence/validation.json"
     }
   ],
   "scenes": [
@@ -270,6 +4885,20 @@
       "entry": "../scenes/sim/ex001-tower-65/1.0.0/SCENE.md",
       "manifest": "../scenes/sim/ex001-tower-65/1.0.0/scene.yaml",
       "inventory": "../docs/assets/ex001-65-simulation.md"
+    },
+    {
+      "id": "ex00165-tower-workbench",
+      "environment": "real",
+      "version": "1.0.0",
+      "status": "setup-reference",
+      "entry": "../scenes/real/ex00165-tower-workbench/1.0.0/SCENE.md"
+    },
+    {
+      "id": "ex00185-desktop-workbench",
+      "environment": "real",
+      "version": "1.0.0",
+      "status": "setup-reference",
+      "entry": "../scenes/real/ex00185-desktop-workbench/1.0.0/SCENE.md"
     }
   ],
   "experience": [
@@ -278,5 +4907,28 @@
       "status": "partial",
       "entry": "../experience/real2sim/ex001-tower-archive-replay.md"
     }
-  ]
+  ],
+  "skill_counts": {
+    "sim": {
+      "L0": 4,
+      "L1": 22,
+      "L2": 20,
+      "L3": 8,
+      "L4": 0
+    },
+    "real": {
+      "L0": 10,
+      "L1": 7,
+      "L2": 4,
+      "L3": 1,
+      "L4": 0
+    },
+    "shared": {
+      "L0": 9,
+      "L1": 7,
+      "L2": 0,
+      "L3": 0,
+      "L4": 0
+    }
+  }
 }

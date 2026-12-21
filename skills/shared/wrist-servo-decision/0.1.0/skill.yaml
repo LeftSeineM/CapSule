@@ -1,0 +1,40 @@
+{
+  "id": "wrist-servo-decision",
+  "version": "0.1.0",
+  "environment": "shared",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Choose the next alignment step from paired wrist readings",
+  "description_zh": "从双腕读数选择下一步对中动作",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "readings: Sequence[Reading], z_mm: Sequence[float], angles: Sequence[float], cfg: dict"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "__future__",
+    "collections",
+    "dataclasses",
+    "math",
+    "recovery",
+    "typing"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/legacy-tower-real/tower/skills/wrist_servo.py",
+    "symbol": "plan",
+    "public_sha256": "fae2d2acc153d8616df51b8aea4ae49fffd173604e9f4a593bd76ecf4ed4e699"
+  }
+}

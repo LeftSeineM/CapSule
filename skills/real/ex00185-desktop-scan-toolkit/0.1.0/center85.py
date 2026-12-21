@@ -27,4 +27,3 @@ if __name__=='__main__':
   print(dy,a.round(6),err(a).round(5))
   if dy==.012:
    rep=validate(np.linspace(s,a,9));Path('offset85-'+str(i)+'.json').write_text(json.dumps(dict(target=a.tolist(),sweep=rep),indent=2))
-

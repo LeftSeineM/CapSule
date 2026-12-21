@@ -1,0 +1,37 @@
+{
+  "id": "ex001-paired-feedback-phase",
+  "version": "0.1.0",
+  "environment": "shared",
+  "level": "L0",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Advance paired feedback from tracking error",
+  "description_zh": "根据跟踪误差推进双臂反馈阶段",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "previous, candidate, progress, length, error"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "math",
+    "numpy",
+    "time"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/65-real/paired_feedback_lean.py",
+    "symbol": "choose_phase",
+    "public_sha256": "1de2730c0c2d75aa7d76c210e37db076251ccf645399aae0e8ce3d4cba855cac"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "ex00165-sdk-status",
+  "version": "0.1.0",
+  "environment": "real",
+  "level": "L0",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Read robot protection and session status",
+  "description_zh": "查询设备保护和会话状态",
+  "platforms": [
+    "ex001"
+  ],
+  "route": "guarded-session",
+  "inputs": [
+    "owner, *args, **kwargs"
+  ],
+  "preconditions": [
+    "Use matching local calibration and the configured, supervised owner session for live calls."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "configured original EX001 owner client and Unix socket"
+  ],
+  "skill_dependencies": [
+    "real/ex00165-sdk-session@0.1.0"
+  ],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/65-real/sdk65_sol_client.py",
+    "symbol": "SolClient.status",
+    "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "tower-continuous-ik-choice",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Choose a continuous joint candidate among IK solutions",
+  "description_zh": "从多组逆解中选择连续关节值",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "planner, goal_tool_poses, current_state, current_q, nearest_legal, limits, diagnose=lambda row: None"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "numpy"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/multisolution.py",
+    "symbol": "choose_continuous_candidate",
+    "public_sha256": "d61969d6d46bbd43889232145f48c523171ba99f5e22051d6bc3b93b5087c3f6"
+  }
+}

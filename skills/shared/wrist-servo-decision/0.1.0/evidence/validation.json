@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/legacy-tower-real/tower/skills/wrist_servo.py",
+    "symbol": "plan",
+    "public_sha256": "fae2d2acc153d8616df51b8aea4ae49fffd173604e9f4a593bd76ecf4ed4e699"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/65-real/sdk_observation.py",
+    "symbol": "Readback",
+    "public_sha256": "4d1c71664e47d3359e9f8c1dee179ec448cd60252e90e3b84e7fc4cf9571a679"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

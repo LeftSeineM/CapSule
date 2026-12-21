@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/rightmost_target.py",
+    "symbol": "compute_target",
+    "public_sha256": "5e86188eda7093d3febab30c2a8afcb5d96fb1cafc5642d3e01e3e16e82045dd"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

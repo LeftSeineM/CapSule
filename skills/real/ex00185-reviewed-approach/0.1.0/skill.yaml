@@ -1,0 +1,43 @@
+{
+  "id": "ex00185-reviewed-approach",
+  "version": "0.1.0",
+  "environment": "real",
+  "level": "L2",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Generate a continuous approach and hand it to the executor after callback review",
+  "description_zh": "生成连续接近轨迹并经回调审核后交给执行器",
+  "platforms": [
+    "ex001"
+  ],
+  "route": "source-adapter",
+  "inputs": [
+    "start, targets, right, review, execute_checked"
+  ],
+  "preconditions": [
+    "Use matching local calibration and the configured, supervised owner session for live calls."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "ast",
+    "hashlib",
+    "json",
+    "math",
+    "numpy",
+    "pathlib",
+    "time"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/85-real-scan/whole85.py",
+    "symbol": "run_approach",
+    "public_sha256": "772c0a34499c0f4d5859310d4dae078974d2a559d9c13190480c64a6787f5d6d"
+  }
+}

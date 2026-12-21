@@ -15,3 +15,6 @@ EX001 85 SDK/runtime, calibration, camera models, collision libraries and origin
 ## Status and limits
 
 Experimental source snapshot. Some helpers are excluded; the remaining snapshot is not independently runnable and never commands a device here.
+
+
+Device identities are represented by a local configuration marker and must be configured for the approved target.

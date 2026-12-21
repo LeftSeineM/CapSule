@@ -1,0 +1,35 @@
+{
+  "id": "bowls-wall-aligned-frame",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Build a gripper frame aligned to bowl-wall normals",
+  "description_zh": "根据碗壁法向构建夹爪对齐坐标系",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "outer_normal, inner_normal, outward_radial, object_rotation"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "numpy"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/rim_frames.py",
+    "symbol": "wall_aligned_rotation",
+    "public_sha256": "479fdef660a4676e5e1ed18e1b67cbb142b7c99717066c75654b3fac8053fb68"
+  }
+}

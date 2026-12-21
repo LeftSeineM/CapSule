@@ -1,0 +1,40 @@
+{
+  "id": "ex00185-pen-label-error",
+  "version": "0.1.0",
+  "environment": "real",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Compute wrist-image error from pen-holder and gripper labels",
+  "description_zh": "用笔筒和夹爪标注计算腕图误差",
+  "platforms": [
+    "ex001"
+  ],
+  "route": "source-adapter",
+  "inputs": [
+    "x"
+  ],
+  "preconditions": [
+    "Use matching local calibration and the configured, supervised owner session for live calls."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "argparse",
+    "json",
+    "math",
+    "pathlib"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/85-real-pen/offline_visual_servo85.py",
+    "symbol": "pixel_error",
+    "public_sha256": "62482cd40b2c245022de60fcde52533a33bf8ccd89cc2b9fcf957eddec7fd53d"
+  }
+}

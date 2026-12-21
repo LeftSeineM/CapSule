@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/table1000-sim/sim/isaaclab/cameras.py",
+    "symbol": "depth_image",
+    "public_sha256": "d4d44da2b86ff86db46a00129fca0b1e17d7d26af5fb563ab5a172115a5380dd"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

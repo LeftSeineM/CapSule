@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/65-real/align_contact.py",
+    "symbol": "contact_veto",
+    "public_sha256": "31d7ff19135b2da10cd4549bd48c9faa917bc19d602c570ef9229c38ad055959"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

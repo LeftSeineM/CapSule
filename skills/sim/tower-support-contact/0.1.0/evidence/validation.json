@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/support_release.py",
+    "symbol": "support_report",
+    "public_sha256": "64ce658a4cd4a3cc21d8182bc96c5c17c30e15e5217896e00f5546775d9334ea"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

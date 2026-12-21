@@ -1,0 +1,42 @@
+{
+  "id": "mahjong-bonus-handover",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L2",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Read pickup evidence and perform bonus-tile handover",
+  "description_zh": "读取抓取证据并执行补牌交接",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "env, emit_action, out, pickup_subdir='mahjong_bonus_pickup'"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "hashlib",
+    "json",
+    "json_safety",
+    "math",
+    "numpy",
+    "pathlib",
+    "rightmost_target",
+    "xml.etree.ElementTree"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_handover.py",
+    "symbol": "run_handover",
+    "public_sha256": "e8485378e0a4658f64fc6f64a6d3aa2234d69bc96f35873587e422e3607c6630"
+  }
+}

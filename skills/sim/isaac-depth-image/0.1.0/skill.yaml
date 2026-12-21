@@ -1,0 +1,35 @@
+{
+  "id": "isaac-depth-image",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L0",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Convert a simulated depth array into a preview image",
+  "description_zh": "将仿真深度数组转换为深度图预览",
+  "platforms": [],
+  "route": "extracted-primitive",
+  "inputs": [
+    "depth, far=2.0"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "numpy"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/sim/isaaclab/cameras.py",
+    "symbol": "depth_image",
+    "public_sha256": "d4d44da2b86ff86db46a00129fca0b1e17d7d26af5fb563ab5a172115a5380dd"
+  }
+}

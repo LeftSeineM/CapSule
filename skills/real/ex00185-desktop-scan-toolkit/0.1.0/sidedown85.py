@@ -12,4 +12,3 @@ for dx,dz in [(0,-.008),(.004,-.01),(.004,-.016),(.008,-.02),(.01,-.025),(.014,-
   if np.all(a<np.array([.3,2.199,0,1.1,.05,.25])) and np.all(a>[-.02,0,-2.1,-.02,-.15,-.02]) and np.linalg.norm(err(a))<.0002:
    print(dx,dz,angle,a.round(6),max(abs(a-j)).round(3),gap(a),[round(bounds(k)[0,2],4) for k in tips]);out.append(dict(dx=dx,dz=dz,angle=angle,q=a.tolist(),gap=gap(a)));break
 Path('side85_down.json').write_text(json.dumps(out))
-

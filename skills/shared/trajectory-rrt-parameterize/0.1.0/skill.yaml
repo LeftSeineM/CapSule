@@ -1,0 +1,35 @@
+{
+  "id": "trajectory-rrt-parameterize",
+  "version": "0.1.0",
+  "environment": "shared",
+  "level": "L0",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Parameterize and check a planned path",
+  "description_zh": "插值并复核规划候选轨迹",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "planner, path, time_step, check, *, simplify=None"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "numpy"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/planning/rrt.py",
+    "symbol": "parameterize",
+    "public_sha256": "b4850a458e5b6ce2c972ced9aa3b37e4f0f8e497d9b70fb4cb537045b38f5d90"
+  }
+}

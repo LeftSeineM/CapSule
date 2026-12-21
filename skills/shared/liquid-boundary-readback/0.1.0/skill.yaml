@@ -1,0 +1,36 @@
+{
+  "id": "liquid-boundary-readback",
+  "version": "0.1.0",
+  "environment": "shared",
+  "level": "L0",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Validate rigid-body and fluid data at an exact sample",
+  "description_zh": "按采样编号校验刚体与粒子数据边界",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "data, step"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "json",
+    "numpy"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/85-sim-pour/liquid_state_audit.py",
+    "symbol": "validate_boundary",
+    "public_sha256": "559d3568862e8798460d443b66aec3424a7f323f0f1325c0bee3d7dea90e8276"
+  }
+}

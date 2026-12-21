@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/order_selector.py",
+    "symbol": "select_order",
+    "public_sha256": "a6b940c067f5ec4a63bb618a566c22812dc61e9d42f7a1ad7eb0899e2641142e"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

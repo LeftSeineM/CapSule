@@ -164,4 +164,3 @@ class NativeAdapter:
             physics=self.physics, frames_per_camera=self.frames, cameras=sorted(self.writers),
             native_actions=int(self.env.take_action_cnt[0]), native_limit=int(self.env.step_lim),
             close_errors=errors, runtime_parity_verified=False), indent=2), encoding='utf8')
-

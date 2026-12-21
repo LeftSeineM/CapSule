@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/65-real/boardheight.py",
+    "symbol": "relative_height",
+    "public_sha256": "a86e095fc290a75fdcbdb480eca5b52dcaec9a4521a8914de554f6464d7619bd"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

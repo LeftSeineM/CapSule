@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/85-sim-pour/audit_desktop85.py",
+    "symbol": "classify_particles",
+    "public_sha256": "a773f64715e32c4141e6bf8f5796049f57e049e375228014033b413bd4f69035"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

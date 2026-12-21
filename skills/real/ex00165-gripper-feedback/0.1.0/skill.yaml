@@ -1,0 +1,39 @@
+{
+  "id": "ex00165-gripper-feedback",
+  "version": "0.1.0",
+  "environment": "real",
+  "level": "L0",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Verify grasp bounds in the paired feedback loop",
+  "description_zh": "验证双臂反馈循环中的夹持边界",
+  "platforms": [
+    "ex001"
+  ],
+  "route": "source-adapter",
+  "inputs": [
+    "req, current, send, stamp, require"
+  ],
+  "preconditions": [
+    "Use matching local calibration and the configured, supervised owner session for live calls."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "math",
+    "numpy",
+    "time"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/65-real/paired_feedback_lean.py",
+    "symbol": "run",
+    "public_sha256": "1de2730c0c2d75aa7d76c210e37db076251ccf645399aae0e8ce3d4cba855cac"
+  }
+}

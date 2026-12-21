@@ -1,0 +1,15 @@
+{
+  "status": "experimental",
+  "runtime_verified": false,
+  "hardware_connected": false,
+  "source_files_sha256": {
+    "skill.py": "899c1c4eb2c8de2d050eb23a69e09cec37ded562be469f4b0a2d440387bffcd1",
+    "sdk65_runtime.py": "231479b9ad043f3a918cf55f3f6b84a5ef42c3f8b1de0ba8d898867e528d26df",
+    "sdk65_recording.py": "cb21fcfc06a5d139cdc31b3df273399ea72eed121c72d691bf6e3d1474201b1e",
+    "paired_feedback_lean.py": "3c0ccf49adc51df44f3b9993a1a122ef055bea6e49d6e9451669b605ef33071d",
+    "calibration.json": "23bd9cf5076edc5deb762b43712e2d469df29c829c48e60f810eb7af27c42cdd"
+  },
+  "checked": [
+    "AST compilation successful; source not imported against live SDK"
+  ]
+}

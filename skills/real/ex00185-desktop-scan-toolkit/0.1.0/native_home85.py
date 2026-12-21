@@ -1,7 +1,7 @@
 from x2robot.sdk import RobotModeParam,RobotWorkMode
 def startcheck():
  guard();bus()
- assert r.system.get_static_info(timeout=2).device_sn=='XREX21ZD2602030085'
+ assert r.system.get_static_info(timeout=2).device_sn=='CONFIGURE_DEVICE_IDENTITY'
  read=obs();j=read['joints']
  assert all(abs(j[k]-v)<.005 for k,v in expected.items())
  assert abs(read['lift_m']-.5)<.002 and all(abs(j[k+'_arm_gripper'])<.02 for k in ('left','right'))

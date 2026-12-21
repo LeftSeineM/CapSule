@@ -1,0 +1,33 @@
+{
+  "id": "tower-contact-veto",
+  "version": "0.1.0",
+  "environment": "shared",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Aggregate contact evidence and flag sides needing adjustment",
+  "description_zh": "汇总接触证据并标记需要调整的侧",
+  "platforms": [],
+  "route": "extracted-primitive",
+  "inputs": [
+    "measurements"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/65-real/align_contact.py",
+    "symbol": "contact_veto",
+    "public_sha256": "31d7ff19135b2da10cd4549bd48c9faa917bc19d602c570ef9229c38ad055959"
+  }
+}

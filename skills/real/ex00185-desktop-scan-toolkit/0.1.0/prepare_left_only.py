@@ -7,7 +7,7 @@ guard();bus()
 j=obs()['joints']
 assert all(abs(j[k]-v)<.005 for k,v in expected.items() if 'gripper' not in k)
 assert all(abs(j[k+'_arm_gripper'])<.02 for k in ('left','right'))
-assert r.system.get_static_info(timeout=2).device_sn=='XREX21ZD2602030085'
+assert r.system.get_static_info(timeout=2).device_sn=='CONFIGURE_DEVICE_IDENTITY'
 guard()""")
 src=src.replace('home_envelope.json','home_check_041302.json').replace("src('native_home85.py')",repr(stage)).replace('r.robot_control.homing(','r.left_arm.reset(')
 src=src.replace("take='tower85-'+prefix[6:-1]","take='tower85-leftreset-041302'")

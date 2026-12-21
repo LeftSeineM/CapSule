@@ -1,0 +1,38 @@
+{
+  "id": "ex001-board-relative-height",
+  "version": "0.1.0",
+  "environment": "shared",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Estimate board relative height within a validated reference bracket",
+  "description_zh": "在经核验参考范围内估计板件相对高度",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "ref, side, signature, measurements, drift_mm, rotation_deg, opening_change_rad"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "cv2",
+    "numpy",
+    "scipy.optimize",
+    "scipy.spatial.transform"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/65-real/boardheight.py",
+    "symbol": "relative_height",
+    "public_sha256": "a86e095fc290a75fdcbdb480eca5b52dcaec9a4521a8914de554f6464d7619bd"
+  }
+}

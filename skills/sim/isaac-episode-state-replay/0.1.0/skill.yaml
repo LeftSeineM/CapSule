@@ -1,0 +1,39 @@
+{
+  "id": "isaac-episode-state-replay",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L2",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Restore a recorded state to a compatible simulation environment",
+  "description_zh": "将已记录状态恢复到相容的仿真环境",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "env, state"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "h5py",
+    "json",
+    "table_1000.common.serialization",
+    "table_1000.scenes.recordings",
+    "torch"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/sim/isaaclab/replay.py",
+    "symbol": "set_state",
+    "public_sha256": "ed2b70e2d0772c3d6015bb063119e245b500e36e41a44188530e5902b620216e"
+  }
+}

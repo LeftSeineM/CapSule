@@ -9,7 +9,7 @@ import json
 import os
 import pickle
 
-SERIAL = "XREX21ZD2602030065"
+SERIAL = "CONFIGURE_DEVICE_IDENTITY"
 CAMERAS = {"head": "head_camera", "left_arm": "left_arm_camera", "right_arm": "right_arm_camera"}
 
 

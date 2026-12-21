@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
+    "symbol": "place",
+    "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

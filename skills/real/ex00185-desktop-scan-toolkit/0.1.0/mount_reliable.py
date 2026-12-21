@@ -23,4 +23,3 @@ n.destroy_node();rclpy.shutdown()
 PY
 """)
 finally:t.close()
-

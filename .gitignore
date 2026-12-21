@@ -7,3 +7,5 @@ runs/
 outputs/
 *.bag
 *.hdf5
+archive/**/__pycache__/
+docs/site/check-*.png

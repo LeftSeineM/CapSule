@@ -1,0 +1,38 @@
+{
+  "id": "bowls-pregrasp-geometry",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Derive a pregrasp pose from bowl and hand geometry",
+  "description_zh": "根据碗和夹爪几何计算预抓姿态",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "grasp, object_poses, object_local_bbox, table, hand_geometry"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "hashlib",
+    "json",
+    "numpy",
+    "pathlib"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/approach_geometry.py",
+    "symbol": "derive_pregrasp",
+    "public_sha256": "2a6e70d721e10024805493715b0ea4ad766cd2bbe0f3366eef4525bde6235f07"
+  }
+}

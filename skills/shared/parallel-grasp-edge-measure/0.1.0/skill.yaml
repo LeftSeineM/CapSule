@@ -1,0 +1,38 @@
+{
+  "id": "parallel-grasp-edge-measure",
+  "version": "0.1.0",
+  "environment": "shared",
+  "level": "L0",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Measure opposing edges in a rectified image",
+  "description_zh": "用整平图像测量平行夹持的一对边缘",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "image_bgr, mm_per_pixel, jaw_span_mm"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "cv2",
+    "dataclasses",
+    "itertools",
+    "numpy"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/65-real/parallel_grasp.py",
+    "symbol": "measure_edges",
+    "public_sha256": "4e048eda8a37ec3b4196315b56723f15fa35c7e0eae56ea98d081a6bda4ce6f7"
+  }
+}

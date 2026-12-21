@@ -1,38 +1,97 @@
-# Skill 目录
+# Skill 能力目录
 
-中文版本。English version: [skills.en.md](skills.en.md)。
-
-| Skill ID | 环境 | 层级 | 版本 | 状态 | 简要说明 | 入口 |
-| --- | --- | --- | --- | --- | --- | --- |
-| `ex00165-align-worker` | real | L1 | 0.1.0 | experimental | 在给定目标与观测上运行残差计算和局部对齐工作单元。 | [清单](../skills/real/ex00165-align-worker/0.1.0/SKILL.md) |
-| `ex00165-vendor-control-motion` | real | L2 | 0.1.0 | experimental | 65 号厂商动作控制、保护条件、模式与执行后检查来源。 | [清单](../skills/real/ex00165-vendor-control-motion/0.1.0/SKILL.md) |
-| `ex00165-vendor-sdk-service` | real | L2 | 0.1.0 | experimental | 65 号厂商 SDK 会话、取图、状态回读、反馈与录制来源。 | [清单](../skills/real/ex00165-vendor-sdk-service/0.1.0/SKILL.md) |
-| `ex00185-desktop-scan-toolkit` | real | L2 | 0.1.0 | experimental | EX001 85 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out. | [清单](../skills/real/ex00185-desktop-scan-toolkit/0.1.0/SKILL.md) |
-| `ex00185-offline-visual-servo-assessment` | real | L1 | 0.1.0 | experimental | 读取已保存的标签、事件与标定，计算腕部图像误差和动作能力边界。 | [清单](../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/SKILL.md) |
-| `ex00185-particle-pour-baseline` | real | L3 | 0.1.0 | experimental | Real-world EX001 85 particle-pour sources covering tilt/IK inspection, descend planning and timeline rendering. Network and credential helpers are filtered out. | [清单](../skills/real/ex00185-particle-pour-baseline/0.1.0/SKILL.md) |
-| `liquid-state-audit` | shared | L1 | 0.1.0 | experimental | 核查记录与回读的刚体、关节和液体粒子字段并返回最大绝对偏差。 | [清单](../skills/shared/liquid-state-audit/0.1.0/SKILL.md) |
-| `pixel-error` | shared | L0 | 1.0.0 | verified | Compute image-space error between a target and gripper center. | [清单](../skills/shared/pixel-error/1.0.0/SKILL.md) |
-| `pour-target-geometry` | shared | L1 | 0.1.0 | experimental | 在调用者坐标系中根据观测瓶姿、腕部估计和目标碗位姿计算倾倒瓶身与 TCP 目标。 | [清单](../skills/shared/pour-target-geometry/0.1.0/SKILL.md) |
-| `ray-pose-estimation` | shared | L0 | 0.1.0 | experimental | 从像素射线、三角化和平面拟合估计局部几何位姿。 | [清单](../skills/shared/ray-pose-estimation/0.1.0/SKILL.md) |
-| `slow-pour-pacing` | shared | L0 | 0.1.0 | experimental | 把粗粒度倾倒目标关节序列细分为受控的小步命令并保留收尾段。 | [清单](../skills/shared/slow-pour-pacing/0.1.0/SKILL.md) |
-| `ex001-tower-real2sim-replay` | sim | L2 | 0.1.0 | partial | Replay the archived EX001 65 MuJoCo trajectories from the separately versioned Scene. | [清单](../skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md) |
-| `ex00165-kinematics-planning` | sim | L1 | 0.1.0 | experimental | 基于标定提供正运动学、逆解、抓取坐标系和手臂路径规划。 | [清单](../skills/sim/ex00165-kinematics-planning/0.1.0/SKILL.md) |
-| `ex00185-desktop-pour-round5` | sim | L3 | 0.5.0 | experimental | 第五轮颗粒倾倒的操作与控制脚本来源，包含侧抓、右臂让位、向右倾倒、回正和释放流程。 | [清单](../skills/sim/ex00185-desktop-pour-round5/0.5.0/SKILL.md) |
-| `ex00185-particle-pour-audit` | sim | L1 | 0.1.0 | experimental | 对 PhysX 粒子样本分类瓶内、碗内与碗外颗粒，核对方向估计和入碗持续留存。 | [清单](../skills/sim/ex00185-particle-pour-audit/0.1.0/SKILL.md) |
-| `robodojo-bottles` | sim | L2 | 0.1.0 | experimental | Simulation bottle pickup, handover, carry and placement sources for the declared original scenario. | [清单](../skills/sim/robodojo-bottles/0.1.0/SKILL.md) |
-| `robodojo-bowls` | sim | L3 | 0.1.0 | experimental | Simulation bowl-stacking route preserving approach, rim frames, ordering, release and native-adapter sources. | [清单](../skills/sim/robodojo-bowls/0.1.0/SKILL.md) |
-| `robodojo-egg` | sim | L2 | 0.1.0 | experimental | Native placement motion and planning source for the original egg scenario. | [清单](../skills/sim/robodojo-egg/0.1.0/SKILL.md) |
-| `robodojo-fold` | sim | L3 | 0.1.0 | experimental | 旧仿真叠衣服策略的局部接触、折边与收尾来源。 | [清单](../skills/sim/robodojo-fold/0.1.0/SKILL.md) |
-| `robodojo-liquid` | sim | L2 | 0.1.0 | experimental | 旧仿真倒液体技能的语义决策与分段倾倒来源。 | [清单](../skills/sim/robodojo-liquid/0.1.0/SKILL.md) |
-| `robodojo-mahjong` | sim | L3 | 0.1.0 | experimental | Simulation mahjong route preserving push, pickup, handover, placement, continuity and frozen prior data. | [清单](../skills/sim/robodojo-mahjong/0.1.0/SKILL.md) |
-| `robodojo-toast` | sim | L2 | 0.1.0 | experimental | Screened trajectory validation and execution source for the original toast task. | [清单](../skills/sim/robodojo-toast/0.1.0/SKILL.md) |
-| `robodojo-tower` | sim | L3 | 0.1.0 | experimental | Simulation tower route preserving pickup, carry, support release, withdrawal, paired motion, planner and contract modules. | [清单](../skills/sim/robodojo-tower/0.1.0/SKILL.md) |
-| `observe-wrist` | real | L0 | 待定 | migration-target | 待迁移 | 无 |
-| `align-visual-servo` | real | L1 | 待定 | migration-target | 待迁移 | 无 |
-| `test-lift` | real | L1 | 待定 | migration-target | 待迁移 | 无 |
-| `grasp-geometric` | sim | L2 | 待定 | migration-target | 待迁移 | 无 |
-| `grasp-visual-servo` | real | L2 | 待定 | migration-target | 待迁移 | 无 |
-| `place-pen-in-holder` | real | L3 | 待定 | migration-target | 待迁移 | 无 |
-| `pour-particles` | sim | L3 | 待定 | migration-target | 待迁移 | 无 |
-
-已验证范围：`pixel-error@1.0.0` 离线计算；`ex001-tower-real2sim-replay@0.1.0` 归档端点。其余为实验性版本，`runtime_verified: false`。
+[English](skills.en.md)
+| Skill | 环境 | 层级 | 推荐版本 | 状态 | 作用 | 说明 | 源码 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ex001-post-home-controller-check | real | L1 | 0.1.0 | experimental | 检查归位状态样本是否满足原恢复规程 | [说明](../skills/real/ex001-post-home-controller-check/0.1.0/SKILL.md) | [源码](../skills/real/ex001-post-home-controller-check/0.1.0/skill.py) |
+| ex00165-align-worker | real | L1 | 0.1.0 | experimental | 在给定目标与观测上运行残差计算和局部对齐工作单元。 | [说明](../skills/real/ex00165-align-worker/0.1.0/SKILL.md) | [源码](../skills/real/ex00165-align-worker/0.1.0/skill.py) |
+| ex00165-gripper-feedback | real | L0 | 0.1.0 | experimental | 验证双臂反馈循环中的夹持边界 | [说明](../skills/real/ex00165-gripper-feedback/0.1.0/SKILL.md) | [源码](../skills/real/ex00165-gripper-feedback/0.1.0/skill.py) |
+| ex00165-motion-guard | real | L0 | 0.1.0 | experimental | 使用独立证据审核有界动作 | [说明](../skills/real/ex00165-motion-guard/0.1.0/SKILL.md) | [源码](../skills/real/ex00165-motion-guard/0.1.0/skill.py) |
+| ex00165-observation-clock-check | real | L1 | 0.1.0 | experimental | 校验相机与执行器采样时间并锁存异常 | [说明](../skills/real/ex00165-observation-clock-check/0.1.0/SKILL.md) | [源码](../skills/real/ex00165-observation-clock-check/0.1.0/skill.py) |
+| ex00165-readback-observe | real | L0 | 0.1.0 | experimental | 读取同步观测快照 | [说明](../skills/real/ex00165-readback-observe/0.1.0/SKILL.md) | [源码](../skills/real/ex00165-readback-observe/0.1.0/skill.py) |
+| ex00165-sdk-read | real | L0 | 0.1.0 | experimental | 调用服务目录登记的只读方法 | [说明](../skills/real/ex00165-sdk-read/0.1.0/SKILL.md) | [源码](../skills/real/ex00165-sdk-read/0.1.0/skill.py) |
+| ex00165-sdk-release | real | L0 | 0.1.0 | experimental | 在保护检查下释放未激活会话 | [说明](../skills/real/ex00165-sdk-release/0.1.0/SKILL.md) | [源码](../skills/real/ex00165-sdk-release/0.1.0/skill.py) |
+| ex00165-sdk-result | real | L0 | 0.1.0 | experimental | 查询动作回执与执行状态 | [说明](../skills/real/ex00165-sdk-result/0.1.0/SKILL.md) | [源码](../skills/real/ex00165-sdk-result/0.1.0/skill.py) |
+| ex00165-sdk-rgbd | real | L0 | 0.1.0 | experimental | 读取已配对的 RGB-D 观测 | [说明](../skills/real/ex00165-sdk-rgbd/0.1.0/SKILL.md) | [源码](../skills/real/ex00165-sdk-rgbd/0.1.0/skill.py) |
+| ex00165-sdk-run-reviewed | real | L0 | 0.1.0 | experimental | 执行一次已经审核的动作回执 | [说明](../skills/real/ex00165-sdk-run-reviewed/0.1.0/SKILL.md) | [源码](../skills/real/ex00165-sdk-run-reviewed/0.1.0/skill.py) |
+| ex00165-sdk-session | real | L0 | 0.1.0 | experimental | 绑定到已有唯一 SDK 会话 | [说明](../skills/real/ex00165-sdk-session/0.1.0/SKILL.md) | [源码](../skills/real/ex00165-sdk-session/0.1.0/skill.py) |
+| ex00165-sdk-status | real | L0 | 0.1.0 | experimental | 查询设备保护和会话状态 | [说明](../skills/real/ex00165-sdk-status/0.1.0/SKILL.md) | [源码](../skills/real/ex00165-sdk-status/0.1.0/skill.py) |
+| ex00165-vendor-control-motion | real | L2 | 0.2.0 | experimental | EX001 65 reviewed session manager and motion dispatch sources covering SDK mode, joint and end pose requests, lift, head, gripper, home, stop and postconditions. | [说明](../skills/real/ex00165-vendor-control-motion/0.2.0/SKILL.md) | [源码](../skills/real/ex00165-vendor-control-motion/0.2.0/skill.py) |
+| ex00165-vendor-sdk-service | real | L2 | 0.2.0 | experimental | EX001 65 single-owner vendor SDK service for staged observation, state readback, gripper and trajectory feedback, and recording. | [说明](../skills/real/ex00165-vendor-sdk-service/0.2.0/SKILL.md) | [源码](../skills/real/ex00165-vendor-sdk-service/0.2.0/skill.py) |
+| ex00185-desktop-scan-toolkit | real | L2 | 0.2.0 | experimental | EX001 85 desktop scanning and manipulation sources covering geometry, wrist fitting, approach, clearance, grip/open loops and observations. Network and credential helpers are filtered out. | [说明](../skills/real/ex00185-desktop-scan-toolkit/0.2.0/SKILL.md) | [源码](../skills/real/ex00185-desktop-scan-toolkit/0.2.0/skill.py) |
+| ex00185-home-check | real | L1 | 0.1.0 | experimental | 核对归位前的设备、初态与录像 | [说明](../skills/real/ex00185-home-check/0.1.0/SKILL.md) | [源码](../skills/real/ex00185-home-check/0.1.0/skill.py) |
+| ex00185-offline-visual-servo-assessment | real | L1 | 0.1.0 | experimental | 读取已保存的标签、事件与标定，计算腕部图像误差和动作能力边界。 | [说明](../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/SKILL.md) | [源码](../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/skill.py) |
+| ex00185-particle-pour-baseline | real | L3 | 0.1.0 | experimental | Real-world EX001 85 particle-pour sources covering tilt/IK inspection, descend planning and timeline rendering. Network and credential helpers are filtered out. | [说明](../skills/real/ex00185-particle-pour-baseline/0.1.0/SKILL.md) | [源码](../skills/real/ex00185-particle-pour-baseline/0.1.0/skill.py) |
+| ex00185-pen-label-error | real | L1 | 0.1.0 | experimental | 用笔筒和夹爪标注计算腕图误差 | [说明](../skills/real/ex00185-pen-label-error/0.1.0/SKILL.md) | [源码](../skills/real/ex00185-pen-label-error/0.1.0/skill.py) |
+| ex00185-reviewed-approach | real | L2 | 0.1.0 | experimental | 生成连续接近轨迹并经回调审核后交给执行器 | [说明](../skills/real/ex00185-reviewed-approach/0.1.0/SKILL.md) | [源码](../skills/real/ex00185-reviewed-approach/0.1.0/skill.py) |
+| ex00185-wrist-observation | real | L1 | 0.1.0 | experimental | 将腕图校准像素射线投影到已知桌面 | [说明](../skills/real/ex00185-wrist-observation/0.1.0/SKILL.md) | [源码](../skills/real/ex00185-wrist-observation/0.1.0/skill.py) |
+| ex001-board-relative-height | shared | L1 | 0.1.0 | experimental | 在经核验参考范围内估计板件相对高度 | [说明](../skills/shared/ex001-board-relative-height/0.1.0/SKILL.md) | [源码](../skills/shared/ex001-board-relative-height/0.1.0/skill.py) |
+| ex001-paired-feedback-phase | shared | L0 | 0.1.0 | experimental | 根据跟踪误差推进双臂反馈阶段 | [说明](../skills/shared/ex001-paired-feedback-phase/0.1.0/SKILL.md) | [源码](../skills/shared/ex001-paired-feedback-phase/0.1.0/skill.py) |
+| joint-angle-legal-representative | shared | L0 | 0.1.0 | experimental | 从等价关节角表示中选择最近的合法值 | [说明](../skills/shared/joint-angle-legal-representative/0.1.0/SKILL.md) | [源码](../skills/shared/joint-angle-legal-representative/0.1.0/skill.py) |
+| liquid-boundary-readback | shared | L0 | 0.1.0 | experimental | 按采样编号校验刚体与粒子数据边界 | [说明](../skills/shared/liquid-boundary-readback/0.1.0/SKILL.md) | [源码](../skills/shared/liquid-boundary-readback/0.1.0/skill.py) |
+| liquid-state-audit | shared | L1 | 0.1.0 | experimental | 核查记录与回读的刚体、关节和液体粒子字段并返回最大绝对偏差。 | [说明](../skills/shared/liquid-state-audit/0.1.0/SKILL.md) | [源码](../skills/shared/liquid-state-audit/0.1.0/skill.py) |
+| parallel-grasp-edge-measure | shared | L0 | 0.1.0 | experimental | 用整平图像测量平行夹持的一对边缘 | [说明](../skills/shared/parallel-grasp-edge-measure/0.1.0/SKILL.md) | [源码](../skills/shared/parallel-grasp-edge-measure/0.1.0/skill.py) |
+| pixel-error | shared | L0 | 1.0.0 | verified | Compute image-space error between a target and gripper center. | [说明](../skills/shared/pixel-error/1.0.0/SKILL.md) | [源码](../skills/shared/pixel-error/1.0.0/skill.py) |
+| pour-target-geometry | shared | L1 | 0.1.0 | experimental | 在调用者坐标系中根据观测瓶姿、腕部估计和目标碗位姿计算倾倒瓶身与 TCP 目标。 | [说明](../skills/shared/pour-target-geometry/0.1.0/SKILL.md) | [源码](../skills/shared/pour-target-geometry/0.1.0/skill.py) |
+| ray-pose-estimation | shared | L0 | 0.1.0 | experimental | 从像素射线、三角化和平面拟合估计局部几何位姿。 | [说明](../skills/shared/ray-pose-estimation/0.1.0/SKILL.md) | [源码](../skills/shared/ray-pose-estimation/0.1.0/skill.py) |
+| slow-pour-pacing | shared | L0 | 0.1.0 | experimental | 把粗粒度倾倒目标关节序列细分为受控的小步命令并保留收尾段。 | [说明](../skills/shared/slow-pour-pacing/0.1.0/SKILL.md) | [源码](../skills/shared/slow-pour-pacing/0.1.0/skill.py) |
+| tower-contact-veto | shared | L1 | 0.1.0 | experimental | 汇总接触证据并标记需要调整的侧 | [说明](../skills/shared/tower-contact-veto/0.1.0/SKILL.md) | [源码](../skills/shared/tower-contact-veto/0.1.0/skill.py) |
+| tower-evidence-packet-check | shared | L1 | 0.1.0 | experimental | 校验图像深度关节与时间顺序证据 | [说明](../skills/shared/tower-evidence-packet-check/0.1.0/SKILL.md) | [源码](../skills/shared/tower-evidence-packet-check/0.1.0/skill.py) |
+| tower-grip-aperture-check | shared | L1 | 0.1.0 | experimental | 检查物体夹持开度与漂移 | [说明](../skills/shared/tower-grip-aperture-check/0.1.0/SKILL.md) | [源码](../skills/shared/tower-grip-aperture-check/0.1.0/skill.py) |
+| trajectory-rrt-parameterize | shared | L0 | 0.1.0 | experimental | 插值并复核规划候选轨迹 | [说明](../skills/shared/trajectory-rrt-parameterize/0.1.0/SKILL.md) | [源码](../skills/shared/trajectory-rrt-parameterize/0.1.0/skill.py) |
+| wrist-servo-decision | shared | L1 | 0.1.0 | experimental | 从双腕读数选择下一步对中动作 | [说明](../skills/shared/wrist-servo-decision/0.1.0/SKILL.md) | [源码](../skills/shared/wrist-servo-decision/0.1.0/skill.py) |
+| wrist-servo-reading-fusion | shared | L0 | 0.1.0 | experimental | 融合腕部测量并报告分歧 | [说明](../skills/shared/wrist-servo-reading-fusion/0.1.0/SKILL.md) | [源码](../skills/shared/wrist-servo-reading-fusion/0.1.0/skill.py) |
+| bowls-pregrasp-geometry | sim | L1 | 0.1.0 | experimental | 根据碗和夹爪几何计算预抓姿态 | [说明](../skills/sim/bowls-pregrasp-geometry/0.1.0/SKILL.md) | [源码](../skills/sim/bowls-pregrasp-geometry/0.1.0/skill.py) |
+| bowls-table-clearance | sim | L1 | 0.1.0 | experimental | 从物体顶点和姿态计算离桌净空 | [说明](../skills/sim/bowls-table-clearance/0.1.0/SKILL.md) | [源码](../skills/sim/bowls-table-clearance/0.1.0/skill.py) |
+| bowls-transfer-order | sim | L1 | 0.1.0 | experimental | 按物体与臂基座位置选择移运顺序 | [说明](../skills/sim/bowls-transfer-order/0.1.0/SKILL.md) | [源码](../skills/sim/bowls-transfer-order/0.1.0/skill.py) |
+| bowls-wall-aligned-frame | sim | L1 | 0.1.0 | experimental | 根据碗壁法向构建夹爪对齐坐标系 | [说明](../skills/sim/bowls-wall-aligned-frame/0.1.0/SKILL.md) | [源码](../skills/sim/bowls-wall-aligned-frame/0.1.0/skill.py) |
+| ex001-tower-real2sim-replay | sim | L2 | 0.1.0 | partial | Replay the archived EX001 65 MuJoCo trajectories from the separately versioned Scene. | [说明](../skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md) | [源码](../skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py) |
+| ex00165-kinematics-planning | sim | L1 | 0.1.0 | experimental | 基于标定提供正运动学、逆解、抓取坐标系和手臂路径规划。 | [说明](../skills/sim/ex00165-kinematics-planning/0.1.0/SKILL.md) | [源码](../skills/sim/ex00165-kinematics-planning/0.1.0/skill.py) |
+| ex00185-desktop-pour-round5 | sim | L3 | 0.5.0 | experimental | 第五轮颗粒倾倒的操作与控制脚本来源，包含侧抓、右臂让位、向右倾倒、回正和释放流程。 | [说明](../skills/sim/ex00185-desktop-pour-round5/0.5.0/SKILL.md) | [源码](../skills/sim/ex00185-desktop-pour-round5/0.5.0/skill.py) |
+| ex00185-particle-pour-audit | sim | L1 | 0.1.0 | experimental | 对 PhysX 粒子样本分类瓶内、碗内与碗外颗粒，核对方向估计和入碗持续留存。 | [说明](../skills/sim/ex00185-particle-pour-audit/0.1.0/SKILL.md) | [源码](../skills/sim/ex00185-particle-pour-audit/0.1.0/skill.py) |
+| isaac-contact-observer | sim | L0 | 0.1.0 | experimental | 接收并汇总仿真接触冲量 | [说明](../skills/sim/isaac-contact-observer/0.1.0/SKILL.md) | [源码](../skills/sim/isaac-contact-observer/0.1.0/skill.py) |
+| isaac-depth-image | sim | L0 | 0.1.0 | experimental | 将仿真深度数组转换为深度图预览 | [说明](../skills/sim/isaac-depth-image/0.1.0/SKILL.md) | [源码](../skills/sim/isaac-depth-image/0.1.0/skill.py) |
+| isaac-episode-state-replay | sim | L2 | 0.1.0 | experimental | 将已记录状态恢复到相容的仿真环境 | [说明](../skills/sim/isaac-episode-state-replay/0.1.0/SKILL.md) | [源码](../skills/sim/isaac-episode-state-replay/0.1.0/skill.py) |
+| liquid-observed-pour-sequence | sim | L3 | 0.1.0 | experimental | 按观测运行分段倾倒逻辑 | [说明](../skills/sim/liquid-observed-pour-sequence/0.1.0/SKILL.md) | [源码](../skills/sim/liquid-observed-pour-sequence/0.1.0/skill.py) |
+| mahjong-bonus-handover | sim | L2 | 0.1.0 | experimental | 读取抓取证据并执行补牌交接 | [说明](../skills/sim/mahjong-bonus-handover/0.1.0/SKILL.md) | [源码](../skills/sim/mahjong-bonus-handover/0.1.0/skill.py) |
+| mahjong-bonus-pickup | sim | L2 | 0.1.0 | experimental | 抓起补牌并保留供交接的夹持证据 | [说明](../skills/sim/mahjong-bonus-pickup/0.1.0/SKILL.md) | [源码](../skills/sim/mahjong-bonus-pickup/0.1.0/skill.py) |
+| mahjong-bonus-suffix | sim | L3 | 0.1.0 | experimental | 串联补牌抓取、交接与放置流程 | [说明](../skills/sim/mahjong-bonus-suffix/0.1.0/SKILL.md) | [源码](../skills/sim/mahjong-bonus-suffix/0.1.0/skill.py) |
+| mahjong-place-tile | sim | L2 | 0.1.0 | experimental | 利用同一任务持物参考放置补牌 | [说明](../skills/sim/mahjong-place-tile/0.1.0/SKILL.md) | [源码](../skills/sim/mahjong-place-tile/0.1.0/skill.py) |
+| mahjong-reveal-targets | sim | L2 | 0.1.0 | experimental | 从已观测入口翻出指定目标牌 | [说明](../skills/sim/mahjong-reveal-targets/0.1.0/SKILL.md) | [源码](../skills/sim/mahjong-reveal-targets/0.1.0/skill.py) |
+| mahjong-target-placement-geometry | sim | L1 | 0.1.0 | experimental | 从物体位姿和尺寸构造补牌目标 | [说明](../skills/sim/mahjong-target-placement-geometry/0.1.0/SKILL.md) | [源码](../skills/sim/mahjong-target-placement-geometry/0.1.0/skill.py) |
+| mahjong-topple-tile | sim | L1 | 0.1.0 | experimental | 从已核验接近姿态推倒单张站立牌 | [说明](../skills/sim/mahjong-topple-tile/0.1.0/SKILL.md) | [源码](../skills/sim/mahjong-topple-tile/0.1.0/skill.py) |
+| particle-pour-region-classification | sim | L1 | 0.1.0 | experimental | 将特定倾倒场景的颗粒按瓶内与碗内分类 | [说明](../skills/sim/particle-pour-region-classification/0.1.0/SKILL.md) | [源码](../skills/sim/particle-pour-region-classification/0.1.0/skill.py) |
+| robodojo-bottles | sim | L2 | 0.1.0 | experimental | Simulation bottle pickup, handover, carry and placement sources for the declared original scenario. | [说明](../skills/sim/robodojo-bottles/0.1.0/SKILL.md) | [源码](../skills/sim/robodojo-bottles/0.1.0/skill.py) |
+| robodojo-bowls | sim | L3 | 0.1.0 | experimental | Simulation bowl-stacking route preserving approach, rim frames, ordering, release and native-adapter sources. | [说明](../skills/sim/robodojo-bowls/0.1.0/SKILL.md) | [源码](../skills/sim/robodojo-bowls/0.1.0/skill.py) |
+| robodojo-egg | sim | L2 | 0.1.0 | experimental | Native placement motion and planning source for the original egg scenario. | [说明](../skills/sim/robodojo-egg/0.1.0/SKILL.md) | [源码](../skills/sim/robodojo-egg/0.1.0/skill.py) |
+| robodojo-fold | sim | L3 | 0.1.0 | experimental | 旧仿真叠衣服策略的局部接触、折边与收尾来源。 | [说明](../skills/sim/robodojo-fold/0.1.0/SKILL.md) | [源码](../skills/sim/robodojo-fold/0.1.0/skill.py) |
+| robodojo-liquid | sim | L2 | 0.1.0 | experimental | 旧仿真倒液体技能的语义决策与分段倾倒来源。 | [说明](../skills/sim/robodojo-liquid/0.1.0/SKILL.md) | [源码](../skills/sim/robodojo-liquid/0.1.0/skill.py) |
+| robodojo-mahjong | sim | L3 | 0.1.0 | experimental | Simulation mahjong route preserving push, pickup, handover, placement, continuity and frozen prior data. | [说明](../skills/sim/robodojo-mahjong/0.1.0/SKILL.md) | [源码](../skills/sim/robodojo-mahjong/0.1.0/skill.py) |
+| robodojo-toast | sim | L2 | 0.1.0 | experimental | Screened trajectory validation and execution source for the original toast task. | [说明](../skills/sim/robodojo-toast/0.1.0/SKILL.md) | [源码](../skills/sim/robodojo-toast/0.1.0/skill.py) |
+| robodojo-tower | sim | L3 | 0.1.0 | experimental | Simulation tower route preserving pickup, carry, support release, withdrawal, paired motion, planner and contract modules. | [说明](../skills/sim/robodojo-tower/0.1.0/SKILL.md) | [源码](../skills/sim/robodojo-tower/0.1.0/skill.py) |
+| sim-arm-ready | sim | L1 | 0.1.0 | experimental | 让空闲臂回到准备位 | [说明](../skills/sim/sim-arm-ready/0.1.0/SKILL.md) | [源码](../skills/sim/sim-arm-ready/0.1.0/skill.py) |
+| sim-bimanual-handover | sim | L2 | 0.1.0 | experimental | 将已持物体交接给另一只手 | [说明](../skills/sim/sim-bimanual-handover/0.1.0/SKILL.md) | [源码](../skills/sim/sim-bimanual-handover/0.1.0/skill.py) |
+| sim-braced-drawer | sim | L2 | 0.1.0 | experimental | 扶稳柜体后沿关节方向操作抽屉 | [说明](../skills/sim/sim-braced-drawer/0.1.0/SKILL.md) | [源码](../skills/sim/sim-braced-drawer/0.1.0/skill.py) |
+| sim-close-gripper | sim | L0 | 0.1.0 | experimental | 闭合仿真夹爪 | [说明](../skills/sim/sim-close-gripper/0.1.0/SKILL.md) | [源码](../skills/sim/sim-close-gripper/0.1.0/skill.py) |
+| sim-grasp-geometric | sim | L1 | 0.1.0 | experimental | 根据场景物体或部件规划几何抓取并验收接触 | [说明](../skills/sim/sim-grasp-geometric/0.1.0/SKILL.md) | [源码](../skills/sim/sim-grasp-geometric/0.1.0/skill.py) |
+| sim-make-room | sim | L1 | 0.1.0 | experimental | 为候选目标调整可达空间 | [说明](../skills/sim/sim-make-room/0.1.0/SKILL.md) | [源码](../skills/sim/sim-make-room/0.1.0/skill.py) |
+| sim-open-gripper | sim | L0 | 0.1.0 | experimental | 将仿真夹爪张开到指定开度 | [说明](../skills/sim/sim-open-gripper/0.1.0/SKILL.md) | [源码](../skills/sim/sim-open-gripper/0.1.0/skill.py) |
+| sim-pick-with-lift | sim | L2 | 0.1.0 | experimental | 抓取目标并以实际抬升验收 | [说明](../skills/sim/sim-pick-with-lift/0.1.0/SKILL.md) | [源码](../skills/sim/sim-pick-with-lift/0.1.0/skill.py) |
+| sim-place-held-in-region | sim | L2 | 0.1.0 | experimental | 将持物放入满足约束的目标区域 | [说明](../skills/sim/sim-place-held-in-region/0.1.0/SKILL.md) | [源码](../skills/sim/sim-place-held-in-region/0.1.0/skill.py) |
+| sim-push-object | sim | L1 | 0.1.0 | experimental | 沿指定方向推动目标部件 | [说明](../skills/sim/sim-push-object/0.1.0/SKILL.md) | [源码](../skills/sim/sim-push-object/0.1.0/skill.py) |
+| sim-release-retreat | sim | L1 | 0.1.0 | experimental | 松开夹爪并沿安全方向撤离 | [说明](../skills/sim/sim-release-retreat/0.1.0/SKILL.md) | [源码](../skills/sim/sim-release-retreat/0.1.0/skill.py) |
+| sim-slide-to-table-edge | sim | L1 | 0.1.0 | experimental | 将薄物体滑到可抓取的桌边 | [说明](../skills/sim/sim-slide-to-table-edge/0.1.0/SKILL.md) | [源码](../skills/sim/sim-slide-to-table-edge/0.1.0/skill.py) |
+| sim-tcp-world-displacement | sim | L1 | 0.1.0 | experimental | 沿世界坐标位移移动工具端 | [说明](../skills/sim/sim-tcp-world-displacement/0.1.0/SKILL.md) | [源码](../skills/sim/sim-tcp-world-displacement/0.1.0/skill.py) |
+| toast-screened-start-check | sim | L1 | 0.1.0 | experimental | 核对烤吐司回放轨迹与当前起点 | [说明](../skills/sim/toast-screened-start-check/0.1.0/SKILL.md) | [源码](../skills/sim/toast-screened-start-check/0.1.0/skill.py) |
+| toast-screened-trajectory-replay | sim | L2 | 0.1.0 | experimental | 在原专家宿主执行受检轨迹并观察到位 | [说明](../skills/sim/toast-screened-trajectory-replay/0.1.0/SKILL.md) | [源码](../skills/sim/toast-screened-trajectory-replay/0.1.0/skill.py) |
+| tower-carry-held-object | sim | L2 | 0.1.0 | experimental | 在原搭塔运行时规划并搬运已持物体 | [说明](../skills/sim/tower-carry-held-object/0.1.0/SKILL.md) | [源码](../skills/sim/tower-carry-held-object/0.1.0/skill.py) |
+| tower-continuous-ik-choice | sim | L1 | 0.1.0 | experimental | 从多组逆解中选择连续关节值 | [说明](../skills/sim/tower-continuous-ik-choice/0.1.0/SKILL.md) | [源码](../skills/sim/tower-continuous-ik-choice/0.1.0/skill.py) |
+| tower-entry-classification | sim | L1 | 0.1.0 | experimental | 从动作历史与夹持观测判断搭塔接续入口 | [说明](../skills/sim/tower-entry-classification/0.1.0/SKILL.md) | [源码](../skills/sim/tower-entry-classification/0.1.0/skill.py) |
+| tower-feedback-target | sim | L1 | 0.1.0 | experimental | 计算有界的搭塔反馈目标 | [说明](../skills/sim/tower-feedback-target/0.1.0/SKILL.md) | [源码](../skills/sim/tower-feedback-target/0.1.0/skill.py) |
+| tower-pick-place-block | sim | L2 | 0.1.0 | experimental | 抓放积木并按目标支撑条件验收 | [说明](../skills/sim/tower-pick-place-block/0.1.0/SKILL.md) | [源码](../skills/sim/tower-pick-place-block/0.1.0/skill.py) |
+| tower-place-board-bimanual | sim | L2 | 0.1.0 | experimental | 双臂放置板件并执行支撑释放 | [说明](../skills/sim/tower-place-board-bimanual/0.1.0/SKILL.md) | [源码](../skills/sim/tower-place-board-bimanual/0.1.0/skill.py) |
+| tower-release-stability | sim | L1 | 0.1.0 | experimental | 检查释放后姿态样本稳定性 | [说明](../skills/sim/tower-release-stability/0.1.0/SKILL.md) | [源码](../skills/sim/tower-release-stability/0.1.0/skill.py) |
+| tower-runtime-support-release | sim | L2 | 0.1.0 | experimental | 在验证支撑后释放持物 | [说明](../skills/sim/tower-runtime-support-release/0.1.0/SKILL.md) | [源码](../skills/sim/tower-runtime-support-release/0.1.0/skill.py) |
+| tower-structure-strategy | sim | L3 | 0.1.0 | experimental | 按照场景结构计划执行原搭塔策略 | [说明](../skills/sim/tower-structure-strategy/0.1.0/SKILL.md) | [源码](../skills/sim/tower-structure-strategy/0.1.0/skill.py) |
+| tower-support-contact | sim | L1 | 0.1.0 | experimental | 检查支撑接触与物体尺度间隙 | [说明](../skills/sim/tower-support-contact/0.1.0/SKILL.md) | [源码](../skills/sim/tower-support-contact/0.1.0/skill.py) |
+| tower-withdraw-after-release | sim | L2 | 0.1.0 | experimental | 根据保护集合撤离并可选回准备位 | [说明](../skills/sim/tower-withdraw-after-release/0.1.0/SKILL.md) | [源码](../skills/sim/tower-withdraw-after-release/0.1.0/skill.py) |

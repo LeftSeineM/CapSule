@@ -1,0 +1,10 @@
+{
+  "scope": "structural",
+  "source": {
+    "archive_path": "archive/source/65-real/paired_feedback_lean.py",
+    "symbol": "choose_phase",
+    "public_sha256": "1de2730c0c2d75aa7d76c210e37db076251ccf645399aae0e8ce3d4cba855cac"
+  },
+  "live_hardware_verified": false,
+  "original_simulation_verified": false
+}

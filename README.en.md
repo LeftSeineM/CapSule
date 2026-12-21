@@ -16,13 +16,17 @@ A shared foundation for executable robot skills in research and engineering.
 | --- | --- | --- |
 | [Browse primitives and composed skills](library/skills.en.md) | [Find reusable setups](library/scenes.en.md) | [Read transfer and evidence notes](library/experience.en.md) |
 
-CapSule tracks implementations and evidence separately for simulation and hardware. Higher-level Skills compose version-pinned subskills across levels. See the [architecture](docs/ARCHITECTURE.en.md) and [illustrative call tree](docs/SKILL_TREE.en.md).
+## How Skills are designed
+
+Each Skill version packages a reusable capability behind a callable entry point and may include several source files. L0–L4 span primitives through system orchestration. Higher-level scripts compose Skills across levels as the task requires and pin exact dependency versions. Simulation and hardware have separate implementations and evidence. [Architecture](docs/ARCHITECTURE.en.md) · [Illustrative pen placement call tree](docs/SKILL_TREE.en.md)
+
+The archive indexes 728 Python files representing 684 unique source assets by original SHA-256. The source index preserves access to historical implementations, diagnostics, and helpers. Find the current Skill count in the machine-readable catalog by counting entries backed by version manifests. [Skill catalog data](library/catalog.json) · [Source asset index](library/source-assets.en.md)
 
 ## Run an offline example
 
     python skills/shared/pixel-error/1.0.0/example.py
 
-This example computes the pixel offset between a target and a gripper. [Source](skills/shared/pixel-error/1.0.0/skill.py) · [Evidence](skills/shared/pixel-error/1.0.0/evidence/validation.json). Entries marked as migration targets are still being prepared.
+The example input for `pixel-error@1.0.0` passed offline verification. It computes the pixel offset between a target and a gripper. [Source](skills/shared/pixel-error/1.0.0/skill.py) · [Evidence](skills/shared/pixel-error/1.0.0/evidence/validation.json)
 
 ### Reproduce the 65 archive replay
 
@@ -38,9 +42,9 @@ Verification reads archived trajectories from the separate Scene and checks 50 s
 
 [Case and media index](docs/CASES.en.md) · [EX001 65 simulation asset inventory](docs/assets/ex001-65-simulation.en.md) · [Asset and code audit](docs/ASSET_AUDIT.md) · [Static site source](docs/site/index.html) · [Agent guide](AGENTS.en.md)
 
-Runtime boundaries: [platform matrix](platforms/README.en.md) · [environments](environments/README.en.md) · [unregistered script triage](docs/inventory/TRIAGE.md). Offline check: `python scripts/verify.py --scope offline`.
+Runtime boundaries: [platform matrix](platforms/README.en.md) · [environments](environments/README.en.md) · [searchable source archive](library/source-assets.en.md). Offline check: `python scripts/verify.py --scope offline`.
 
-The 65 models, scenes, trajectories and replay data are public as an [EX001 technical snapshot Scene](scenes/sim/ex001-tower-65/1.0.0/SCENE.en.md). Executable 65 and 85 kinematics, localization, alignment, geometry and pouring sources are organized as experimental Skill versions. See the [Skill index](library/skills.en.md) for entrypoints, provenance and validation limits.
+The 65 models, scenes, trajectories and replay data are public as an [EX001 technical snapshot Scene](scenes/sim/ex001-tower-65/1.0.0/SCENE.en.md). The Library includes experimental versions for 65 and 85 kinematics, localization, alignment, geometry, and pouring. Each manifest defines the required runtime, dependencies, and verification scope. End-to-end verification on the original simulator or hardware requires separate evidence. [Skill index](library/skills.en.md)
 
 Use a new version within an existing technical route and a new Skill ID for a distinct route. Use a fork for independent studies. Maintainers review pull requests and update recommendations while preserving published versions.
 

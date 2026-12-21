@@ -1,0 +1,38 @@
+{
+  "id": "ex00185-wrist-observation",
+  "version": "0.1.0",
+  "environment": "real",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Project calibrated wrist rays onto the known work surface",
+  "description_zh": "将腕图校准像素射线投影到已知桌面",
+  "platforms": [
+    "ex001"
+  ],
+  "route": "extracted-primitive",
+  "inputs": [
+    "cam, pixels, h, *, K, D, cf"
+  ],
+  "preconditions": [
+    "Use matching local calibration and the configured, supervised owner session for live calls."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "numpy",
+    "opencv-python-headless"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/85-real-scan/wrist85.py",
+    "symbol": "project",
+    "public_sha256": "b68f1574eb1b46d8242da12e01e34896466de8e5745b7a8986d1bcefd527f033"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "ex00165-observation-clock-check",
+  "version": "0.1.0",
+  "environment": "real",
+  "level": "L1",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Validate camera and actuator timestamps with fault latching",
+  "description_zh": "校验相机与执行器采样时间并锁存异常",
+  "platforms": [
+    "ex001"
+  ],
+  "route": "source-adapter",
+  "inputs": [
+    "see source constructor"
+  ],
+  "preconditions": [
+    "Use matching local calibration and the configured, supervised owner session for live calls."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "PIL",
+    "json",
+    "numpy",
+    "pathlib",
+    "robot",
+    "scipy.ndimage",
+    "scipy.spatial.transform",
+    "vision"
+  ],
+  "skill_dependencies": [],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/65-real/sdk_observation.py",
+    "symbol": "Readback",
+    "public_sha256": "4d1c71664e47d3359e9f8c1dee179ec448cd60252e90e3b84e7fc4cf9571a679"
+  }
+}

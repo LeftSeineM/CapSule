@@ -1,0 +1,41 @@
+{
+  "id": "tower-structure-strategy",
+  "version": "0.1.0",
+  "environment": "sim",
+  "level": "L3",
+  "status": "experimental",
+  "runtime_verified": false,
+  "entrypoint": "skill.py:call",
+  "description": "Run the original tower strategy against a scene structure plan",
+  "description_zh": "按照场景结构计划执行原搭塔策略",
+  "platforms": [],
+  "route": "source-adapter",
+  "inputs": [
+    "env, emit, last, out"
+  ],
+  "preconditions": [
+    "Use matching source units, state, and scene."
+  ],
+  "postconditions": [
+    "Returns the source result or raises its failure."
+  ],
+  "dependencies": [
+    "json",
+    "pathlib",
+    "scene_adapter",
+    "skills"
+  ],
+  "skill_dependencies": [
+    "sim/tower-pick-place-block@0.1.0",
+    "sim/tower-place-board-bimanual@0.1.0"
+  ],
+  "verification": "syntax-and-symbol",
+  "evidence": [
+    "evidence/validation.json"
+  ],
+  "source": {
+    "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/tower_strategy.py",
+    "symbol": "run",
+    "public_sha256": "8246c475892f1b5418e60a075a28e02019b604f3c5ab1815d77f7ae93ff40cd9"
+  }
+}
