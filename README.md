@@ -27,6 +27,16 @@ CapSule 将仿真与真机的实现和证据分别登记。高层 Skill 可以�
 
 该示例计算目标和夹爪之间的图像像素误差。[源码](skills/shared/pixel-error/1.0.0/skill.py) · [验证记录](skills/shared/pixel-error/1.0.0/evidence/validation.json)。目录中标为待迁移的能力仍在整理。
 
+### 复现 65 号归档回放
+
+在 Python 3.12 环境安装 `pip install -r requirements-replay.txt`，然后运行：
+
+```text
+python skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py --verify
+```
+
+验证模式读取独立 Scene 的归档轨迹，核对三组共 50 个保存端点。它不需要 Isaac Sim、GPU 或真机连接。交互回放命令与验证边界见 [回放 Skill](skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md)。
+
 ## 研究案例与协作
 
 [案例与素材索引](docs/CASES.md) · [65 号仿真资产清单](docs/assets/ex001-65-simulation.md) · [公开资产与脚本审查](docs/ASSET_AUDIT.md) · [静态站点源码](docs/site/index.html) · [Agent 指南](AGENTS.md)

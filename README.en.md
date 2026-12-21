@@ -24,6 +24,16 @@ CapSule tracks implementations and evidence separately for simulation and hardwa
 
 This example computes the pixel offset between a target and a gripper. [Source](skills/shared/pixel-error/1.0.0/skill.py) · [Evidence](skills/shared/pixel-error/1.0.0/evidence/validation.json). Entries marked as migration targets are still being prepared.
 
+### Reproduce the 65 archive replay
+
+In Python 3.12, install `pip install -r requirements-replay.txt`, then run:
+
+```text
+python skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py --verify
+```
+
+Verification reads archived trajectories from the separate Scene and checks 50 saved endpoints across three tracks. It needs no Isaac Sim, GPU or robot connection. Interactive commands and limits are in the [replay Skill](skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md).
+
 ## Cases and collaboration
 
 [Case and media index](docs/CASES.en.md) · [EX001 65 simulation asset inventory](docs/assets/ex001-65-simulation.en.md) · [Asset and code audit](docs/ASSET_AUDIT.md) · [Static site source](docs/site/index.html) · [Agent guide](AGENTS.en.md)

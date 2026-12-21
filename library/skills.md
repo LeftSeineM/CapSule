@@ -16,6 +16,7 @@
 | `ex00185-particle-pour-audit` | sim | L1 | 0.1.0 | experimental | 对 PhysX 粒子样本分类瓶内、碗内与碗外颗粒，核对方向估计和入碗持续留存。 | [清单](../skills/sim/ex00185-particle-pour-audit/0.1.0/SKILL.md) |
 | `robodojo-fold` | sim | L3 | 0.1.0 | experimental | 旧仿真叠衣服策略的局部接触、折边与收尾来源。 | [清单](../skills/sim/robodojo-fold/0.1.0/SKILL.md) |
 | `robodojo-liquid` | sim | L2 | 0.1.0 | experimental | 旧仿真倒液体技能的语义决策与分段倾倒来源。 | [清单](../skills/sim/robodojo-liquid/0.1.0/SKILL.md) |
+| `ex001-tower-real2sim-replay` | sim | L2 | 0.1.0 | partial | 从独立 Scene 读取并回放 65 号归档轨迹，支持端点验证 | [清单](../skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md) |
 | `observe-wrist` | real | L0 | 待定 | migration-target | 待迁移 | 无 |
 | `align-visual-servo` | real | L1 | 待定 | migration-target | 待迁移 | 无 |
 | `test-lift` | real | L1 | 待定 | migration-target | 待迁移 | 无 |
@@ -24,4 +25,4 @@
 | `place-pen-in-holder` | real | L3 | 待定 | migration-target | 待迁移 | 无 |
 | `pour-particles` | sim | L3 | 待定 | migration-target | 待迁移 | 无 |
 
-当前只有 `pixel-error@1.0.0` 的经验证范围为离线计算。新增实验性 Skill 保留真实来源、入口和限制；`runtime_verified: false` 的版本尚不能视为完整离线或真机验收通过。`migration-target` 只有计划范围。
+`pixel-error@1.0.0` 已验证离线计算；`ex001-tower-real2sim-replay@0.1.0` 已通过记录中的归档端点验证。新增实验性 Skill 保留真实来源、入口和限制；`runtime_verified: false` 的版本尚不能视为完整离线或真机验收通过。`migration-target` 只有计划范围。

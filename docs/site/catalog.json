@@ -3,6 +3,22 @@
   "project": "CapSule",
   "skills": [
     {
+      "id": "align-visual-servo",
+      "environment": "real",
+      "level": "L1",
+      "recommended_version": null,
+      "status": "migration-target"
+    },
+    {
+      "id": "ex001-tower-real2sim-replay",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": "0.1.0",
+      "status": "partial",
+      "runtime_verified": true,
+      "manifest": "../skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.yaml"
+    },
+    {
       "id": "ex00165-align-worker",
       "environment": "real",
       "level": "L1",
@@ -10,60 +26,6 @@
       "status": "experimental",
       "runtime_verified": false,
       "manifest": "../skills/real/ex00165-align-worker/0.1.0/skill.yaml"
-    },
-    {
-      "id": "ex00185-offline-visual-servo-assessment",
-      "environment": "real",
-      "level": "L1",
-      "recommended_version": "0.1.0",
-      "status": "experimental",
-      "runtime_verified": false,
-      "manifest": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/skill.yaml"
-    },
-    {
-      "id": "liquid-state-audit",
-      "environment": "shared",
-      "level": "L1",
-      "recommended_version": "0.1.0",
-      "status": "experimental",
-      "runtime_verified": false,
-      "manifest": "../skills/shared/liquid-state-audit/0.1.0/skill.yaml"
-    },
-    {
-      "id": "pixel-error",
-      "environment": "shared",
-      "level": "L0",
-      "recommended_version": "1.0.0",
-      "status": "verified",
-      "runtime_verified": false,
-      "manifest": "../skills/shared/pixel-error/1.0.0/skill.yaml"
-    },
-    {
-      "id": "pour-target-geometry",
-      "environment": "shared",
-      "level": "L1",
-      "recommended_version": "0.1.0",
-      "status": "experimental",
-      "runtime_verified": false,
-      "manifest": "../skills/shared/pour-target-geometry/0.1.0/skill.yaml"
-    },
-    {
-      "id": "ray-pose-estimation",
-      "environment": "shared",
-      "level": "L0",
-      "recommended_version": "0.1.0",
-      "status": "experimental",
-      "runtime_verified": false,
-      "manifest": "../skills/shared/ray-pose-estimation/0.1.0/skill.yaml"
-    },
-    {
-      "id": "slow-pour-pacing",
-      "environment": "shared",
-      "level": "L0",
-      "recommended_version": "0.1.0",
-      "status": "experimental",
-      "runtime_verified": false,
-      "manifest": "../skills/shared/slow-pour-pacing/0.1.0/skill.yaml"
     },
     {
       "id": "ex00165-kinematics-planning",
@@ -84,6 +46,15 @@
       "manifest": "../skills/sim/ex00185-desktop-pour-round5/0.5.0/skill.yaml"
     },
     {
+      "id": "ex00185-offline-visual-servo-assessment",
+      "environment": "real",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest": "../skills/real/ex00185-offline-visual-servo-assessment/0.1.0/skill.yaml"
+    },
+    {
       "id": "ex00185-particle-pour-audit",
       "environment": "sim",
       "level": "L1",
@@ -91,6 +62,77 @@
       "status": "experimental",
       "runtime_verified": false,
       "manifest": "../skills/sim/ex00185-particle-pour-audit/0.1.0/skill.yaml"
+    },
+    {
+      "id": "grasp-geometric",
+      "environment": "sim",
+      "level": "L2",
+      "recommended_version": null,
+      "status": "migration-target"
+    },
+    {
+      "id": "grasp-visual-servo",
+      "environment": "real",
+      "level": "L2",
+      "recommended_version": null,
+      "status": "migration-target"
+    },
+    {
+      "id": "liquid-state-audit",
+      "environment": "shared",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest": "../skills/shared/liquid-state-audit/0.1.0/skill.yaml"
+    },
+    {
+      "id": "observe-wrist",
+      "environment": "real",
+      "level": "L0",
+      "recommended_version": null,
+      "status": "migration-target"
+    },
+    {
+      "id": "pixel-error",
+      "environment": "shared",
+      "level": "L0",
+      "recommended_version": "1.0.0",
+      "status": "verified",
+      "runtime_verified": false,
+      "manifest": "../skills/shared/pixel-error/1.0.0/skill.yaml"
+    },
+    {
+      "id": "place-pen-in-holder",
+      "environment": "real",
+      "level": "L3",
+      "recommended_version": null,
+      "status": "migration-target"
+    },
+    {
+      "id": "pour-particles",
+      "environment": "sim",
+      "level": "L3",
+      "recommended_version": null,
+      "status": "migration-target"
+    },
+    {
+      "id": "pour-target-geometry",
+      "environment": "shared",
+      "level": "L1",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest": "../skills/shared/pour-target-geometry/0.1.0/skill.yaml"
+    },
+    {
+      "id": "ray-pose-estimation",
+      "environment": "shared",
+      "level": "L0",
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest": "../skills/shared/ray-pose-estimation/0.1.0/skill.yaml"
     },
     {
       "id": "robodojo-fold",
@@ -111,51 +153,18 @@
       "manifest": "../skills/sim/robodojo-liquid/0.1.0/skill.yaml"
     },
     {
-      "id": "observe-wrist",
-      "environment": "real",
+      "id": "slow-pour-pacing",
+      "environment": "shared",
       "level": "L0",
-      "recommended_version": null,
-      "status": "migration-target"
-    },
-    {
-      "id": "align-visual-servo",
-      "environment": "real",
-      "level": "L1",
-      "recommended_version": null,
-      "status": "migration-target"
+      "recommended_version": "0.1.0",
+      "status": "experimental",
+      "runtime_verified": false,
+      "manifest": "../skills/shared/slow-pour-pacing/0.1.0/skill.yaml"
     },
     {
       "id": "test-lift",
       "environment": "real",
       "level": "L1",
-      "recommended_version": null,
-      "status": "migration-target"
-    },
-    {
-      "id": "grasp-geometric",
-      "environment": "sim",
-      "level": "L2",
-      "recommended_version": null,
-      "status": "migration-target"
-    },
-    {
-      "id": "grasp-visual-servo",
-      "environment": "real",
-      "level": "L2",
-      "recommended_version": null,
-      "status": "migration-target"
-    },
-    {
-      "id": "place-pen-in-holder",
-      "environment": "real",
-      "level": "L3",
-      "recommended_version": null,
-      "status": "migration-target"
-    },
-    {
-      "id": "pour-particles",
-      "environment": "sim",
-      "level": "L3",
       "recommended_version": null,
       "status": "migration-target"
     }

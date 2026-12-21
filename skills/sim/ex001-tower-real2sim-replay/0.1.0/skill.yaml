@@ -1,0 +1,36 @@
+id: ex001-tower-real2sim-replay
+version: 0.1.0
+level: L2
+environment: sim
+status: partial
+runtime_verified: true
+entrypoint: skill.py:main
+description: "Replay the archived EX001 65 MuJoCo trajectories from the separately versioned Scene."
+platforms: []
+inputs:
+  - optional CLI flag --verify
+  - optional --track and --event for interactive replay
+preconditions:
+  - NumPy and MuJoCo are installed
+  - Scene ex001-tower-65-sim 1.0.0 is available in this repository
+postconditions:
+  - verification mode checks saved joint endpoints for all three tracks
+dependencies:
+  - Scene ex001-tower-65-sim@1.0.0
+coverage:
+  verified:
+    - offline endpoint verification on all three archived tracks in the audit environment
+  untested:
+    - interactive viewing on every desktop platform
+    - physical grasping or dynamics claims
+strengths:
+  - no device connection
+  - reuses independently versioned Scene trajectory data
+limitations:
+  - kinematic playback of archived trajectories; not a dynamics validation
+evidence:
+  - evidence/validation.json
+source:
+  origin: EX001 65 Real2Sim replay archive
+  source_commit: null
+  source_sha256: null

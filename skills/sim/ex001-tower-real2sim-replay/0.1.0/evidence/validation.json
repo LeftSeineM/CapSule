@@ -1,0 +1,21 @@
+{
+  "status": "partial",
+  "scope": "offline kinematic replay endpoint verification",
+  "command": "python skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py --verify",
+  "environment": {
+    "python": "3.12",
+    "numpy": true,
+    "mujoco": true,
+    "graphical_viewer_opened": false,
+    "isaac_sim_rerun": false
+  },
+  "result": {
+    "exit_code": 0,
+    "tracks": [
+      {"track": 1, "saved_endpoints": 31, "duration_s": 741.0231440067291},
+      {"track": 2, "saved_endpoints": 8, "duration_s": 210.75101780891418},
+      {"track": 3, "saved_endpoints": 11, "duration_s": 300.0918924808502}
+    ]
+  },
+  "interpretation": "The archived joint endpoints match the replay Scene. This does not validate dynamics, physical contact, the interactive viewer on every platform, or an independent hardware run."
+}

@@ -16,6 +16,7 @@ English. 中文：[skills.md](skills.md).
 | `ex00185-particle-pour-audit` | sim | L1 | 0.1.0 | experimental | Classifies recorded particles and checks stable retention in a bowl. | [清单](../skills/sim/ex00185-particle-pour-audit/0.1.0/SKILL.md) |
 | `robodojo-fold` | sim | L3 | 0.1.0 | experimental | Legacy garment-folding policy source snapshot for the original simulation runtime. | [清单](../skills/sim/robodojo-fold/0.1.0/SKILL.md) |
 | `robodojo-liquid` | sim | L2 | 0.1.0 | experimental | Legacy liquid-semantic decision and segmented pouring source snapshot. | [清单](../skills/sim/robodojo-liquid/0.1.0/SKILL.md) |
+| `ex001-tower-real2sim-replay` | sim | L2 | 0.1.0 | partial | Replays archived EX001 65 trajectories from the separate Scene with endpoint verification | [Spec](../skills/sim/ex001-tower-real2sim-replay/0.1.0/SKILL.md) |
 | `observe-wrist` | real | L0 | pending | migration-target | Migration target | none |
 | `align-visual-servo` | real | L1 | pending | migration-target | Migration target | none |
 | `test-lift` | real | L1 | pending | migration-target | Migration target | none |
@@ -24,4 +25,4 @@ English. 中文：[skills.md](skills.md).
 | `place-pen-in-holder` | real | L3 | pending | migration-target | Migration target | none |
 | `pour-particles` | sim | L3 | pending | migration-target | Migration target | none |
 
-Only `pixel-error@1.0.0` has verified offline coverage. New experimental Skills preserve provenance, entrypoints and limitations. Versions with `runtime_verified: false` have not passed complete offline or hardware acceptance. `migration-target` rows state only planned scope.
+`pixel-error@1.0.0` has verified offline coverage. `ex001-tower-real2sim-replay@0.1.0` has passed the recorded archive endpoint verification. New experimental Skills preserve provenance, entrypoints and limitations. Versions with `runtime_verified: false` have not passed complete offline or hardware acceptance. `migration-target` rows state only planned scope.

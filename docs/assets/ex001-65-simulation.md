@@ -34,7 +34,7 @@ Real2Sim 回放以历史动作端点和关节路径为基础，对中间状态�
 
 第一批迁入的 Skill 包括：
 
-- 仿真：`ex00165-kinematics-planning`、`ex00185-desktop-pour-round5`、`ex00185-particle-pour-audit`、`robodojo-liquid`、`robodojo-fold`。
+- 仿真：`ex001-tower-real2sim-replay`（归档回放端点已验证）、`ex00165-kinematics-planning`、`ex00185-desktop-pour-round5`、`ex00185-particle-pour-audit`、`robodojo-liquid`、`robodojo-fold`。
 - 真机：`ex00185-offline-visual-servo-assessment`、`ex00165-align-worker`。
 - 跨环境计算：`ray-pose-estimation`、`pour-target-geometry`、`slow-pour-pacing`、`liquid-state-audit`。
 

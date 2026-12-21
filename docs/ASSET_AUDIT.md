@@ -12,8 +12,8 @@ This is an audit of the independent CapSule repository and located internal mate
 | SOP 图稿 / SOP artwork | 中英文 PNG 与 SVG | 已进入 `/docs/figures` 和 `/docs/site/assets` |
 | 官网 / Static site | 单文件 HTML、内容数据、风格与交互 | 位于 `docs/site/` |
 | 演示录像 / Showcase videos | 5 段仿真展示、4 段笔入笔筒、3 段搭塔展示与过程、仿真及真机颗粒倾倒 | 13 个文件，Git LFS；演示与逐例评测分开 |
-| 已验证 Skill / Verified Skill | `pixel-error@1.0.0` 及离线验证 | 已运行验证 |
-| 实验性 Skills / Experimental Skills | 65/85 的真机、仿真与跨环境计算源码，第一阶段迁入 11 个版本 | 入口和来源已登记；多数仅完成离线导入、语法或最小试算，不能视为完整运行验收 |
+| 已验证范围 / Verified scopes | `pixel-error@1.0.0` 离线计算；`ex001-tower-real2sim-replay@0.1.0` 归档端点验证 | 已运行验证 |
+| 实验性 Skills / Experimental Skills | 65/85 的真机、仿真与跨环境计算源码，首批迁入 11 个实验性版本，另加 1 个部分验证的归档回放版本 | 入口和来源已登记；实验性版本多数仅完成离线导入、语法或最小试算，不能视为完整运行验收 |
 | 目录接口 / Catalog | 机器可读 Skill、Scene、Experience 状态 | 待迁移条目与已迁入条目分开 |
 | EX001 65 号仿真 Scene | 分拆后的 USD/URDF 模型配置、场景 XML、轨迹、标定、重放数据与证据；不包含可执行脚本 | 1.0.0 技术快照已公开，独立运行复验待完成 |
 
