@@ -43,6 +43,7 @@
   "source": {
     "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
     "symbol": "close_gripper",
-    "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+    "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
+    "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
   }
 }

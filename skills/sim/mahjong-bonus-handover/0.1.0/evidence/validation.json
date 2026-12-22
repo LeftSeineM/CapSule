@@ -3,7 +3,8 @@
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_handover.py",
     "symbol": "run_handover",
-    "public_sha256": "e8485378e0a4658f64fc6f64a6d3aa2234d69bc96f35873587e422e3607c6630"
+    "public_sha256": "0e6c29fbfd5f7367ea63d7265000fc8275fbd344064e764a7386de7bb259489d",
+    "superseded_public_sha256": "e8485378e0a4658f64fc6f64a6d3aa2234d69bc96f35873587e422e3607c6630"
   },
   "live_hardware_verified": false,
   "original_simulation_verified": false

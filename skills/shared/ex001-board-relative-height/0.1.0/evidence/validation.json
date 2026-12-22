@@ -3,7 +3,8 @@
   "source": {
     "archive_path": "archive/source/65-real/boardheight.py",
     "symbol": "relative_height",
-    "public_sha256": "a86e095fc290a75fdcbdb480eca5b52dcaec9a4521a8914de554f6464d7619bd"
+    "public_sha256": "faa2a53c7aa01407ba4aaa4a434281978b945050a845964421257fb0f4d207e7",
+    "superseded_public_sha256": "a86e095fc290a75fdcbdb480eca5b52dcaec9a4521a8914de554f6464d7619bd"
   },
   "live_hardware_verified": false,
   "original_simulation_verified": false

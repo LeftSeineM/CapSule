@@ -3,7 +3,8 @@
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/toast/screened_motion_v82.py",
     "symbol": "execute_replay",
-    "public_sha256": "78f3611941462d884c0cc7a92601a73fe304485bbeb78e6b0115b6952d81c1d2"
+    "public_sha256": "8a5d6d0cdc86c7e402a421707d25446913c7669e353304bf049e42dd04ca6a04",
+    "superseded_public_sha256": "78f3611941462d884c0cc7a92601a73fe304485bbeb78e6b0115b6952d81c1d2"
   },
   "live_hardware_verified": false,
   "original_simulation_verified": false

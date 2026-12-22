@@ -40,6 +40,7 @@
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/place.py",
     "symbol": "run_place",
-    "public_sha256": "f6856cd7474cfb479fe9ef5b262e28e1ba76a7517934ecf38b1eb83ac31eca10"
+    "public_sha256": "f455df3975deae7351d1a52aeac47a3f9b2d0265a13b17d731b76aa28e1a6ffa",
+    "superseded_public_sha256": "f6856cd7474cfb479fe9ef5b262e28e1ba76a7517934ecf38b1eb83ac31eca10"
   }
 }

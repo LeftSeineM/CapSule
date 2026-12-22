@@ -32,6 +32,7 @@
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/table_lift_evidence.py",
     "symbol": "signed_clearance",
-    "public_sha256": "51d1b4b1ef3c1b64423364c755b76eecde580419921ac90f845c1b8b7d06bf5d"
+    "public_sha256": "d37e3a4cefb14800ec2210807f7f37c94285e0179768501025945eb4e00558d0",
+    "superseded_public_sha256": "51d1b4b1ef3c1b64423364c755b76eecde580419921ac90f845c1b8b7d06bf5d"
   }
 }

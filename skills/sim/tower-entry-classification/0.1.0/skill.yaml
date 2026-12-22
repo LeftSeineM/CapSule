@@ -33,6 +33,7 @@
   "source": {
     "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/entry_state.py",
     "symbol": "classify_entry",
-    "public_sha256": "2910dbf6dcbd907eb71d185c898ce611094c84cf1f0ca6e8f843383cb75bd6ee"
+    "public_sha256": "2aabfbbc84980a28eccad5f240fe8b6efc4230068792dc717dd524205df6ce06",
+    "superseded_public_sha256": "2910dbf6dcbd907eb71d185c898ce611094c84cf1f0ca6e8f843383cb75bd6ee"
   }
 }

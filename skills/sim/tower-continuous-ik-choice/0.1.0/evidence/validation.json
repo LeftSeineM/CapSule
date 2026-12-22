@@ -3,7 +3,8 @@
   "source": {
     "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/multisolution.py",
     "symbol": "choose_continuous_candidate",
-    "public_sha256": "d61969d6d46bbd43889232145f48c523171ba99f5e22051d6bc3b93b5087c3f6"
+    "public_sha256": "03e54939de644224dd67b38017559cef4aa7f960ae0ae825bce3b635f762827e",
+    "superseded_public_sha256": "d61969d6d46bbd43889232145f48c523171ba99f5e22051d6bc3b93b5087c3f6"
   },
   "live_hardware_verified": false,
   "original_simulation_verified": false

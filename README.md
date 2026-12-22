@@ -54,3 +54,5 @@ python skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py --verify
 同一路线的改动通过新版本发布。独立路线使用新 Skill ID，独立研究可使用 Fork。已有版本继续保留，由维护者审核 PR 并更新推荐版本。
 
 CapSule 独立建设。早期仿真资产和方法参考了 Table-1000。自有代码采用 PolyForm Noncommercial 1.0.0，适用文档与媒体采用 CC BY-NC 4.0。第三方内容沿用其原始条款。[许可](LICENSE) · [来源](NOTICE)
+
+[完整交付汇报与验证边界](docs/DELIVERY.md)

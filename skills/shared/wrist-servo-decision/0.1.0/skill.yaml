@@ -35,6 +35,7 @@
   "source": {
     "archive_path": "archive/source/legacy-tower-real/tower/skills/wrist_servo.py",
     "symbol": "plan",
-    "public_sha256": "fae2d2acc153d8616df51b8aea4ae49fffd173604e9f4a593bd76ecf4ed4e699"
+    "public_sha256": "773b5434ced428584c5a8a116253d1c175f9c87663774e1f51d6d02ccef231d9",
+    "superseded_public_sha256": "fae2d2acc153d8616df51b8aea4ae49fffd173604e9f4a593bd76ecf4ed4e699"
   }
 }

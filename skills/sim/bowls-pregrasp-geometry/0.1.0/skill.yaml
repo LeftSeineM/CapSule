@@ -33,6 +33,7 @@
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/approach_geometry.py",
     "symbol": "derive_pregrasp",
-    "public_sha256": "2a6e70d721e10024805493715b0ea4ad766cd2bbe0f3366eef4525bde6235f07"
+    "public_sha256": "9a2ec2d52f9341d32f4e485addd1c2eba5c5b78b0b9efb29517e5d2eefaff398",
+    "superseded_public_sha256": "2a6e70d721e10024805493715b0ea4ad766cd2bbe0f3366eef4525bde6235f07"
   }
 }

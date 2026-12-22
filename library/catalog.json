@@ -12,7 +12,7 @@
       ".py": 724,
       ".md": 4
     },
-    "direct_source_links": 39,
+    "direct_source_links": 149,
     "publication": {
       "source-snapshot": 557,
       "parameterize-site-config": 167,
@@ -44,7 +44,8 @@
       "source": {
         "archive_path": "archive/source/65-real/post_home_recovery.py",
         "symbol": "valid_home",
-        "public_sha256": "e38fbbe26e7577908b4f03418e71900a88be46e50ea59008dcc04c887a63d9d0"
+        "public_sha256": "0f444d430cd2f63588f8695d57b5f81ba792fc37dfbb8a44bc70351119274b95",
+        "superseded_public_sha256": "e38fbbe26e7577908b4f03418e71900a88be46e50ea59008dcc04c887a63d9d0"
       },
       "inputs": [
         "sample"
@@ -155,7 +156,8 @@
       "source": {
         "archive_path": "archive/source/65-real/paired_feedback_lean.py",
         "symbol": "run",
-        "public_sha256": "1de2730c0c2d75aa7d76c210e37db076251ccf645399aae0e8ce3d4cba855cac"
+        "public_sha256": "0359091ae570a4112a028d017872a6755979d36c62045b24f0b411c938d5db29",
+        "superseded_public_sha256": "1de2730c0c2d75aa7d76c210e37db076251ccf645399aae0e8ce3d4cba855cac"
       },
       "inputs": [
         "req, current, send, stamp, require"
@@ -225,7 +227,8 @@
       "source": {
         "archive_path": "archive/source/65-real/sdk65_sol_client.py",
         "symbol": "SolClient.prepare",
-        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+        "public_sha256": "4338774cac82e83c229259a93828fcc68688de8b49a8a30522e8cd915a77d439",
+        "superseded_public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
       },
       "inputs": [
         "owner, *args, **kwargs"
@@ -300,7 +303,8 @@
       "source": {
         "archive_path": "archive/source/65-real/sdk_observation.py",
         "symbol": "Readback",
-        "public_sha256": "4d1c71664e47d3359e9f8c1dee179ec448cd60252e90e3b84e7fc4cf9571a679"
+        "public_sha256": "71e60ff41104cec9d447ae729ce313a0a4ba9191551e88ba9e03b4060fc959fd",
+        "superseded_public_sha256": "4d1c71664e47d3359e9f8c1dee179ec448cd60252e90e3b84e7fc4cf9571a679"
       },
       "inputs": [
         "see source constructor"
@@ -375,7 +379,8 @@
       "source": {
         "archive_path": "archive/source/65-real/sdk65_sol_client.py",
         "symbol": "SolClient.observe",
-        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+        "public_sha256": "4338774cac82e83c229259a93828fcc68688de8b49a8a30522e8cd915a77d439",
+        "superseded_public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
       },
       "inputs": [
         "owner, *args, **kwargs"
@@ -445,7 +450,8 @@
       "source": {
         "archive_path": "archive/source/65-real/sdk65_sol_client.py",
         "symbol": "SolClient.read",
-        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+        "public_sha256": "4338774cac82e83c229259a93828fcc68688de8b49a8a30522e8cd915a77d439",
+        "superseded_public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
       },
       "inputs": [
         "owner, *args, **kwargs"
@@ -515,7 +521,8 @@
       "source": {
         "archive_path": "archive/source/65-real/sdk65_sol_client.py",
         "symbol": "SolClient.release_unarmed",
-        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+        "public_sha256": "4338774cac82e83c229259a93828fcc68688de8b49a8a30522e8cd915a77d439",
+        "superseded_public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
       },
       "inputs": [
         "owner, *args, **kwargs"
@@ -585,7 +592,8 @@
       "source": {
         "archive_path": "archive/source/65-real/sdk65_sol_client.py",
         "symbol": "SolClient.result",
-        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+        "public_sha256": "4338774cac82e83c229259a93828fcc68688de8b49a8a30522e8cd915a77d439",
+        "superseded_public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
       },
       "inputs": [
         "owner, *args, **kwargs"
@@ -655,7 +663,8 @@
       "source": {
         "archive_path": "archive/source/65-real/sdk65_sol_client.py",
         "symbol": "SolClient.rgbd",
-        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+        "public_sha256": "4338774cac82e83c229259a93828fcc68688de8b49a8a30522e8cd915a77d439",
+        "superseded_public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
       },
       "inputs": [
         "owner, *args, **kwargs"
@@ -725,7 +734,8 @@
       "source": {
         "archive_path": "archive/source/65-real/sdk65_sol_client.py",
         "symbol": "SolClient.run",
-        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+        "public_sha256": "4338774cac82e83c229259a93828fcc68688de8b49a8a30522e8cd915a77d439",
+        "superseded_public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
       },
       "inputs": [
         "owner, *args, **kwargs"
@@ -793,7 +803,8 @@
       "source": {
         "archive_path": "archive/source/65-real/sdk65_sol_client.py",
         "symbol": "SolClient",
-        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+        "public_sha256": "4338774cac82e83c229259a93828fcc68688de8b49a8a30522e8cd915a77d439",
+        "superseded_public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
       },
       "inputs": [
         "runtime_dir, *, source_root, expected_serial"
@@ -861,7 +872,8 @@
       "source": {
         "archive_path": "archive/source/65-real/sdk65_sol_client.py",
         "symbol": "SolClient.status",
-        "public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
+        "public_sha256": "4338774cac82e83c229259a93828fcc68688de8b49a8a30522e8cd915a77d439",
+        "superseded_public_sha256": "30ee766c176bc9a7351d810529c798f70d8f045b556581b4a580e225d92d6ced"
       },
       "inputs": [
         "owner, *args, **kwargs"
@@ -1163,7 +1175,8 @@
       "source": {
         "archive_path": "archive/source/85-real-scan/native_home85.py",
         "symbol": "startcheck",
-        "public_sha256": "9002552e6f1bc3f125cf99cb004929420e43ebfaf37824f46042251e3b5d3a10"
+        "public_sha256": "c441579d0fe9a9870ad1abf3e3df54d776642d3b3a86ee0b5a333f64208e2a93",
+        "superseded_public_sha256": "9002552e6f1bc3f125cf99cb004929420e43ebfaf37824f46042251e3b5d3a10"
       },
       "inputs": [
         ""
@@ -1314,7 +1327,8 @@
       "source": {
         "archive_path": "archive/source/85-real-pen/offline_visual_servo85.py",
         "symbol": "pixel_error",
-        "public_sha256": "62482cd40b2c245022de60fcde52533a33bf8ccd89cc2b9fcf957eddec7fd53d"
+        "public_sha256": "ba1db1bb70979e83ea2e9f8145973f857f09172a93d480c88376b00282d3995a",
+        "superseded_public_sha256": "62482cd40b2c245022de60fcde52533a33bf8ccd89cc2b9fcf957eddec7fd53d"
       },
       "inputs": [
         "x"
@@ -1389,7 +1403,8 @@
       "source": {
         "archive_path": "archive/source/85-real-scan/whole85.py",
         "symbol": "run_approach",
-        "public_sha256": "772c0a34499c0f4d5859310d4dae078974d2a559d9c13190480c64a6787f5d6d"
+        "public_sha256": "297e7feb78961791a4c8b9962a1941b3181d9d2c1ae7f632797c89c02adb6435",
+        "superseded_public_sha256": "772c0a34499c0f4d5859310d4dae078974d2a559d9c13190480c64a6787f5d6d"
       },
       "inputs": [
         "start, targets, right, review, execute_checked"
@@ -1462,7 +1477,8 @@
       "source": {
         "archive_path": "archive/source/85-real-scan/wrist85.py",
         "symbol": "project",
-        "public_sha256": "b68f1574eb1b46d8242da12e01e34896466de8e5745b7a8986d1bcefd527f033"
+        "public_sha256": "5fa29b04b2e7996adef560579eb626503e5fbaabfe7de9e26c05f832648fe8ab",
+        "superseded_public_sha256": "b68f1574eb1b46d8242da12e01e34896466de8e5745b7a8986d1bcefd527f033"
       },
       "inputs": [
         "cam, pixels, h, *, K, D, cf"
@@ -1532,7 +1548,8 @@
       "source": {
         "archive_path": "archive/source/65-real/boardheight.py",
         "symbol": "relative_height",
-        "public_sha256": "a86e095fc290a75fdcbdb480eca5b52dcaec9a4521a8914de554f6464d7619bd"
+        "public_sha256": "faa2a53c7aa01407ba4aaa4a434281978b945050a845964421257fb0f4d207e7",
+        "superseded_public_sha256": "a86e095fc290a75fdcbdb480eca5b52dcaec9a4521a8914de554f6464d7619bd"
       },
       "inputs": [
         "ref, side, signature, measurements, drift_mm, rotation_deg, opening_change_rad"
@@ -1578,7 +1595,8 @@
       "source": {
         "archive_path": "archive/source/65-real/paired_feedback_lean.py",
         "symbol": "choose_phase",
-        "public_sha256": "1de2730c0c2d75aa7d76c210e37db076251ccf645399aae0e8ce3d4cba855cac"
+        "public_sha256": "0359091ae570a4112a028d017872a6755979d36c62045b24f0b411c938d5db29",
+        "superseded_public_sha256": "1de2730c0c2d75aa7d76c210e37db076251ccf645399aae0e8ce3d4cba855cac"
       },
       "inputs": [
         "previous, candidate, progress, length, error"
@@ -1624,7 +1642,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/legal_joint_representative.py",
         "symbol": "nearest_legal",
-        "public_sha256": "8083f4664d49508fb65b0eb7cdadd92685660785976ab5e91afd35292380c891"
+        "public_sha256": "8fd429c978ef8e6d8329fa6eba52fd734a3f6a0c116db3f639863c2ca7d49426",
+        "superseded_public_sha256": "8083f4664d49508fb65b0eb7cdadd92685660785976ab5e91afd35292380c891"
       },
       "inputs": [
         "raw, current, types, urdf_limits, hard_limits, soft_limits"
@@ -1669,7 +1688,8 @@
       "source": {
         "archive_path": "archive/source/85-sim-pour/liquid_state_audit.py",
         "symbol": "validate_boundary",
-        "public_sha256": "559d3568862e8798460d443b66aec3424a7f323f0f1325c0bee3d7dea90e8276"
+        "public_sha256": "7bd334b79b0f6a70693f757a623560ea05012347c51b14e8ab86850a8ab09faa",
+        "superseded_public_sha256": "559d3568862e8798460d443b66aec3424a7f323f0f1325c0bee3d7dea90e8276"
       },
       "inputs": [
         "data, step"
@@ -1757,7 +1777,8 @@
       "source": {
         "archive_path": "archive/source/65-real/parallel_grasp.py",
         "symbol": "measure_edges",
-        "public_sha256": "4e048eda8a37ec3b4196315b56723f15fa35c7e0eae56ea98d081a6bda4ce6f7"
+        "public_sha256": "d369414941ec6ef707430705580a4ac6294569c0e09c895f3a4a7849c6829446",
+        "superseded_public_sha256": "4e048eda8a37ec3b4196315b56723f15fa35c7e0eae56ea98d081a6bda4ce6f7"
       },
       "inputs": [
         "image_bgr, mm_per_pixel, jaw_span_mm"
@@ -1786,7 +1807,7 @@
       "level": "L0",
       "recommended_version": "1.0.0",
       "status": "verified",
-      "runtime_verified": false,
+      "runtime_verified": true,
       "manifest_license": "inherited or unknown; verify source-specific terms",
       "source_origin": "local visual-servo assessment example",
       "description": "Compute image-space error between a target and gripper center.",
@@ -1969,7 +1990,8 @@
       "source": {
         "archive_path": "archive/source/65-real/align_contact.py",
         "symbol": "contact_veto",
-        "public_sha256": "31d7ff19135b2da10cd4549bd48c9faa917bc19d602c570ef9229c38ad055959"
+        "public_sha256": "88dee78a27c87335f6277abdff784690307ca65aafdfcec54ec2a99b7f7285c8",
+        "superseded_public_sha256": "31d7ff19135b2da10cd4549bd48c9faa917bc19d602c570ef9229c38ad055959"
       },
       "inputs": [
         "measurements"
@@ -2013,7 +2035,8 @@
       "source": {
         "archive_path": "archive/source/65-real/evidence.py",
         "symbol": "validate_packet",
-        "public_sha256": "3e0b8a8b35dfe79d43d2706b4f83955c7d7c42e2a1e43e61ab364d2f13911a1a"
+        "public_sha256": "532f2836f97ec79ef33a3600c4c68ce438ad2045ee8babbf289e6ea37e7d3143",
+        "superseded_public_sha256": "3e0b8a8b35dfe79d43d2706b4f83955c7d7c42e2a1e43e61ab364d2f13911a1a"
       },
       "inputs": [
         "packet, previous=None, *, joint_limits"
@@ -2057,7 +2080,8 @@
       "source": {
         "archive_path": "archive/source/65-real/evidence.py",
         "symbol": "grip_check",
-        "public_sha256": "3e0b8a8b35dfe79d43d2706b4f83955c7d7c42e2a1e43e61ab364d2f13911a1a"
+        "public_sha256": "532f2836f97ec79ef33a3600c4c68ce438ad2045ee8babbf289e6ea37e7d3143",
+        "superseded_public_sha256": "3e0b8a8b35dfe79d43d2706b4f83955c7d7c42e2a1e43e61ab364d2f13911a1a"
       },
       "inputs": [
         "g, kind, arms, close_reference=None"
@@ -2101,7 +2125,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/planning/rrt.py",
         "symbol": "parameterize",
-        "public_sha256": "b4850a458e5b6ce2c972ced9aa3b37e4f0f8e497d9b70fb4cb537045b38f5d90"
+        "public_sha256": "36a57990778bbaf0ef20017b0befb8db7918fda95aabefdcf52599648c7cdec7",
+        "superseded_public_sha256": "b4850a458e5b6ce2c972ced9aa3b37e4f0f8e497d9b70fb4cb537045b38f5d90"
       },
       "inputs": [
         "planner, path, time_step, check, *, simplify=None"
@@ -2150,7 +2175,8 @@
       "source": {
         "archive_path": "archive/source/legacy-tower-real/tower/skills/wrist_servo.py",
         "symbol": "plan",
-        "public_sha256": "fae2d2acc153d8616df51b8aea4ae49fffd173604e9f4a593bd76ecf4ed4e699"
+        "public_sha256": "773b5434ced428584c5a8a116253d1c175f9c87663774e1f51d6d02ccef231d9",
+        "superseded_public_sha256": "fae2d2acc153d8616df51b8aea4ae49fffd173604e9f4a593bd76ecf4ed4e699"
       },
       "inputs": [
         "readings: Sequence[Reading], z_mm: Sequence[float], angles: Sequence[float], cfg: dict"
@@ -2199,7 +2225,8 @@
       "source": {
         "archive_path": "archive/source/legacy-tower-real/tower/skills/wrist_servo.py",
         "symbol": "measure",
-        "public_sha256": "fae2d2acc153d8616df51b8aea4ae49fffd173604e9f4a593bd76ecf4ed4e699"
+        "public_sha256": "773b5434ced428584c5a8a116253d1c175f9c87663774e1f51d6d02ccef231d9",
+        "superseded_public_sha256": "fae2d2acc153d8616df51b8aea4ae49fffd173604e9f4a593bd76ecf4ed4e699"
       },
       "inputs": [
         "side: str, edges_mm: Sequence[float], projected_mm: Optional[float], scale: float, cue: Optional[dict], cfg: dict"
@@ -2246,7 +2273,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/approach_geometry.py",
         "symbol": "derive_pregrasp",
-        "public_sha256": "2a6e70d721e10024805493715b0ea4ad766cd2bbe0f3366eef4525bde6235f07"
+        "public_sha256": "9a2ec2d52f9341d32f4e485addd1c2eba5c5b78b0b9efb29517e5d2eefaff398",
+        "superseded_public_sha256": "2a6e70d721e10024805493715b0ea4ad766cd2bbe0f3366eef4525bde6235f07"
       },
       "inputs": [
         "grasp, object_poses, object_local_bbox, table, hand_geometry"
@@ -2292,7 +2320,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/table_lift_evidence.py",
         "symbol": "signed_clearance",
-        "public_sha256": "51d1b4b1ef3c1b64423364c755b76eecde580419921ac90f845c1b8b7d06bf5d"
+        "public_sha256": "d37e3a4cefb14800ec2210807f7f37c94285e0179768501025945eb4e00558d0",
+        "superseded_public_sha256": "51d1b4b1ef3c1b64423364c755b76eecde580419921ac90f845c1b8b7d06bf5d"
       },
       "inputs": [
         "vertices, object_pose_env, env_origin, tabletop_world"
@@ -2336,7 +2365,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/order_selector.py",
         "symbol": "select_order",
-        "public_sha256": "a6b940c067f5ec4a63bb618a566c22812dc61e9d42f7a1ad7eb0899e2641142e"
+        "public_sha256": "23362a1e5812e77957982a5a1d2ae10f196f630b91a7fab31d09fad81f3e3559",
+        "superseded_public_sha256": "a6b940c067f5ec4a63bb618a566c22812dc61e9d42f7a1ad7eb0899e2641142e"
       },
       "inputs": [
         "object_xy, target_arm_base_xy"
@@ -2380,7 +2410,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/rim_frames.py",
         "symbol": "wall_aligned_rotation",
-        "public_sha256": "479fdef660a4676e5e1ed18e1b67cbb142b7c99717066c75654b3fac8053fb68"
+        "public_sha256": "01bad9f073245a283e1be215795384f601e26704c749eabab29dca2044c6fd4e",
+        "superseded_public_sha256": "479fdef660a4676e5e1ed18e1b67cbb142b7c99717066c75654b3fac8053fb68"
       },
       "inputs": [
         "outer_normal, inner_normal, outward_radial, object_rotation"
@@ -2596,7 +2627,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/sim/isaaclab/contacts.py",
         "symbol": "Contacts",
-        "public_sha256": "a61756e01e157e0603206e6c6343d080d0f9e8dfdd3988f90244a4d8a01a7c6d"
+        "public_sha256": "41a2270dc5afbd45ced05fce431641e330a1e04417752027574d87c70692cd3f",
+        "superseded_public_sha256": "a61756e01e157e0603206e6c6343d080d0f9e8dfdd3988f90244a4d8a01a7c6d"
       },
       "inputs": [
         "see source constructor"
@@ -2640,7 +2672,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/sim/isaaclab/cameras.py",
         "symbol": "depth_image",
-        "public_sha256": "d4d44da2b86ff86db46a00129fca0b1e17d7d26af5fb563ab5a172115a5380dd"
+        "public_sha256": "f28f7709ad9b07bebec0966ebba4b2be5b09eabcd8ea627f219badb92d28d32d",
+        "superseded_public_sha256": "d4d44da2b86ff86db46a00129fca0b1e17d7d26af5fb563ab5a172115a5380dd"
       },
       "inputs": [
         "depth, far=2.0"
@@ -2688,7 +2721,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/sim/isaaclab/replay.py",
         "symbol": "set_state",
-        "public_sha256": "ed2b70e2d0772c3d6015bb063119e245b500e36e41a44188530e5902b620216e"
+        "public_sha256": "c89a0ff6c72d78e9ff3f947edc7fd984349d1d23fa021068c320f088fd6e9276",
+        "superseded_public_sha256": "ed2b70e2d0772c3d6015bb063119e245b500e36e41a44188530e5902b620216e"
       },
       "inputs": [
         "env, state"
@@ -2740,7 +2774,8 @@
       "source": {
         "archive_path": "archive/source/85-sim-pour/liquid_semantic_skill.py",
         "symbol": "run",
-        "public_sha256": "d5acfe0d0a122c08dc47e792ae48fdd2dd78291a1ac7d156fa7e6ed254311f66"
+        "public_sha256": "715d2fc89444ff85c0269ebbb57d5e67b7ec9775e37f6ccc477bd582be5c71a3",
+        "superseded_public_sha256": "d5acfe0d0a122c08dc47e792ae48fdd2dd78291a1ac7d156fa7e6ed254311f66"
       },
       "inputs": [
         "env, emit, last, out, plan"
@@ -2791,7 +2826,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_handover.py",
         "symbol": "run_handover",
-        "public_sha256": "e8485378e0a4658f64fc6f64a6d3aa2234d69bc96f35873587e422e3607c6630"
+        "public_sha256": "0e6c29fbfd5f7367ea63d7265000fc8275fbd344064e764a7386de7bb259489d",
+        "superseded_public_sha256": "e8485378e0a4658f64fc6f64a6d3aa2234d69bc96f35873587e422e3607c6630"
       },
       "inputs": [
         "env, emit_action, out, pickup_subdir='mahjong_bonus_pickup'"
@@ -2844,7 +2880,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_pickup.py",
         "symbol": "run_bonus",
-        "public_sha256": "87c672489bcd4bb4cb3bc45c25ded70c4cd26341e3c57f1cbbb434115d66acf2"
+        "public_sha256": "cec109e1e6dd68fadb913cdc0f6936a929d38ff54ae7467990033cea43936d67",
+        "superseded_public_sha256": "87c672489bcd4bb4cb3bc45c25ded70c4cd26341e3c57f1cbbb434115d66acf2"
       },
       "inputs": [
         "env, emit_action, out"
@@ -2899,7 +2936,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_suffix.py",
         "symbol": "run",
-        "public_sha256": "d56cb99e75be6ac254c132ea5ac8bce4376f159cfef54f3c2808c56b9a7d84fb"
+        "public_sha256": "41358f653ccefcbf2c1b72d05d9852314b2c6be51d85119166aeb79f7ef171e1",
+        "superseded_public_sha256": "d56cb99e75be6ac254c132ea5ac8bce4376f159cfef54f3c2808c56b9a7d84fb"
       },
       "inputs": [
         "env, emit_action, out"
@@ -2953,7 +2991,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/place.py",
         "symbol": "run_place",
-        "public_sha256": "f6856cd7474cfb479fe9ef5b262e28e1ba76a7517934ecf38b1eb83ac31eca10"
+        "public_sha256": "f455df3975deae7351d1a52aeac47a3f9b2d0265a13b17d731b76aa28e1a6ffa",
+        "superseded_public_sha256": "f6856cd7474cfb479fe9ef5b262e28e1ba76a7517934ecf38b1eb83ac31eca10"
       },
       "inputs": [
         "env, emit_action, out, receiver_reference, expected_job_id"
@@ -3001,7 +3040,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/__init__.py",
         "symbol": "reveal_tiles",
-        "public_sha256": "83aa318d9226edd6c3bb40271a51af07e29b6e6cfb5c25afac62b0137345cdb4"
+        "public_sha256": "01f6246be473f656cf40d971ac66f9f4692aba1dd1251c47b6da9e9c8e690c23",
+        "superseded_public_sha256": "83aa318d9226edd6c3bb40271a51af07e29b6e6cfb5c25afac62b0137345cdb4"
       },
       "inputs": [
         "env, emit_action, last_command, targets"
@@ -3049,7 +3089,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/rightmost_target.py",
         "symbol": "compute_target",
-        "public_sha256": "5e86188eda7093d3febab30c2a8afcb5d96fb1cafc5642d3e01e3e16e82045dd"
+        "public_sha256": "919f0bb151c2dd339f512de74aeb17bd2ee7b3389e3fe3dc0b4c47388682e935",
+        "superseded_public_sha256": "5e86188eda7093d3febab30c2a8afcb5d96fb1cafc5642d3e01e3e16e82045dd"
       },
       "inputs": [
         "objects, bounds_by_label, gap_m=0.008"
@@ -3097,7 +3138,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/__init__.py",
         "symbol": "topple_tile",
-        "public_sha256": "83aa318d9226edd6c3bb40271a51af07e29b6e6cfb5c25afac62b0137345cdb4"
+        "public_sha256": "01f6246be473f656cf40d971ac66f9f4692aba1dd1251c47b6da9e9c8e690c23",
+        "superseded_public_sha256": "83aa318d9226edd6c3bb40271a51af07e29b6e6cfb5c25afac62b0137345cdb4"
       },
       "inputs": [
         "motion, label"
@@ -3143,7 +3185,8 @@
       "source": {
         "archive_path": "archive/source/85-sim-pour/audit_desktop85.py",
         "symbol": "classify_particles",
-        "public_sha256": "a773f64715e32c4141e6bf8f5796049f57e049e375228014033b413bd4f69035"
+        "public_sha256": "6b50f66328c8e875099208785dc30712d678f5bc142ee1a0edee47deec901361",
+        "superseded_public_sha256": "a773f64715e32c4141e6bf8f5796049f57e049e375228014033b413bd4f69035"
       },
       "inputs": [
         "particles, bottle_pose"
@@ -3528,7 +3571,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
         "symbol": "ready",
-        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+        "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
+        "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
       },
       "inputs": [
         "ctx"
@@ -3585,7 +3629,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
         "symbol": "handover",
-        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+        "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
+        "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
       },
       "inputs": [
         "ctx, obj, *, to=None, need=None"
@@ -3642,7 +3687,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
         "symbol": "braced_drawer",
-        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+        "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
+        "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
       },
       "inputs": [
         "ctx, obj, name, amount=None"
@@ -3699,7 +3745,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
         "symbol": "close_gripper",
-        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+        "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
+        "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
       },
       "inputs": [
         "ctx, arm"
@@ -3756,7 +3803,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
         "symbol": "grasp",
-        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+        "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
+        "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
       },
       "inputs": [
         "ctx, obj, part=None, *, arm=None, shape=None, offset=None, body=None, point=None, approach=None, then=None, max_angle=None"
@@ -3813,7 +3861,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
         "symbol": "make_room",
-        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+        "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
+        "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
       },
       "inputs": [
         "ctx, poses, arms=None, path=False"
@@ -3870,7 +3919,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
         "symbol": "open_gripper",
-        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+        "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
+        "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
       },
       "inputs": [
         "ctx, arm, gap=None"
@@ -3927,7 +3977,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
         "symbol": "pick",
-        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+        "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
+        "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
       },
       "inputs": [
         "ctx, obj, part=None, *, arm=None, shape=None, offset=None, body=None, point=None, approach=None, height=LIFT, max_angle=None, need=None, base=True"
@@ -3984,7 +4035,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
         "symbol": "place",
-        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+        "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
+        "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
       },
       "inputs": [
         "ctx, obj, region, *, arm=None, near=None, keep_out=(), clearance=PLACE_CLEARANCE, above=PLACE_ABOVE, step=None, margin=None, orientation=None, turns=PLACE_TURNS"
@@ -4041,7 +4093,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
         "symbol": "push",
-        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+        "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
+        "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
       },
       "inputs": [
         "ctx, obj, part=None, *, direction, distance, arm=None, shape=None, offset=None, body=None"
@@ -4098,7 +4151,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
         "symbol": "release",
-        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+        "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
+        "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
       },
       "inputs": [
         "ctx, arm"
@@ -4155,7 +4209,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
         "symbol": "slide_to_edge",
-        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+        "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
+        "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
       },
       "inputs": [
         "ctx, obj, part=None, *, arm=None, body=None"
@@ -4212,7 +4267,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/skills/__init__.py",
         "symbol": "move_by_displacement",
-        "public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
+        "public_sha256": "13d0d5f884dec72ff1b89aa30701d18bbbe3e9f1ee0f25b4332dab8e361cc788",
+        "superseded_public_sha256": "d6a1230b3e7dd36ea15878d464c8985870eb7a3e8c08386fcc621113f465be89"
       },
       "inputs": [
         "ctx, arm, x=0.0, y=0.0, z=0.0, drag=None, least=1.0"
@@ -4256,7 +4312,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/toast/screened_motion_v82.py",
         "symbol": "validate_replay",
-        "public_sha256": "78f3611941462d884c0cc7a92601a73fe304485bbeb78e6b0115b6952d81c1d2"
+        "public_sha256": "8a5d6d0cdc86c7e402a421707d25446913c7669e353304bf049e42dd04ca6a04",
+        "superseded_public_sha256": "78f3611941462d884c0cc7a92601a73fe304485bbeb78e6b0115b6952d81c1d2"
       },
       "inputs": [
         "current, screened, result"
@@ -4302,7 +4359,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/toast/screened_motion_v82.py",
         "symbol": "execute_replay",
-        "public_sha256": "78f3611941462d884c0cc7a92601a73fe304485bbeb78e6b0115b6952d81c1d2"
+        "public_sha256": "8a5d6d0cdc86c7e402a421707d25446913c7669e353304bf049e42dd04ca6a04",
+        "superseded_public_sha256": "78f3611941462d884c0cc7a92601a73fe304485bbeb78e6b0115b6952d81c1d2"
       },
       "inputs": [
         "expert, robot, target, result, start, stage"
@@ -4355,7 +4413,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
         "symbol": "carry_held_object",
-        "public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
+        "public_sha256": "d1be6d386c803982cc8aaedf1a20142d4ad7f93c91930c5e46d3b08f3d3d6dfc",
+        "superseded_public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
       },
       "inputs": [
         "rt, object_id, arms, goal, carry_options=None"
@@ -4399,7 +4458,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/multisolution.py",
         "symbol": "choose_continuous_candidate",
-        "public_sha256": "d61969d6d46bbd43889232145f48c523171ba99f5e22051d6bc3b93b5087c3f6"
+        "public_sha256": "03e54939de644224dd67b38017559cef4aa7f960ae0ae825bce3b635f762827e",
+        "superseded_public_sha256": "d61969d6d46bbd43889232145f48c523171ba99f5e22051d6bc3b93b5087c3f6"
       },
       "inputs": [
         "planner, goal_tool_poses, current_state, current_q, nearest_legal, limits, diagnose=lambda row: None"
@@ -4446,7 +4506,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/entry_state.py",
         "symbol": "classify_entry",
-        "public_sha256": "2910dbf6dcbd907eb71d185c898ce611094c84cf1f0ca6e8f843383cb75bd6ee"
+        "public_sha256": "2aabfbbc84980a28eccad5f240fe8b6efc4230068792dc717dd524205df6ce06",
+        "superseded_public_sha256": "2910dbf6dcbd907eb71d185c898ce611094c84cf1f0ca6e8f843383cb75bd6ee"
       },
       "inputs": [
         "history, grip_commands, scene, gripper, contact_neighborhood=0.0015, max_relative_translation=0.005, max_relative_angle_deg=5.0"
@@ -4492,7 +4553,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/feedback_target.py",
         "symbol": "bounded_target",
-        "public_sha256": "992a3803f99d77c1b7bc3d1f7c5a2cab2e0fd25afea121472d8f5ec418e5b699"
+        "public_sha256": "fdc9e374b278752578bc6fb1b02f1c5b74adc80a760ca893c8925fab9d8e71de",
+        "superseded_public_sha256": "992a3803f99d77c1b7bc3d1f7c5a2cab2e0fd25afea121472d8f5ec418e5b699"
       },
       "inputs": [
         "actual, goal, tools, references, spacing, degrees"
@@ -4545,7 +4607,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
         "symbol": "pick_place_block",
-        "public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
+        "public_sha256": "d1be6d386c803982cc8aaedf1a20142d4ad7f93c91930c5e46d3b08f3d3d6dfc",
+        "superseded_public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
       },
       "inputs": [
         "rt, object_id, arm, goal, support_ids=(), allow_table=False, goal_yaw_symmetries=None, return_home=True, task_upright_yaw_free=False"
@@ -4598,7 +4661,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
         "symbol": "place_board_bimanual",
-        "public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
+        "public_sha256": "d1be6d386c803982cc8aaedf1a20142d4ad7f93c91930c5e46d3b08f3d3d6dfc",
+        "superseded_public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
       },
       "inputs": [
         "rt, object_id, arms, goal, support_ids, return_home=True"
@@ -4646,7 +4710,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/support_release.py",
         "symbol": "stability_report",
-        "public_sha256": "64ce658a4cd4a3cc21d8182bc96c5c17c30e15e5217896e00f5546775d9334ea"
+        "public_sha256": "1b6b142574afaec2c6de64cfcde3369db4f1a28fd9282a6f52ef60b1063d3b9b",
+        "superseded_public_sha256": "64ce658a4cd4a3cc21d8182bc96c5c17c30e15e5217896e00f5546775d9334ea"
       },
       "inputs": [
         "samples, position_limit=0.002, angle_limit_deg=2.0"
@@ -4699,7 +4764,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
         "symbol": "release_on_support",
-        "public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
+        "public_sha256": "d1be6d386c803982cc8aaedf1a20142d4ad7f93c91930c5e46d3b08f3d3d6dfc",
+        "superseded_public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
       },
       "inputs": [
         "rt, object_id, support_ids, required_count=1, allow_table=False"
@@ -4749,7 +4815,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/tower_strategy.py",
         "symbol": "run",
-        "public_sha256": "8246c475892f1b5418e60a075a28e02019b604f3c5ab1815d77f7ae93ff40cd9"
+        "public_sha256": "35cf83eb506a9eb773f7d13743d1be3349a560384df4d19a3c6a04e981d45699",
+        "superseded_public_sha256": "8246c475892f1b5418e60a075a28e02019b604f3c5ab1815d77f7ae93ff40cd9"
       },
       "inputs": [
         "env, emit, last, out"
@@ -4797,7 +4864,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/support_release.py",
         "symbol": "support_report",
-        "public_sha256": "64ce658a4cd4a3cc21d8182bc96c5c17c30e15e5217896e00f5546775d9334ea"
+        "public_sha256": "1b6b142574afaec2c6de64cfcde3369db4f1a28fd9282a6f52ef60b1063d3b9b",
+        "superseded_public_sha256": "64ce658a4cd4a3cc21d8182bc96c5c17c30e15e5217896e00f5546775d9334ea"
       },
       "inputs": [
         "object_pose, object_vertices, supports, required_count=1, table_height=None, gap_limits=(-0.001, 0.003)"
@@ -4850,7 +4918,8 @@
       "source": {
         "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
         "symbol": "withdraw_after_release",
-        "public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
+        "public_sha256": "d1be6d386c803982cc8aaedf1a20142d4ad7f93c91930c5e46d3b08f3d3d6dfc",
+        "superseded_public_sha256": "5d9ec3ff7c1265442e8d1a176769684e5578421fe02e3e6dcce6d3d65504136e"
       },
       "inputs": [
         "rt, arms, protect=(), return_home=True"

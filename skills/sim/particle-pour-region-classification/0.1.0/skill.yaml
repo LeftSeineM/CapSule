@@ -32,6 +32,7 @@
   "source": {
     "archive_path": "archive/source/85-sim-pour/audit_desktop85.py",
     "symbol": "classify_particles",
-    "public_sha256": "a773f64715e32c4141e6bf8f5796049f57e049e375228014033b413bd4f69035"
+    "public_sha256": "6b50f66328c8e875099208785dc30712d678f5bc142ee1a0edee47deec901361",
+    "superseded_public_sha256": "a773f64715e32c4141e6bf8f5796049f57e049e375228014033b413bd4f69035"
   }
 }

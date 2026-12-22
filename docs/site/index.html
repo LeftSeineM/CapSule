@@ -1485,7 +1485,7 @@ async function loadCapabilityIndex() {
       id: skill.id, nameZh: skill.nameZh, nameEn: skill.nameEn,
       descZh: skill.descZh, descEn: skill.descEn, env: skill.environment,
       plat: 'generic', level: skill.level, ver: skill.version,
-      status: skill.runtime_verified ? 'verified' : 'pending',
+      status: skill.status === 'verified' ? 'verified' : skill.status === 'partial' ? 'stage' : 'pending',
       links: { spec: skill.spec, specEn: skill.specEn, code: skill.code, evidence: skill.evidence, versions: skill.manifest, source: skill.archive }
     }));
     renderLibrary();
@@ -1501,11 +1501,11 @@ function renderLibrary() {
     if (!publicSkills) return;
     const q = document.getElementById('fQuery').value.trim().toLowerCase();
     const env = document.getElementById('fEnv').value, plat = document.getElementById('fPlat').value, lv = document.getElementById('fLevel').value, st = document.getElementById('fStatus').value;
-    const envL = { sim: z ? '仿真' : 'Sim', real: z ? '真机' : 'Real', cross: z ? '跨环境' : 'Cross' };
+    const envL = { sim: z ? '仿真' : 'Sim', real: z ? '真机' : 'Real', shared: z ? '共享' : 'Shared', cross: z ? '跨环境' : 'Cross' };
     const platL = { generic: z ? '通用' : 'Generic', single: z ? '单臂' : 'Single', dual: z ? '双臂' : 'Dual' };
     const stL = { verified: [z ? '已验证' : 'Verified', 'ok'], stage: [z ? '阶段实验' : 'Stage Study', ''], pending: [z ? '待验证' : 'Pending', 'pend'], blueprint: [z ? '结构示意' : 'Blueprint', ''] };
     const items = publicSkills.filter(s =>
-      (env === 'all' || s.env === env) && (plat === 'all' || s.plat === plat) &&
+      (env === 'all' || s.env === env || (env === 'cross' && s.env === 'shared')) && (plat === 'all' || s.plat === plat) &&
       (lv === 'all' || s.level === lv) && (st === 'all' || s.status === st) &&
       (!q || `${s.id} ${s.nameZh} ${s.nameEn} ${s.descZh} ${s.descEn}`.toLowerCase().includes(q))
     );

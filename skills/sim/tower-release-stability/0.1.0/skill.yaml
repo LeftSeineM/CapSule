@@ -34,6 +34,7 @@
   "source": {
     "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/support_release.py",
     "symbol": "stability_report",
-    "public_sha256": "64ce658a4cd4a3cc21d8182bc96c5c17c30e15e5217896e00f5546775d9334ea"
+    "public_sha256": "1b6b142574afaec2c6de64cfcde3369db4f1a28fd9282a6f52ef60b1063d3b9b",
+    "superseded_public_sha256": "64ce658a4cd4a3cc21d8182bc96c5c17c30e15e5217896e00f5546775d9334ea"
   }
 }

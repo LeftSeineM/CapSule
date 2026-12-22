@@ -3,7 +3,8 @@
   "source": {
     "archive_path": "archive/source/85-real-pen/offline_visual_servo85.py",
     "symbol": "pixel_error",
-    "public_sha256": "62482cd40b2c245022de60fcde52533a33bf8ccd89cc2b9fcf957eddec7fd53d"
+    "public_sha256": "ba1db1bb70979e83ea2e9f8145973f857f09172a93d480c88376b00282d3995a",
+    "superseded_public_sha256": "62482cd40b2c245022de60fcde52533a33bf8ccd89cc2b9fcf957eddec7fd53d"
   },
   "live_hardware_verified": false,
   "original_simulation_verified": false

@@ -33,13 +33,15 @@ def main():
    else:
     try:tree=ast.parse(code.read_bytes())
     except SyntaxError as e:errors.append(f'invalid skill source {code}: {e}');continue
-    names={n.name for n in ast.walk(tree) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef))}
-    names={n.name for n in ast.walk(tree) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef))}
-    if sym=='call' and doc.get('route')=='extracted-primitive':names.add('call')
+    names={n.name for n in tree.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef,ast.ClassDef))}
+    for node in tree.body:
+     if isinstance(node,ast.Assign) and isinstance(node.value,ast.Name) and node.value.id in names:
+      names.update(target.id for target in node.targets if isinstance(target,ast.Name))
     if sym not in names:errors.append(f'missing manifest symbol {sym}: {code}')
   source=doc.get('source') or {};archive=source.get('archive_path')
   if archive and archive.startswith('archive/source/'):
    if not (ROOT/archive).exists():errors.append(f'missing declared archive source {archive}')
+   elif source.get('public_sha256') and hashlib.sha256((ROOT/archive).read_bytes()).hexdigest()!=source['public_sha256']:errors.append(f'Skill source digest mismatch {p}')
   for rel in doc.get('evidence',[]):
    if not (p.parent/rel).exists():errors.append(f'missing evidence file {(p.parent/rel)}')
  for key,version_set in versions.items():
@@ -49,7 +51,8 @@ def main():
  if len({x['original_sha256'] for x in index['source_files']})!=684:errors.append('source Library digest count differs from 684')
  if errors:
   print('\n'.join(errors));raise SystemExit(1)
- level_counts={env:{level:sum(1 for _,m in manifests if m['environment']==env and m['level']==level) for level in ['L0','L1','L2','L3','L4']} for env in ['sim','real','shared']}
+ catalog=json.loads((ROOT/'library/catalog.json').read_text(encoding='utf-8'))
+ level_counts={env:{level:sum(1 for m in catalog['skills'] if m['environment']==env and m['level']==level) for level in ['L0','L1','L2','L3','L4']} for env in ['sim','real','shared']}
  print(json.dumps({'skills':len(versions),'published_versions':len(manifests),'levels':level_counts,'source_records':len(index['source_files']),'unique_source_digests':len({x['original_sha256'] for x in index['source_files']}),'public_source_hashes_checked':len(index['source_files']),'manifest_symbols_and_evidence_checked':len(manifests),'errors':0},ensure_ascii=False,indent=2))
  result=subprocess.run([sys.executable,str(ROOT/'scripts/verify.py'),'--scope','offline'],cwd=ROOT,check=True)
 

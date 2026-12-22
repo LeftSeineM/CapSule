@@ -6,6 +6,8 @@
 
 A shared foundation for executable robot skills in research and engineering.
 
+[Delivery report and verified coverage](docs/DELIVERY.en.md)
+
 [Live website](https://leftseinem.github.io/CapSule/) · [中文](README.md) · [Library](library/README.en.md) · [R&D workflow](docs/SOP.en.md) · [Contribute](CONTRIBUTING.en.md)
 
 [![CapSule development loop](docs/figures/sop-en.png)](docs/SOP.en.md)

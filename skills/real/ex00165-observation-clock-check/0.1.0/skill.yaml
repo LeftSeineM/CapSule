@@ -39,6 +39,7 @@
   "source": {
     "archive_path": "archive/source/65-real/sdk_observation.py",
     "symbol": "Readback",
-    "public_sha256": "4d1c71664e47d3359e9f8c1dee179ec448cd60252e90e3b84e7fc4cf9571a679"
+    "public_sha256": "71e60ff41104cec9d447ae729ce313a0a4ba9191551e88ba9e03b4060fc959fd",
+    "superseded_public_sha256": "4d1c71664e47d3359e9f8c1dee179ec448cd60252e90e3b84e7fc4cf9571a679"
   }
 }

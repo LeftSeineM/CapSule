@@ -32,6 +32,7 @@
   "source": {
     "archive_path": "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/feedback_target.py",
     "symbol": "bounded_target",
-    "public_sha256": "992a3803f99d77c1b7bc3d1f7c5a2cab2e0fd25afea121472d8f5ec418e5b699"
+    "public_sha256": "fdc9e374b278752578bc6fb1b02f1c5b74adc80a760ca893c8925fab9d8e71de",
+    "superseded_public_sha256": "992a3803f99d77c1b7bc3d1f7c5a2cab2e0fd25afea121472d8f5ec418e5b699"
   }
 }

@@ -2,7 +2,7 @@
 
 Chinese version: [README.md](README.md).
 
-The Library gives researchers and AI agents access to Skills, Scenes, Experience, and archived source. The Library indexes 728 source records, 684 original SHA-256 digests, and 44 duplicate copies. It includes 724 public source files or explanation placeholders. The catalog contains 92 Skills. Thirty-nine unique source digests map to 69 Skill IDs, including hash-matched aliases and historical copies. The remaining sources are searchable by path, digest, and imports. Environment and L0-L4 counts are recorded in catalog.json.
+The Library gives researchers and AI agents access to Skills, Scenes, Experience, and archived source. The Library indexes 728 source records, 684 original SHA-256 digests, and 44 duplicate copies. It includes 724 Python source files and four explanation placeholders. The catalog contains 92 Skills. 149 unique source digests map to 89 Skill IDs, including hash-matched aliases and historical copies. The remaining sources are searchable by path, digest, and imports. Environment and L0-L4 counts are recorded in catalog.json.
 
 - [Skill index](skills.en.md)
 - [Scene index](scenes.en.md), including the 65 technical snapshot with models, scene data, and replay inputs

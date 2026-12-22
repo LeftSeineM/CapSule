@@ -32,7 +32,7 @@ This is an audit of the independent CapSule repository and located internal mate
 
 ## 当前迁移统计
 
-目录现有 92 个 Skill，sim 54、real 22、shared 16。L4 为空，两个编排候选尚未注册。源码归档含 724 份 Python 文件和 4 份说明页。684 个原始摘要中有 39 项映射到 69 个 Skill ID。4 个含现场登录逻辑的原件改为可检索的说明占位页。
+目录现有 92 个 Skill，sim 54、real 22、shared 16。L4 为空，两个编排候选尚未注册。源码归档含 724 份 Python 文件和 4 份说明页。684 个原始摘要中有 149 项映射到 89 个 Skill ID。4 个含现场登录逻辑的原件改为可检索的说明占位页。
 
 ## 底层脚本检查结论 · Code findings
 

@@ -33,6 +33,7 @@
   "source": {
     "archive_path": "archive/source/85-real-scan/wrist85.py",
     "symbol": "project",
-    "public_sha256": "b68f1574eb1b46d8242da12e01e34896466de8e5745b7a8986d1bcefd527f033"
+    "public_sha256": "5fa29b04b2e7996adef560579eb626503e5fbaabfe7de9e26c05f832648fe8ab",
+    "superseded_public_sha256": "b68f1574eb1b46d8242da12e01e34896466de8e5745b7a8986d1bcefd527f033"
   }
 }

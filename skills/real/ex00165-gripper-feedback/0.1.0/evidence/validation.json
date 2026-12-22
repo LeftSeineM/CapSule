@@ -3,7 +3,8 @@
   "source": {
     "archive_path": "archive/source/65-real/paired_feedback_lean.py",
     "symbol": "run",
-    "public_sha256": "1de2730c0c2d75aa7d76c210e37db076251ccf645399aae0e8ce3d4cba855cac"
+    "public_sha256": "0359091ae570a4112a028d017872a6755979d36c62045b24f0b411c938d5db29",
+    "superseded_public_sha256": "1de2730c0c2d75aa7d76c210e37db076251ccf645399aae0e8ce3d4cba855cac"
   },
   "live_hardware_verified": false,
   "original_simulation_verified": false

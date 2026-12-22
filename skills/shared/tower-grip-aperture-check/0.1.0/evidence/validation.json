@@ -3,7 +3,8 @@
   "source": {
     "archive_path": "archive/source/65-real/evidence.py",
     "symbol": "grip_check",
-    "public_sha256": "3e0b8a8b35dfe79d43d2706b4f83955c7d7c42e2a1e43e61ab364d2f13911a1a"
+    "public_sha256": "532f2836f97ec79ef33a3600c4c68ce438ad2045ee8babbf289e6ea37e7d3143",
+    "superseded_public_sha256": "3e0b8a8b35dfe79d43d2706b4f83955c7d7c42e2a1e43e61ab364d2f13911a1a"
   },
   "live_hardware_verified": false,
   "original_simulation_verified": false

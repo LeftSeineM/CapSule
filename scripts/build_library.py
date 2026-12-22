@@ -77,7 +77,7 @@ def main():
         entry = doc.get('entrypoint')
         code = path.with_name(entry.split(':')[0]) if entry else path.with_name('skill.py')
         record = dict(id=sid, environment=env, level=doc['level'], recommended_version=version,
-                      status=doc['status'], runtime_verified=bool(doc.get('runtime_verified', False)),
+                      status=doc['status'], runtime_verified=bool(doc.get('runtime_verified', doc['status'] == 'verified')),
                       manifest_license=doc.get('license', doc.get('license_note', 'inherited or unknown; verify source-specific terms')), source_origin=doc.get('source', {}).get('origin', 'see source manifest'),
 
                       description=doc.get('description', sid), description_zh=doc.get('description_zh', doc.get('description_en', doc.get('description', sid))),
@@ -161,18 +161,9 @@ def main():
     emit(ROOT/'docs/site/capability-index.json',dict(schema_version=1,skills=site_skills,counts=counts,source=totals))
 
     target_path = ROOT / 'docs/inventory/unavailable-level-targets.json'
-    target_specs = ROOT / '.git/skill_level_specs.txt'
-    targets = []
-    if target_specs.is_file():
-        for line in target_specs.read_text(encoding='utf-8').splitlines():
-            if not line or line.startswith('#'):
-                continue
-            env, level, sid, source, symbol, zh, en = line.split('|')
-            targets.append(dict(id=sid, environment=env, level=level, archive_source=source,
-                                symbol=symbol, description_zh=zh, description=en,
-                                status='design-target-not-registered',
-                                reason='The indexed source is present, but its high-level orchestration boundary and runtime adapter are not independently callable from this package.'))
-    save(target_path, json.dumps({'count':len(targets), 'skills_counted':0, 'level_targets':targets}, ensure_ascii=False, indent=2))
+    if target_path.is_file():
+        targets = data(target_path)['level_targets']
+        emit(target_path, dict(count=len(targets), skills_counted=0, level_targets=targets))
     print(json.dumps({'skills':len(skills),'levels':counts,'source':totals},ensure_ascii=False))
 
 if __name__ == '__main__':

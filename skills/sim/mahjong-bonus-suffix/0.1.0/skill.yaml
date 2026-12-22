@@ -41,6 +41,7 @@
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_suffix.py",
     "symbol": "run",
-    "public_sha256": "d56cb99e75be6ac254c132ea5ac8bce4376f159cfef54f3c2808c56b9a7d84fb"
+    "public_sha256": "41358f653ccefcbf2c1b72d05d9852314b2c6be51d85119166aeb79f7ef171e1",
+    "superseded_public_sha256": "d56cb99e75be6ac254c132ea5ac8bce4376f159cfef54f3c2808c56b9a7d84fb"
   }
 }

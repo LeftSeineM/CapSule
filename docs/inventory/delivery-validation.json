@@ -1,0 +1,41 @@
+{
+  "base_commit": "6d6604b",
+  "structural_command": "python scripts/verify_capsule.py",
+  "supplementary_examples": [
+    {
+      "skill": "shared/tower-contact-veto@0.1.0",
+      "scope": "synthetic contact flags",
+      "passed": true
+    },
+    {
+      "skill": "shared/tower-evidence-packet-check@0.1.0",
+      "scope": "synthetic valid packet and stale packet rejection",
+      "passed": true
+    },
+    {
+      "skill": "sim/isaac-depth-image@0.1.0",
+      "scope": "synthetic depth array conversion",
+      "passed": true
+    },
+    {
+      "skill": "real/ex00185-pen-label-error@0.1.0",
+      "scope": "offline labeled pixel-error calculation",
+      "passed": true
+    }
+  ],
+  "hardware_connected": false,
+  "original_simulators_started": false,
+  "interpretation": "Small synthetic cases only. Skill maturity remains experimental pending broader regression and target-runtime acceptance.",
+  "site_viewport_checks": {
+    "script": "scripts/check_site.py",
+    "viewports_px": [1440, 768, 390],
+    "locales": ["zh", "en"],
+    "themes": ["light", "dark"],
+    "runs": 12,
+    "cards_per_run": 92,
+    "links_per_card": 5,
+    "horizontal_overflow": false,
+    "page_errors": 0,
+    "physical_device_test": false
+  }
+}

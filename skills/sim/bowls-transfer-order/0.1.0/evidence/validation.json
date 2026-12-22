@@ -3,7 +3,8 @@
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/order_selector.py",
     "symbol": "select_order",
-    "public_sha256": "a6b940c067f5ec4a63bb618a566c22812dc61e9d42f7a1ad7eb0899e2641142e"
+    "public_sha256": "23362a1e5812e77957982a5a1d2ae10f196f630b91a7fab31d09fad81f3e3559",
+    "superseded_public_sha256": "a6b940c067f5ec4a63bb618a566c22812dc61e9d42f7a1ad7eb0899e2641142e"
   },
   "live_hardware_verified": false,
   "original_simulation_verified": false

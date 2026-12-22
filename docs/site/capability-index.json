@@ -511,7 +511,7 @@
       "level": "L0",
       "version": "1.0.0",
       "status": "verified",
-      "runtime_verified": false,
+      "runtime_verified": true,
       "nameZh": "Compute image-space error between a target and gripper center.",
       "nameEn": "Compute image-space error between a target and gripper center.",
       "descZh": "Compute image-space error between a target and gripper center.",
@@ -1692,7 +1692,7 @@
       ".py": 724,
       ".md": 4
     },
-    "direct_source_links": 39,
+    "direct_source_links": 149,
     "publication": {
       "source-snapshot": 557,
       "parameterize-site-config": 167,

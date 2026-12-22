@@ -3,7 +3,8 @@
   "source": {
     "archive_path": "archive/source/65-real/post_home_recovery.py",
     "symbol": "valid_home",
-    "public_sha256": "e38fbbe26e7577908b4f03418e71900a88be46e50ea59008dcc04c887a63d9d0"
+    "public_sha256": "0f444d430cd2f63588f8695d57b5f81ba792fc37dfbb8a44bc70351119274b95",
+    "superseded_public_sha256": "e38fbbe26e7577908b4f03418e71900a88be46e50ea59008dcc04c887a63d9d0"
   },
   "live_hardware_verified": false,
   "original_simulation_verified": false

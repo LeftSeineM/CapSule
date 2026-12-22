@@ -3,7 +3,8 @@
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/rightmost_target.py",
     "symbol": "compute_target",
-    "public_sha256": "5e86188eda7093d3febab30c2a8afcb5d96fb1cafc5642d3e01e3e16e82045dd"
+    "public_sha256": "919f0bb151c2dd339f512de74aeb17bd2ee7b3389e3fe3dc0b4c47388682e935",
+    "superseded_public_sha256": "5e86188eda7093d3febab30c2a8afcb5d96fb1cafc5642d3e01e3e16e82045dd"
   },
   "live_hardware_verified": false,
   "original_simulation_verified": false

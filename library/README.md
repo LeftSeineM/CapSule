@@ -2,7 +2,7 @@
 
 中文版本。English version: [README.en.md](README.en.md)。
 
-Library 面向研究者和 AI Agent，提供 Skill、Scene、Experience 和归档源码的检索入口。全量源码 Library 有 728 份来源记录、684 个原始摘要（44 个重复副本、724 份公开源码或说明占位页）。当前目录有 92 个 Skill。39 个源码摘要映射到 69 个 Skill ID，源文件别名与历史副本按哈希保持对应。其余来源仍可按路径、摘要和导入依赖检索。环境及 L0–L4 分布记录在 catalog.json。
+Library 面向研究者和 AI Agent，提供 Skill、Scene、Experience 和归档源码的检索入口。全量源码 Library 有 728 份来源记录、684 个原始摘要（44 个重复副本、724 份 Python 源码和 4 份说明占位页）。当前目录有 92 个 Skill。149 个源码摘要映射到 89 个 Skill ID，源文件别名与历史副本按哈希保持对应。其余来源仍可按路径、摘要和导入依赖检索。环境及 L0–L4 分布记录在 catalog.json。
 
 ## 检索顺序
 

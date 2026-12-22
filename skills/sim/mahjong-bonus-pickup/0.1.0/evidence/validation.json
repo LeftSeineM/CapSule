@@ -3,7 +3,8 @@
   "source": {
     "archive_path": "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_pickup.py",
     "symbol": "run_bonus",
-    "public_sha256": "87c672489bcd4bb4cb3bc45c25ded70c4cd26341e3c57f1cbbb434115d66acf2"
+    "public_sha256": "cec109e1e6dd68fadb913cdc0f6936a929d38ff54ae7467990033cea43936d67",
+    "superseded_public_sha256": "87c672489bcd4bb4cb3bc45c25ded70c4cd26341e3c57f1cbbb434115d66acf2"
   },
   "live_hardware_verified": false,
   "original_simulation_verified": false

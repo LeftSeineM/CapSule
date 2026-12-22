@@ -3,7 +3,8 @@
   "source": {
     "archive_path": "archive/source/65-real/parallel_grasp.py",
     "symbol": "measure_edges",
-    "public_sha256": "4e048eda8a37ec3b4196315b56723f15fa35c7e0eae56ea98d081a6bda4ce6f7"
+    "public_sha256": "d369414941ec6ef707430705580a4ac6294569c0e09c895f3a4a7849c6829446",
+    "superseded_public_sha256": "4e048eda8a37ec3b4196315b56723f15fa35c7e0eae56ea98d081a6bda4ce6f7"
   },
   "live_hardware_verified": false,
   "original_simulation_verified": false

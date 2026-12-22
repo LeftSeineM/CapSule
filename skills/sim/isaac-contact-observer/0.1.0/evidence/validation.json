@@ -3,7 +3,8 @@
   "source": {
     "archive_path": "archive/source/table1000-sim/sim/isaaclab/contacts.py",
     "symbol": "Contacts",
-    "public_sha256": "a61756e01e157e0603206e6c6343d080d0f9e8dfdd3988f90244a4d8a01a7c6d"
+    "public_sha256": "41a2270dc5afbd45ced05fce431641e330a1e04417752027574d87c70692cd3f",
+    "superseded_public_sha256": "a61756e01e157e0603206e6c6343d080d0f9e8dfdd3988f90244a4d8a01a7c6d"
   },
   "live_hardware_verified": false,
   "original_simulation_verified": false

@@ -31,6 +31,7 @@
   "source": {
     "archive_path": "archive/source/85-sim-pour/liquid_state_audit.py",
     "symbol": "validate_boundary",
-    "public_sha256": "559d3568862e8798460d443b66aec3424a7f323f0f1325c0bee3d7dea90e8276"
+    "public_sha256": "7bd334b79b0f6a70693f757a623560ea05012347c51b14e8ab86850a8ab09faa",
+    "superseded_public_sha256": "559d3568862e8798460d443b66aec3424a7f323f0f1325c0bee3d7dea90e8276"
   }
 }
