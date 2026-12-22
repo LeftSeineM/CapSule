@@ -22,6 +22,8 @@ A shared foundation for executable robot skills in research and engineering.
 
 ## Where to find executable assets
 
+[Usage and dependency guide](library/USAGE.en.md) · [All Skill versions and dependency clues](library/skill-versions.en.md) · [Agent guide](AGENTS.en.md)
+
 The Library provides two connected entry points for code assets. Versioned capability packages live under skills/ and are listed in the [Skill index](library/skills.en.md). Infrastructure scripts, experimental implementations, helpers, and historical sources live under archive/source/ and are discoverable through the [full source index](library/source-assets.en.md) and [infrastructure categories](library/infrastructure-assets.en.md). Scripts implement Skills. A Skill may contain or reference multiple scripts, and the source index preserves established Skill associations.
 
 Users and agents should first look for a matching Skill and read its version-specific dependencies, preconditions, and evidence. When further implementation is needed, browse infrastructure sources by control, motion, grasping, perception, calibration, SDK, simulation, or replay. Inspect imports, original module context, and site parameters before adapting a source. Currently 535 unique source digests have no direct Skill association. Category labels are heuristic discovery aids, and runtime acceptance follows the recorded evidence.

@@ -23,6 +23,8 @@
 
 ### 可执行资产从哪里找
 
+[使用与依赖指南](library/USAGE.md) · [全部 Skill 版本与依赖线索](library/skill-versions.md) · [Agent 指南](AGENTS.md)
+
 Library 为代码资产提供两个互相关联的入口。已按能力登记并提供版本清单的代码放在 skills/，从 [Skill 目录](library/skills.md) 查找。基础设施脚本、实验实现、辅助工具和历史源码保存在 archive/source/，从 [全部源码索引](library/source-assets.md) 或 [基础设施源码分类](library/infrastructure-assets.md) 查找。脚本也是 Skill 的实现载体，一个 Skill 可以包含或引用多个脚本，源码索引会保留已建立的 Skill 关联。
 
 使用者和 Agent 先查匹配的 Skill，读取指定版本的依赖、适用条件及验证记录。如果没有合适的 Skill，再按控制、运动、抓取、感知、标定、SDK、仿真和回放等用途查找基础设施源码，检查导入依赖、原模块上下文和现场参数后进行适配。当前 535 个不同源码摘要尚无直接 Skill 关联，分类标签为启发式检索线索，运行状态以对应证据为准。

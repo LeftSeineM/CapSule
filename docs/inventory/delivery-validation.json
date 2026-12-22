@@ -46,14 +46,62 @@
   "interpretation": "Small synthetic cases only. Skill maturity remains experimental pending broader regression and target-runtime acceptance.",
   "site_viewport_checks": {
     "script": "scripts/check_site.py",
-    "viewports_px": [1440, 768, 390],
-    "locales": ["zh", "en"],
-    "themes": ["light", "dark"],
+    "viewports_px": [
+      1440,
+      768,
+      390
+    ],
+    "locales": [
+      "zh",
+      "en"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
     "runs": 12,
     "cards_per_run": 92,
     "links_per_card": 5,
     "horizontal_overflow": false,
     "page_errors": 0,
     "physical_device_test": false
+  },
+  "homepage_navigation_check": {
+    "reachable_markdown": 239,
+    "skill_ids": 92,
+    "version_packages": 95,
+    "source_records": 728,
+    "unique_source_digests": 684,
+    "skill_linked_digests": 149,
+    "classified_unlinked_digests": 535,
+    "missing_guides": [],
+    "empty_dependency_declarations": [
+      "ex00165-align-worker",
+      "ex00165-vendor-control-motion",
+      "ex00165-vendor-sdk-service",
+      "ex00185-desktop-scan-toolkit",
+      "ex00185-offline-visual-servo-assessment",
+      "ex00185-particle-pour-baseline",
+      "liquid-state-audit",
+      "pixel-error",
+      "pour-target-geometry",
+      "ray-pose-estimation",
+      "slow-pour-pacing",
+      "tower-contact-veto",
+      "ex00165-kinematics-planning",
+      "ex00185-desktop-pour-round5",
+      "ex00185-particle-pour-audit",
+      "robodojo-bottles",
+      "robodojo-bowls",
+      "robodojo-egg",
+      "robodojo-fold",
+      "robodojo-liquid",
+      "robodojo-mahjong",
+      "robodojo-toast",
+      "robodojo-tower"
+    ],
+    "broken_links": [],
+    "command": "python scripts/check_navigation.py",
+    "scope": "Local Markdown file reachability from Chinese and English homepages, all Skill manifests, source files, and guide presence. External links and target runtimes require separate checks."
   }
 }

@@ -1,0 +1,4568 @@
+{
+  "schema": 1,
+  "version_packages": 95,
+  "skill_ids": 92,
+  "method": "Manifest reading and AST inspection only. Sources are never imported or executed.",
+  "versions": [
+    {
+      "id": "ex001-post-home-controller-check",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex001-post-home-controller-check/0.1.0",
+      "manifest": "skills/real/ex001-post-home-controller-check/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "dataclasses",
+        "math",
+        "time"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "math",
+        "pathlib",
+        "sys",
+        "time"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/post_home_recovery.py",
+        "skills/real/ex001-post-home-controller-check/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-align-worker",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-align-worker/0.1.0",
+      "manifest": "skills/real/ex00165-align-worker/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:Align",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "concurrent.futures",
+        "dataclasses",
+        "math",
+        "numpy",
+        "skill"
+      ],
+      "inspected_source_files": [
+        "skills/real/ex00165-align-worker/0.1.0/example.py",
+        "skills/real/ex00165-align-worker/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "limitations": [
+        "依赖原任务标定与输入格式；不直接控制实机。"
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-gripper-feedback",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-gripper-feedback/0.1.0",
+      "manifest": "skills/real/ex00165-gripper-feedback/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "math",
+        "numpy",
+        "time"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "importlib",
+        "importlib.util",
+        "math",
+        "numpy",
+        "pathlib",
+        "sys",
+        "time"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/paired_feedback_lean.py",
+        "skills/real/ex00165-gripper-feedback/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-motion-guard",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-motion-guard/0.1.0",
+      "manifest": "skills/real/ex00165-motion-guard/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "observed_imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "sdk65_motion",
+        "sdk65_runtime",
+        "time",
+        "uuid"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-motion-guard/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-observation-clock-check",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-observation-clock-check/0.1.0",
+      "manifest": "skills/real/ex00165-observation-clock-check/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "PIL",
+        "json",
+        "numpy",
+        "pathlib",
+        "robot",
+        "scipy.ndimage",
+        "scipy.spatial.transform",
+        "vision"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "PIL",
+        "cv2",
+        "importlib",
+        "importlib.util",
+        "json",
+        "numpy",
+        "pathlib",
+        "robot",
+        "scipy.ndimage",
+        "scipy.spatial.transform",
+        "sys",
+        "vision"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/sdk_observation.py",
+        "skills/real/ex00165-observation-clock-check/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-readback-observe",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-readback-observe/0.1.0",
+      "manifest": "skills/real/ex00165-readback-observe/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "observed_imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "sdk65_motion",
+        "sdk65_runtime",
+        "time",
+        "uuid"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-readback-observe/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-sdk-read",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-sdk-read/0.1.0",
+      "manifest": "skills/real/ex00165-sdk-read/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "observed_imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "sdk65_motion",
+        "sdk65_runtime",
+        "time",
+        "uuid"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-sdk-read/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-sdk-release",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-sdk-release/0.1.0",
+      "manifest": "skills/real/ex00165-sdk-release/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "observed_imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "sdk65_motion",
+        "sdk65_runtime",
+        "time",
+        "uuid"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-sdk-release/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-sdk-result",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-sdk-result/0.1.0",
+      "manifest": "skills/real/ex00165-sdk-result/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "observed_imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "sdk65_motion",
+        "sdk65_runtime",
+        "time",
+        "uuid"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-sdk-result/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-sdk-rgbd",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-sdk-rgbd/0.1.0",
+      "manifest": "skills/real/ex00165-sdk-rgbd/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "observed_imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "sdk65_motion",
+        "sdk65_runtime",
+        "time",
+        "uuid"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-sdk-rgbd/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-sdk-run-reviewed",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-sdk-run-reviewed/0.1.0",
+      "manifest": "skills/real/ex00165-sdk-run-reviewed/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "observed_imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "sdk65_motion",
+        "sdk65_runtime",
+        "time",
+        "uuid"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-sdk-run-reviewed/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-sdk-session",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-sdk-session/0.1.0",
+      "manifest": "skills/real/ex00165-sdk-session/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "sdk65_motion",
+        "sdk65_runtime",
+        "sdk65_sol_client",
+        "sys",
+        "time",
+        "uuid"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-sdk-session/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-sdk-status",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-sdk-status/0.1.0",
+      "manifest": "skills/real/ex00165-sdk-status/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "configured original EX001 owner client and Unix socket"
+      ],
+      "skill_dependencies": [
+        "real/ex00165-sdk-session@0.1.0"
+      ],
+      "observed_imports": [
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "sdk65_motion",
+        "sdk65_runtime",
+        "time",
+        "uuid"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/sdk65_sol_client.py",
+        "skills/real/ex00165-sdk-status/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-vendor-control-motion",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-vendor-control-motion/0.1.0",
+      "manifest": "skills/real/ex00165-vendor-control-motion/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:Control",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "__future__",
+        "argparse",
+        "concurrent.futures",
+        "contextlib",
+        "dataclasses",
+        "datetime",
+        "fcntl",
+        "guarded_tower_executor",
+        "hashlib",
+        "importlib.metadata",
+        "inspect",
+        "json",
+        "math",
+        "numpy",
+        "os",
+        "pathlib",
+        "pickle",
+        "post_home_recovery",
+        "re",
+        "robot",
+        "scipy.spatial.transform",
+        "sdk65_motion",
+        "sdk65_post",
+        "sdk65_recording",
+        "sdk65_runtime",
+        "sdk_checks",
+        "shutil",
+        "socket",
+        "socketserver",
+        "stat",
+        "subprocess",
+        "sys",
+        "threading",
+        "time",
+        "uuid",
+        "x2robot",
+        "x2robot.sdk"
+      ],
+      "inspected_source_files": [
+        "skills/real/ex00165-vendor-control-motion/0.1.0/example.py",
+        "skills/real/ex00165-vendor-control-motion/0.1.0/guarded_tower_executor.py",
+        "skills/real/ex00165-vendor-control-motion/0.1.0/sdk65_motion.py",
+        "skills/real/ex00165-vendor-control-motion/0.1.0/sdk65_recording.py",
+        "skills/real/ex00165-vendor-control-motion/0.1.0/sdk65_runtime.py",
+        "skills/real/ex00165-vendor-control-motion/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Replace CONFIGURE_DEVICE_IDENTITY with a locally held value for the intended platform",
+        "Install the original SDK/runtime dependencies before importing device entrypoints",
+        "Verify identity, current state, and protection before live use"
+      ],
+      "limitations": [
+        "Historical device-specific values were replaced with a local configuration marker; configure it on the local approved system before execution.",
+        "No vendor SDK binary or live hardware run is bundled."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-vendor-control-motion",
+      "environment": "real",
+      "version": "0.2.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-vendor-control-motion/0.2.0",
+      "manifest": "skills/real/ex00165-vendor-control-motion/0.2.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "configured local platform adapter",
+        "approved vendor SDK",
+        "original runtime and scene dependencies"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "__future__",
+        "argparse",
+        "concurrent.futures",
+        "contextlib",
+        "dataclasses",
+        "datetime",
+        "fcntl",
+        "guarded_tower_executor",
+        "hashlib",
+        "importlib.metadata",
+        "inspect",
+        "json",
+        "math",
+        "numpy",
+        "os",
+        "pathlib",
+        "pickle",
+        "post_home_recovery",
+        "re",
+        "robot",
+        "scipy.spatial.transform",
+        "sdk65_motion",
+        "sdk65_post",
+        "sdk65_recording",
+        "sdk65_runtime",
+        "sdk_checks",
+        "shutil",
+        "socket",
+        "socketserver",
+        "stat",
+        "subprocess",
+        "sys",
+        "threading",
+        "time",
+        "uuid",
+        "x2robot",
+        "x2robot.sdk"
+      ],
+      "inspected_source_files": [
+        "skills/real/ex00165-vendor-control-motion/0.2.0/example.py",
+        "skills/real/ex00165-vendor-control-motion/0.2.0/guarded_tower_executor.py",
+        "skills/real/ex00165-vendor-control-motion/0.2.0/sdk65_motion.py",
+        "skills/real/ex00165-vendor-control-motion/0.2.0/sdk65_recording.py",
+        "skills/real/ex00165-vendor-control-motion/0.2.0/sdk65_runtime.py",
+        "skills/real/ex00165-vendor-control-motion/0.2.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Configure CAPSULE_EX001_HOST and CAPSULE_EX001_SERIAL in the approved local platform adapter",
+        "Install the original SDK and declared runtime",
+        "Verify live identity, current state, protections, and workspace before any action"
+      ],
+      "limitations": [
+        "The archive contains historical callbacks that require platform-specific service objects. This package entrypoint fails closed until that platform adapter is installed. No vendor SDK binary or live execution is included."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-vendor-sdk-service",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-vendor-sdk-service/0.1.0",
+      "manifest": "skills/real/ex00165-vendor-sdk-service/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:LeanRobot",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "__future__",
+        "argparse",
+        "base64",
+        "concurrent.futures",
+        "contextlib",
+        "fcntl",
+        "hashlib",
+        "http.server",
+        "importlib.metadata",
+        "json",
+        "math",
+        "numpy",
+        "os",
+        "paired_feedback_lean",
+        "pathlib",
+        "pickle",
+        "re",
+        "sdk65_post",
+        "sdk65_recording",
+        "sdk65_runtime",
+        "shutil",
+        "signal",
+        "socket",
+        "socketserver",
+        "subprocess",
+        "sys",
+        "threading",
+        "time",
+        "uuid",
+        "x2robot"
+      ],
+      "inspected_source_files": [
+        "skills/real/ex00165-vendor-sdk-service/0.1.0/example.py",
+        "skills/real/ex00165-vendor-sdk-service/0.1.0/paired_feedback_lean.py",
+        "skills/real/ex00165-vendor-sdk-service/0.1.0/sdk65_recording.py",
+        "skills/real/ex00165-vendor-sdk-service/0.1.0/sdk65_runtime.py",
+        "skills/real/ex00165-vendor-sdk-service/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Replace CONFIGURE_DEVICE_IDENTITY with a locally held value for the intended platform",
+        "Install the original SDK/runtime dependencies before importing device entrypoints",
+        "Verify identity, current state, and protection before live use"
+      ],
+      "limitations": [
+        "Historical device-specific values were replaced with a local configuration marker; configure it on the local approved system before execution.",
+        "No vendor SDK binary or live hardware run is bundled."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-vendor-sdk-service",
+      "environment": "real",
+      "version": "0.2.0",
+      "status": "experimental",
+      "package": "skills/real/ex00165-vendor-sdk-service/0.2.0",
+      "manifest": "skills/real/ex00165-vendor-sdk-service/0.2.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "configured local platform adapter",
+        "approved vendor SDK",
+        "original runtime and scene dependencies"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "__future__",
+        "argparse",
+        "base64",
+        "concurrent.futures",
+        "contextlib",
+        "fcntl",
+        "hashlib",
+        "http.server",
+        "importlib.metadata",
+        "json",
+        "math",
+        "numpy",
+        "os",
+        "paired_feedback_lean",
+        "pathlib",
+        "pickle",
+        "re",
+        "sdk65_post",
+        "sdk65_recording",
+        "sdk65_runtime",
+        "shutil",
+        "signal",
+        "socket",
+        "socketserver",
+        "subprocess",
+        "sys",
+        "threading",
+        "time",
+        "uuid",
+        "x2robot"
+      ],
+      "inspected_source_files": [
+        "skills/real/ex00165-vendor-sdk-service/0.2.0/example.py",
+        "skills/real/ex00165-vendor-sdk-service/0.2.0/paired_feedback_lean.py",
+        "skills/real/ex00165-vendor-sdk-service/0.2.0/sdk65_recording.py",
+        "skills/real/ex00165-vendor-sdk-service/0.2.0/sdk65_runtime.py",
+        "skills/real/ex00165-vendor-sdk-service/0.2.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Configure CAPSULE_EX001_HOST and CAPSULE_EX001_SERIAL in the approved local platform adapter",
+        "Install the original SDK and declared runtime",
+        "Verify live identity, current state, protections, and workspace before any action"
+      ],
+      "limitations": [
+        "The archive contains historical callbacks that require platform-specific service objects. This package entrypoint fails closed until that platform adapter is installed. No vendor SDK binary or live execution is included."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00185-desktop-scan-toolkit",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00185-desktop-scan-toolkit/0.1.0",
+      "manifest": "skills/real/ex00185-desktop-scan-toolkit/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:run_approach",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "PIL",
+        "approach85",
+        "ast",
+        "base64",
+        "clearance85",
+        "close_review85",
+        "collections",
+        "corner85",
+        "current85",
+        "cv2",
+        "datetime",
+        "envelope",
+        "fcl",
+        "functools",
+        "hashlib",
+        "hover85",
+        "io",
+        "json",
+        "math",
+        "numpy",
+        "openpath85",
+        "os",
+        "pathlib",
+        "re",
+        "reuse85_side",
+        "scene",
+        "scipy.ndimage",
+        "scipy.optimize",
+        "scipy.spatial",
+        "scipy.spatial.transform",
+        "select",
+        "shlex",
+        "shutil",
+        "sklearn",
+        "sklearn.tree",
+        "subprocess",
+        "sys",
+        "threading",
+        "time",
+        "traceback",
+        "trimesh",
+        "wrist85",
+        "wrist85_fit",
+        "wrist_adapter85",
+        "x2robot.sdk",
+        "xml.etree.ElementTree"
+      ],
+      "inspected_source_files": [
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/align2_candidate.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/approach85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/archive_align85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/arm_mesh85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/attach_open.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/audit.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/bench.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/body85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/cached85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/cal85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/center85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/check_forward85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/clearance85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/close_review85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/collect_take85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/compare.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/continuous85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/corner85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/current85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/depth_guard85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/edge85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/envelope.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/example.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/fit85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/forward5.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/gripfit85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/health85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/height85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/holdout85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/home_mesh85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/hover85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/inspect85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/jawheight85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/left_segment.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/live85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/local85_grid.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/loop85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/loop85_grip.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/loop85_open.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/mount.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/mount_audit.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/mount_reliable.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/native_home85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/near85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/nearcheck85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/openpath85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/post_compare.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/prepare.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/prepare_grip.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/prepare_home.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/prepare_left_only.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/prepare_step.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/pull85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/read_model.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/record85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/report85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/reset_replan85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/return_sensitivity85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/reuse85_side.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/reverse85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/review_side85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/scene.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/session85_candidate.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/side85_poses.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/side85_sweep.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/sidedown85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/skill.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/stats85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/sweep85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/tilts85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/timeline85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/verify_wrist85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/video85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/wrist85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/wrist85_fit.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/wrist85_progress.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.1.0/wrist_adapter85.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Replace CONFIGURE_DEVICE_IDENTITY with a locally held value for the intended platform",
+        "Install the original SDK/runtime dependencies before importing device entrypoints",
+        "Verify identity, current state, and protection before live use"
+      ],
+      "limitations": [
+        "Historical device-specific values were replaced with a local configuration marker; configure it on the local approved system before execution.",
+        "No vendor SDK binary or live hardware run is bundled."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00185-desktop-scan-toolkit",
+      "environment": "real",
+      "version": "0.2.0",
+      "status": "experimental",
+      "package": "skills/real/ex00185-desktop-scan-toolkit/0.2.0",
+      "manifest": "skills/real/ex00185-desktop-scan-toolkit/0.2.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "configured local platform adapter",
+        "approved vendor SDK",
+        "original runtime and scene dependencies"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "PIL",
+        "approach85",
+        "ast",
+        "base64",
+        "clearance85",
+        "close_review85",
+        "collections",
+        "corner85",
+        "current85",
+        "cv2",
+        "datetime",
+        "envelope",
+        "fcl",
+        "functools",
+        "hashlib",
+        "hover85",
+        "io",
+        "json",
+        "math",
+        "numpy",
+        "openpath85",
+        "os",
+        "pathlib",
+        "re",
+        "reuse85_side",
+        "scene",
+        "scipy.ndimage",
+        "scipy.optimize",
+        "scipy.spatial",
+        "scipy.spatial.transform",
+        "select",
+        "shlex",
+        "shutil",
+        "sklearn",
+        "sklearn.tree",
+        "subprocess",
+        "sys",
+        "threading",
+        "time",
+        "traceback",
+        "trimesh",
+        "wrist85",
+        "wrist85_fit",
+        "wrist_adapter85",
+        "x2robot.sdk",
+        "xml.etree.ElementTree"
+      ],
+      "inspected_source_files": [
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/align2_candidate.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/approach85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/archive_align85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/arm_mesh85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/attach_open.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/audit.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/bench.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/body85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/cached85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/cal85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/center85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/check_forward85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/clearance85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/close_review85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/collect_take85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/compare.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/continuous85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/corner85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/current85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/depth_guard85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/edge85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/envelope.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/example.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/fit85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/forward5.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/gripfit85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/health85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/height85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/holdout85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/home_mesh85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/hover85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/inspect85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/jawheight85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/left_segment.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/live85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/local85_grid.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/loop85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/loop85_grip.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/loop85_open.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/mount.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/mount_audit.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/mount_reliable.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/native_home85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/near85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/nearcheck85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/openpath85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/post_compare.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/prepare.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/prepare_grip.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/prepare_home.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/prepare_left_only.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/prepare_step.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/pull85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/read_model.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/record85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/report85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/reset_replan85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/return_sensitivity85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/reuse85_side.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/reverse85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/review_side85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/scene.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/session85_candidate.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/side85_poses.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/side85_sweep.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/sidedown85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/skill.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/stats85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/sweep85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/tilts85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/timeline85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/verify_wrist85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/video85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/wrist85.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/wrist85_fit.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/wrist85_progress.py",
+        "skills/real/ex00185-desktop-scan-toolkit/0.2.0/wrist_adapter85.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Configure CAPSULE_EX001_HOST and CAPSULE_EX001_SERIAL in the approved local platform adapter",
+        "Install the original SDK and declared runtime",
+        "Verify live identity, current state, protections, and workspace before any action"
+      ],
+      "limitations": [
+        "The archive contains historical callbacks that require platform-specific service objects. This package entrypoint fails closed until that platform adapter is installed. No vendor SDK binary or live execution is included."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00185-home-check",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00185-home-check/0.1.0",
+      "manifest": "skills/real/ex00185-home-check/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "x2robot.sdk"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "importlib",
+        "importlib.util",
+        "pathlib",
+        "sys",
+        "x2robot.sdk"
+      ],
+      "inspected_source_files": [
+        "archive/source/85-real-scan/native_home85.py",
+        "skills/real/ex00185-home-check/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00185-offline-visual-servo-assessment",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00185-offline-visual-servo-assessment/0.1.0",
+      "manifest": "skills/real/ex00185-offline-visual-servo-assessment/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:main",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "argparse",
+        "json",
+        "math",
+        "pathlib",
+        "skill"
+      ],
+      "inspected_source_files": [
+        "skills/real/ex00185-offline-visual-servo-assessment/0.1.0/example.py",
+        "skills/real/ex00185-offline-visual-servo-assessment/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "limitations": [
+        "只做离线评估，不发送动作，不从像素直接产生运动量。"
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00185-particle-pour-baseline",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00185-particle-pour-baseline/0.1.0",
+      "manifest": "skills/real/ex00185-particle-pour-baseline/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:tilt_pose",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "PIL",
+        "bisect",
+        "datetime",
+        "io",
+        "json",
+        "numpy",
+        "openpath85",
+        "pathlib",
+        "scipy.optimize",
+        "scipy.spatial",
+        "scipy.spatial.transform",
+        "subprocess",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "skills/real/ex00185-particle-pour-baseline/0.1.0/example.py",
+        "skills/real/ex00185-particle-pour-baseline/0.1.0/render_live85.py",
+        "skills/real/ex00185-particle-pour-baseline/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "original runtime and dependencies declared in SKILL.md"
+      ],
+      "limitations": [
+        "Source snapshot only; hardware was not re-executed and claims keep the original evidence bounds."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00185-pen-label-error",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00185-pen-label-error/0.1.0",
+      "manifest": "skills/real/ex00185-pen-label-error/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "argparse",
+        "json",
+        "math",
+        "pathlib"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "argparse",
+        "importlib",
+        "importlib.util",
+        "json",
+        "math",
+        "pathlib",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/85-real-pen/offline_visual_servo85.py",
+        "skills/real/ex00185-pen-label-error/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00185-reviewed-approach",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00185-reviewed-approach/0.1.0",
+      "manifest": "skills/real/ex00185-reviewed-approach/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "ast",
+        "hashlib",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "time"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "ast",
+        "hashlib",
+        "importlib",
+        "importlib.util",
+        "json",
+        "math",
+        "numpy",
+        "openpath85",
+        "pathlib",
+        "sys",
+        "time"
+      ],
+      "inspected_source_files": [
+        "archive/source/85-real-scan/whole85.py",
+        "skills/real/ex00185-reviewed-approach/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00185-wrist-observation",
+      "environment": "real",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/real/ex00185-wrist-observation/0.1.0",
+      "manifest": "skills/real/ex00185-wrist-observation/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "numpy",
+        "opencv-python-headless"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "cv2",
+        "hover85",
+        "numpy",
+        "scipy.optimize"
+      ],
+      "inspected_source_files": [
+        "archive/source/85-real-scan/wrist85.py",
+        "skills/real/ex00185-wrist-observation/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching local calibration and the configured, supervised owner session for live calls."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex001-board-relative-height",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/shared/ex001-board-relative-height/0.1.0",
+      "manifest": "skills/shared/ex001-board-relative-height/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "cv2",
+        "numpy",
+        "scipy.optimize",
+        "scipy.spatial.transform"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "cv2",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "scipy.optimize",
+        "scipy.spatial.transform",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/boardheight.py",
+        "skills/shared/ex001-board-relative-height/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex001-paired-feedback-phase",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/shared/ex001-paired-feedback-phase/0.1.0",
+      "manifest": "skills/shared/ex001-paired-feedback-phase/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "math",
+        "numpy",
+        "time"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "importlib",
+        "importlib.util",
+        "math",
+        "numpy",
+        "pathlib",
+        "sys",
+        "time"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/paired_feedback_lean.py",
+        "skills/shared/ex001-paired-feedback-phase/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "joint-angle-legal-representative",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/shared/joint-angle-legal-representative/0.1.0",
+      "manifest": "skills/shared/joint-angle-legal-representative/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "math",
+        "numpy",
+        "xml.etree.ElementTree"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "importlib",
+        "importlib.util",
+        "math",
+        "numpy",
+        "pathlib",
+        "sys",
+        "xml.etree.ElementTree"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/legal_joint_representative.py",
+        "skills/shared/joint-angle-legal-representative/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "liquid-boundary-readback",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/shared/liquid-boundary-readback/0.1.0",
+      "manifest": "skills/shared/liquid-boundary-readback/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "json",
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "importlib",
+        "importlib.util",
+        "json",
+        "numpy",
+        "pathlib",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/85-sim-pour/liquid_state_audit.py",
+        "skills/shared/liquid-boundary-readback/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "liquid-state-audit",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/shared/liquid-state-audit/0.1.0",
+      "manifest": "skills/shared/liquid-state-audit/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:compare_readback",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "inspect",
+        "json",
+        "numpy",
+        "skill"
+      ],
+      "inspected_source_files": [
+        "skills/shared/liquid-state-audit/0.1.0/example.py",
+        "skills/shared/liquid-state-audit/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "limitations": [
+        "只比较已记录字段；不证明求解器完整状态或下一状态一致。"
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "parallel-grasp-edge-measure",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/shared/parallel-grasp-edge-measure/0.1.0",
+      "manifest": "skills/shared/parallel-grasp-edge-measure/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "cv2",
+        "dataclasses",
+        "itertools",
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "cv2",
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "itertools",
+        "numpy",
+        "pathlib",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/parallel_grasp.py",
+        "skills/shared/parallel-grasp-edge-measure/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "pixel-error",
+      "environment": "shared",
+      "version": "1.0.0",
+      "status": "verified",
+      "package": "skills/shared/pixel-error/1.0.0",
+      "manifest": "skills/shared/pixel-error/1.0.0/skill.yaml",
+      "entrypoint": "skill.py:run",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "math",
+        "skill"
+      ],
+      "inspected_source_files": [
+        "skills/shared/pixel-error/1.0.0/example.py",
+        "skills/shared/pixel-error/1.0.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "image coordinates are in the same image"
+      ],
+      "limitations": [
+        "does not estimate depth or issue motion"
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "pour-target-geometry",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/shared/pour-target-geometry/0.1.0",
+      "manifest": "skills/shared/pour-target-geometry/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:targets",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "inspect",
+        "numpy",
+        "scipy.spatial.transform",
+        "skill"
+      ],
+      "inspected_source_files": [
+        "skills/shared/pour-target-geometry/0.1.0/example.py",
+        "skills/shared/pour-target-geometry/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "limitations": [
+        "输出目标位姿；不执行 IK、碰撞检查或运动。"
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ray-pose-estimation",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/shared/ray-pose-estimation/0.1.0",
+      "manifest": "skills/shared/ray-pose-estimation/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:solve_local_pose",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "cv2",
+        "dataclasses",
+        "numpy",
+        "scipy.optimize",
+        "scipy.spatial.transform",
+        "skill"
+      ],
+      "inspected_source_files": [
+        "skills/shared/ray-pose-estimation/0.1.0/example.py",
+        "skills/shared/ray-pose-estimation/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "limitations": [
+        "输入几何与标定需有效；不含图像采集与设备控制。"
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "slow-pour-pacing",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/shared/slow-pour-pacing/0.1.0",
+      "manifest": "skills/shared/slow-pour-pacing/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:paced_commands",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "skill"
+      ],
+      "inspected_source_files": [
+        "skills/shared/slow-pour-pacing/0.1.0/example.py",
+        "skills/shared/slow-pour-pacing/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "limitations": [
+        "仅生成关节目标序列；执行前需由调用者检查设备与安全条件。"
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "tower-contact-veto",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/shared/tower-contact-veto/0.1.0",
+      "manifest": "skills/shared/tower-contact-veto/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "cv2",
+        "math",
+        "numpy",
+        "robot"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/align_contact.py",
+        "skills/shared/tower-contact-veto/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "tower-evidence-packet-check",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/shared/tower-evidence-packet-check/0.1.0",
+      "manifest": "skills/shared/tower-evidence-packet-check/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "numpy",
+        "robot",
+        "vision"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/evidence.py",
+        "skills/shared/tower-evidence-packet-check/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "tower-grip-aperture-check",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/shared/tower-grip-aperture-check/0.1.0",
+      "manifest": "skills/shared/tower-grip-aperture-check/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "numpy",
+        "robot",
+        "vision"
+      ],
+      "inspected_source_files": [
+        "archive/source/65-real/evidence.py",
+        "skills/shared/tower-grip-aperture-check/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "trajectory-rrt-parameterize",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/shared/trajectory-rrt-parameterize/0.1.0",
+      "manifest": "skills/shared/trajectory-rrt-parameterize/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "importlib",
+        "importlib.util",
+        "mplib.planning.ompl",
+        "numpy",
+        "pathlib",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/planning/rrt.py",
+        "skills/shared/trajectory-rrt-parameterize/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "wrist-servo-decision",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/shared/wrist-servo-decision/0.1.0",
+      "manifest": "skills/shared/wrist-servo-decision/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "__future__",
+        "collections",
+        "dataclasses",
+        "math",
+        "recovery",
+        "typing"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "..recovery",
+        "__future__",
+        "collections",
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "math",
+        "pathlib",
+        "sys",
+        "typing"
+      ],
+      "inspected_source_files": [
+        "archive/source/legacy-tower-real/tower/skills/wrist_servo.py",
+        "skills/shared/wrist-servo-decision/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "wrist-servo-reading-fusion",
+      "environment": "shared",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/shared/wrist-servo-reading-fusion/0.1.0",
+      "manifest": "skills/shared/wrist-servo-reading-fusion/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "__future__",
+        "collections",
+        "dataclasses",
+        "math",
+        "recovery",
+        "typing"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "..recovery",
+        "__future__",
+        "collections",
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "math",
+        "pathlib",
+        "sys",
+        "typing"
+      ],
+      "inspected_source_files": [
+        "archive/source/legacy-tower-real/tower/skills/wrist_servo.py",
+        "skills/shared/wrist-servo-reading-fusion/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "bowls-pregrasp-geometry",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/bowls-pregrasp-geometry/0.1.0",
+      "manifest": "skills/sim/bowls-pregrasp-geometry/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "hashlib",
+        "importlib",
+        "importlib.util",
+        "json",
+        "numpy",
+        "pathlib",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/approach_geometry.py",
+        "skills/sim/bowls-pregrasp-geometry/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "bowls-table-clearance",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/bowls-table-clearance/0.1.0",
+      "manifest": "skills/sim/bowls-table-clearance/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "copy",
+        "hashlib",
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "copy",
+        "hashlib",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "pxr",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/table_lift_evidence.py",
+        "skills/sim/bowls-table-clearance/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "bowls-transfer-order",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/bowls-transfer-order/0.1.0",
+      "manifest": "skills/sim/bowls-transfer-order/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "math"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "importlib",
+        "importlib.util",
+        "math",
+        "pathlib",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/order_selector.py",
+        "skills/sim/bowls-transfer-order/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "bowls-wall-aligned-frame",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/bowls-wall-aligned-frame/0.1.0",
+      "manifest": "skills/sim/bowls-wall-aligned-frame/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/integrations/robodojo/worker_skills/bowls/rim_frames.py",
+        "skills/sim/bowls-wall-aligned-frame/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex001-tower-real2sim-replay",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "partial",
+      "package": "skills/sim/ex001-tower-real2sim-replay/0.1.0",
+      "manifest": "skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:main",
+      "declared_dependencies": [
+        "Scene ex001-tower-65-sim@1.0.0"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "PIL",
+        "argparse",
+        "base64",
+        "build",
+        "client",
+        "collections",
+        "csv",
+        "cv2",
+        "hashlib",
+        "isaaclab.actuators",
+        "isaaclab.app",
+        "isaaclab.assets",
+        "isaaclab.sensors",
+        "isaaclab.sim",
+        "json",
+        "math",
+        "mujoco",
+        "mujoco.viewer",
+        "numpy",
+        "omni.usd",
+        "os",
+        "pathlib",
+        "pixels",
+        "player",
+        "pxr",
+        "queue",
+        "replay",
+        "report",
+        "rig",
+        "robot",
+        "scipy.spatial.transform",
+        "shutil",
+        "skill",
+        "subprocess",
+        "sys",
+        "time",
+        "torch",
+        "tower_clearance",
+        "tower_perception",
+        "traceback",
+        "vision",
+        "xml.etree.ElementTree"
+      ],
+      "inspected_source_files": [
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/example.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/player.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/skill.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/build.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/calibrate.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/compare.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/export.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/html.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/make_ab.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/make_cluster.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/pixels.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/plot.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/render.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/replay.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/report.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/rig.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/station.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/trajectory.py",
+        "skills/sim/ex001-tower-real2sim-replay/0.1.0/source/validate.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "NumPy and MuJoCo are installed",
+        "Scene ex001-tower-65-sim 1.0.0 is available in this repository"
+      ],
+      "limitations": [
+        "kinematic playback of archived trajectories; not a dynamics validation"
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00165-kinematics-planning",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/ex00165-kinematics-planning/0.1.0",
+      "manifest": "skills/sim/ex00165-kinematics-planning/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:plan",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "itertools",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy.optimize",
+        "scipy.spatial.transform",
+        "skill"
+      ],
+      "inspected_source_files": [
+        "skills/sim/ex00165-kinematics-planning/0.1.0/example.py",
+        "skills/sim/ex00165-kinematics-planning/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "limitations": [
+        "只生成运动学与路径结果；需外层运行时检查碰撞、同步与设备约束。"
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00185-desktop-pour-round5",
+      "environment": "sim",
+      "version": "0.5.0",
+      "status": "experimental",
+      "package": "skills/sim/ex00185-desktop-pour-round5/0.5.0",
+      "manifest": "skills/sim/ex00185-desktop-pour-round5/0.5.0/skill.yaml",
+      "entrypoint": "skill.py:run_cap",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "PIL",
+        "argparse",
+        "carb",
+        "desktop85_stages",
+        "env.robot_manager.ex001_variants",
+        "env.robot_manager.robot_config.ex001",
+        "granular",
+        "isaaclab.app",
+        "isaaclab.assets",
+        "isaaclab.sim",
+        "isaacsim.core.simulation_manager",
+        "json",
+        "kinematics",
+        "numpy",
+        "omni.physx.scripts",
+        "omni.replicator.core",
+        "os",
+        "pathlib",
+        "physical_contact",
+        "pxr",
+        "scipy.interpolate",
+        "scipy.spatial.transform",
+        "sys",
+        "time",
+        "torch",
+        "traceback",
+        "utils.save_file"
+      ],
+      "inspected_source_files": [
+        "skills/sim/ex00185-desktop-pour-round5/0.5.0/desktop85_cap.py",
+        "skills/sim/ex00185-desktop-pour-round5/0.5.0/example.py",
+        "skills/sim/ex00185-desktop-pour-round5/0.5.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "limitations": [
+        "不可独立运行；作为原运行快照保存。真机整体效果按证据边界标注。"
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "ex00185-particle-pour-audit",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/ex00185-particle-pour-audit/0.1.0",
+      "manifest": "skills/sim/ex00185-particle-pour-audit/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:classify_particles",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "importlib.util",
+        "json",
+        "numpy",
+        "pathlib"
+      ],
+      "inspected_source_files": [
+        "skills/sim/ex00185-particle-pour-audit/0.1.0/example.py",
+        "skills/sim/ex00185-particle-pour-audit/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "limitations": [
+        "只核算给定记录；不产生运动，也不等同于真实颗粒计数。"
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "isaac-contact-observer",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/isaac-contact-observer/0.1.0",
+      "manifest": "skills/sim/isaac-contact-observer/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "contextlib"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "carb",
+        "contextlib",
+        "importlib",
+        "importlib.util",
+        "isaacsim.core.simulation_manager",
+        "numpy",
+        "omni.physx",
+        "omni.usd",
+        "pathlib",
+        "pxr",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/sim/isaaclab/contacts.py",
+        "skills/sim/isaac-contact-observer/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "isaac-depth-image",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/isaac-depth-image/0.1.0",
+      "manifest": "skills/sim/isaac-depth-image/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "dataclasses",
+        "isaaclab.sensors",
+        "isaaclab.sim",
+        "isaaclab.utils",
+        "numpy",
+        "pxr",
+        "scipy.spatial.transform",
+        "table_1000.robots.cameras"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/sim/isaaclab/cameras.py",
+        "skills/sim/isaac-depth-image/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "isaac-episode-state-replay",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/isaac-episode-state-replay/0.1.0",
+      "manifest": "skills/sim/isaac-episode-state-replay/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "h5py",
+        "json",
+        "table_1000.common.serialization",
+        "table_1000.scenes.recordings",
+        "torch"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "h5py",
+        "importlib",
+        "importlib.util",
+        "json",
+        "numpy",
+        "omni.physx",
+        "pathlib",
+        "sys",
+        "table_1000.common.serialization",
+        "table_1000.scenes.recordings",
+        "torch"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/sim/isaaclab/replay.py",
+        "skills/sim/isaac-episode-state-replay/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "liquid-observed-pour-sequence",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/liquid-observed-pour-sequence/0.1.0",
+      "manifest": "skills/sim/liquid-observed-pour-sequence/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy.spatial.transform",
+        "time",
+        "tower_cap.finish_primitives",
+        "tower_cap.legal_joint_representative",
+        "tower_cap.motion",
+        "tower_cap.rightmost_target"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "importlib",
+        "importlib.util",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy.spatial.transform",
+        "slow_pour_schedule",
+        "sys",
+        "time",
+        "tower_cap.finish_primitives",
+        "tower_cap.legal_joint_representative",
+        "tower_cap.motion",
+        "tower_cap.rightmost_target"
+      ],
+      "inspected_source_files": [
+        "archive/source/85-sim-pour/liquid_semantic_skill.py",
+        "skills/sim/liquid-observed-pour-sequence/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "mahjong-bonus-handover",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/mahjong-bonus-handover/0.1.0",
+      "manifest": "skills/sim/mahjong-bonus-handover/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "hashlib",
+        "json",
+        "json_safety",
+        "math",
+        "numpy",
+        "pathlib",
+        "rightmost_target",
+        "xml.etree.ElementTree"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".json_safety",
+        ".rightmost_target",
+        "hashlib",
+        "importlib",
+        "importlib.util",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "sys",
+        "xml.etree.ElementTree"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_handover.py",
+        "skills/sim/mahjong-bonus-handover/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "mahjong-bonus-pickup",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/mahjong-bonus-pickup/0.1.0",
+      "manifest": "skills/sim/mahjong-bonus-pickup/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "grip_continuity",
+        "hashlib",
+        "json",
+        "json_safety",
+        "legal_joint_representative",
+        "math",
+        "numpy",
+        "pathlib",
+        "right_prepare",
+        "rightmost_target"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".grip_continuity",
+        ".json_safety",
+        ".legal_joint_representative",
+        ".right_prepare",
+        ".rightmost_target",
+        "hashlib",
+        "importlib",
+        "importlib.util",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_pickup.py",
+        "skills/sim/mahjong-bonus-pickup/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "mahjong-bonus-suffix",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/mahjong-bonus-suffix/0.1.0",
+      "manifest": "skills/sim/mahjong-bonus-suffix/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "bonus_handover",
+        "bonus_pickup",
+        "grip_continuity",
+        "json",
+        "json_safety",
+        "pathlib",
+        "place",
+        "rightmost_target"
+      ],
+      "skill_dependencies": [
+        "sim/mahjong-bonus-pickup@0.1.0",
+        "sim/mahjong-bonus-handover@0.1.0",
+        "sim/mahjong-place-tile@0.1.0"
+      ],
+      "observed_imports": [
+        ".bonus_handover",
+        ".bonus_pickup",
+        ".grip_continuity",
+        ".json_safety",
+        ".place",
+        ".rightmost_target",
+        "importlib",
+        "importlib.util",
+        "json",
+        "pathlib",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/bonus_suffix.py",
+        "skills/sim/mahjong-bonus-suffix/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "mahjong-place-tile",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/mahjong-place-tile/0.1.0",
+      "manifest": "skills/sim/mahjong-place-tile/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "finish_primitives",
+        "grip_continuity",
+        "hashlib",
+        "json",
+        "json_safety",
+        "legal_joint_representative",
+        "math",
+        "numpy",
+        "pathlib",
+        "re",
+        "rightmost_target"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".finish_primitives",
+        ".grip_continuity",
+        ".json_safety",
+        ".legal_joint_representative",
+        ".rightmost_target",
+        "hashlib",
+        "importlib",
+        "importlib.util",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "re",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/place.py",
+        "skills/sim/mahjong-place-tile/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "mahjong-reveal-targets",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/mahjong-reveal-targets/0.1.0",
+      "manifest": "skills/sim/mahjong-reveal-targets/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "motion",
+        "numpy",
+        "place",
+        "rightmost_target",
+        "style"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".bonus_suffix",
+        ".motion",
+        ".place",
+        ".rightmost_target",
+        ".style",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/__init__.py",
+        "skills/sim/mahjong-reveal-targets/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "mahjong-target-placement-geometry",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/mahjong-target-placement-geometry/0.1.0",
+      "manifest": "skills/sim/mahjong-target-placement-geometry/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "itertools",
+        "json",
+        "numpy",
+        "pathlib",
+        "re"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "importlib",
+        "importlib.util",
+        "itertools",
+        "json",
+        "numpy",
+        "pathlib",
+        "re",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/rightmost_target.py",
+        "skills/sim/mahjong-target-placement-geometry/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "mahjong-topple-tile",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/mahjong-topple-tile/0.1.0",
+      "manifest": "skills/sim/mahjong-topple-tile/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "motion",
+        "numpy",
+        "place",
+        "rightmost_target",
+        "style"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".bonus_suffix",
+        ".motion",
+        ".place",
+        ".rightmost_target",
+        ".style",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/integrations/robodojo/mahjong_cap/__init__.py",
+        "skills/sim/mahjong-topple-tile/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "particle-pour-region-classification",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/particle-pour-region-classification/0.1.0",
+      "manifest": "skills/sim/particle-pour-region-classification/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "json",
+        "numpy",
+        "pathlib"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "importlib",
+        "importlib.util",
+        "json",
+        "numpy",
+        "pathlib",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/85-sim-pour/audit_desktop85.py",
+        "skills/sim/particle-pour-region-classification/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "robodojo-bottles",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/robodojo-bottles/0.1.0",
+      "manifest": "skills/sim/robodojo-bottles/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:acquire",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "copy",
+        "json",
+        "numpy",
+        "os",
+        "pathlib",
+        "planned_ik_queries",
+        "r2s0l20_original_white_transfer",
+        "restore_runtime",
+        "right_pickup_handover",
+        "same_layout_prefix",
+        "scipy.spatial.transform",
+        "source_release_runtime",
+        "tower_cap.finish_primitives",
+        "tower_cap.legal_joint_representative",
+        "tower_cap.motion",
+        "tower_cap.paired_motion",
+        "tower_cap.rightmost_target",
+        "tower_cap.style"
+      ],
+      "inspected_source_files": [
+        "skills/sim/robodojo-bottles/0.1.0/example.py",
+        "skills/sim/robodojo-bottles/0.1.0/full_remaining_v005.py",
+        "skills/sim/robodojo-bottles/0.1.0/r2s0l20_original_white_transfer.py",
+        "skills/sim/robodojo-bottles/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "original runtime and dependencies declared in SKILL.md"
+      ],
+      "limitations": [
+        "Host runtime and historical reference data are required."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "robodojo-bowls",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/robodojo-bowls/0.1.0",
+      "manifest": "skills/sim/robodojo-bowls/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:BowlsExpert",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "approach_geometry",
+        "bounded_release",
+        "carb.settings",
+        "copy",
+        "hashlib",
+        "imageio.v2",
+        "json",
+        "math",
+        "numpy",
+        "omni.physx",
+        "omni.usd",
+        "order_selector",
+        "pathlib",
+        "pxr",
+        "re",
+        "relocation_geometry",
+        "rim_frames",
+        "scipy.spatial",
+        "scipy.spatial.transform",
+        "shared_skills",
+        "table_lift_evidence",
+        "time",
+        "trajectory_pregrasp",
+        "transforms3d.quaternions",
+        "xml.etree.ElementTree"
+      ],
+      "inspected_source_files": [
+        "skills/sim/robodojo-bowls/0.1.0/approach_geometry.py",
+        "skills/sim/robodojo-bowls/0.1.0/bounded_release.py",
+        "skills/sim/robodojo-bowls/0.1.0/case_selection.py",
+        "skills/sim/robodojo-bowls/0.1.0/contact_observer.py",
+        "skills/sim/robodojo-bowls/0.1.0/example.py",
+        "skills/sim/robodojo-bowls/0.1.0/native_adapter.py",
+        "skills/sim/robodojo-bowls/0.1.0/order_selector.py",
+        "skills/sim/robodojo-bowls/0.1.0/relocation_geometry.py",
+        "skills/sim/robodojo-bowls/0.1.0/rim_frames.py",
+        "skills/sim/robodojo-bowls/0.1.0/shared_skills.py",
+        "skills/sim/robodojo-bowls/0.1.0/skill.py",
+        "skills/sim/robodojo-bowls/0.1.0/table_lift_evidence.py",
+        "skills/sim/robodojo-bowls/0.1.0/trajectory_pregrasp.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "original runtime and dependencies declared in SKILL.md"
+      ],
+      "limitations": [
+        "Host runtime is required; not standalone runnable."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "robodojo-egg",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/robodojo-egg/0.1.0",
+      "manifest": "skills/sim/robodojo-egg/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:NativePlacementMotion",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "copy",
+        "held_descent",
+        "held_placement",
+        "held_transit",
+        "holder_frame",
+        "ik_diagnostics",
+        "native_actions",
+        "native_held_execution",
+        "native_lowering",
+        "numpy",
+        "place_chain",
+        "placement_screening",
+        "rigid_transfer"
+      ],
+      "inspected_source_files": [
+        "skills/sim/robodojo-egg/0.1.0/example.py",
+        "skills/sim/robodojo-egg/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "original runtime and dependencies declared in SKILL.md"
+      ],
+      "limitations": [
+        "Host dependencies are not completely bundled."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "robodojo-fold",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/robodojo-fold/0.1.0",
+      "manifest": "skills/sim/robodojo-fold/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:run_takeover_suffix",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "__future__",
+        "copy",
+        "json",
+        "numpy",
+        "pathlib",
+        "pxr",
+        "scipy.spatial.transform",
+        "tower_cap.legal_joint_representative",
+        "tower_cap.motion",
+        "tower_cap.multisolution",
+        "tower_cap.rightmost_target",
+        "tower_cap.style",
+        "typing"
+      ],
+      "inspected_source_files": [
+        "skills/sim/robodojo-fold/0.1.0/example.py",
+        "skills/sim/robodojo-fold/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "limitations": [
+        "来源快照不包含未满足的宿主依赖，不能按独立包直接执行。"
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "robodojo-liquid",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/robodojo-liquid/0.1.0",
+      "manifest": "skills/sim/robodojo-liquid/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:run",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "hashlib",
+        "json",
+        "numpy",
+        "omni.physx",
+        "omni.usd",
+        "pathlib",
+        "pxr",
+        "re",
+        "scipy.spatial.transform",
+        "slow_pour_schedule",
+        "time",
+        "tower_cap",
+        "tower_cap.finish_primitives",
+        "tower_cap.legal_joint_representative",
+        "tower_cap.motion",
+        "tower_cap.rightmost_target"
+      ],
+      "inspected_source_files": [
+        "skills/sim/robodojo-liquid/0.1.0/example.py",
+        "skills/sim/robodojo-liquid/0.1.0/legacy_hold_baseline.py",
+        "skills/sim/robodojo-liquid/0.1.0/liquid_state_audit.py",
+        "skills/sim/robodojo-liquid/0.1.0/liquid_x5_collision_observer.py",
+        "skills/sim/robodojo-liquid/0.1.0/skill.py",
+        "skills/sim/robodojo-liquid/0.1.0/slow_pour_schedule.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "declared source runtime available"
+      ],
+      "limitations": [
+        "来源快照不包含未满足的宿主依赖，不能按独立包直接执行。"
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "robodojo-mahjong",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/robodojo-mahjong/0.1.0",
+      "manifest": "skills/sim/robodojo-mahjong/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:expert",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".bonus_handover",
+        ".bonus_pickup",
+        ".bonus_suffix",
+        ".finish_primitives",
+        ".grip_continuity",
+        ".json_safety",
+        ".legal_joint_representative",
+        ".motion",
+        ".place",
+        ".right_prepare",
+        ".rightmost_target",
+        ".style",
+        "copy",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "json",
+        "math",
+        "numpy",
+        "os",
+        "pathlib",
+        "re",
+        "xml.etree.ElementTree"
+      ],
+      "inspected_source_files": [
+        "skills/sim/robodojo-mahjong/0.1.0/bonus_handover.py",
+        "skills/sim/robodojo-mahjong/0.1.0/bonus_pickup.py",
+        "skills/sim/robodojo-mahjong/0.1.0/bonus_suffix.py",
+        "skills/sim/robodojo-mahjong/0.1.0/example.py",
+        "skills/sim/robodojo-mahjong/0.1.0/finish_primitives.py",
+        "skills/sim/robodojo-mahjong/0.1.0/grip_continuity.py",
+        "skills/sim/robodojo-mahjong/0.1.0/json_safety.py",
+        "skills/sim/robodojo-mahjong/0.1.0/legal_joint_representative.py",
+        "skills/sim/robodojo-mahjong/0.1.0/motion.py",
+        "skills/sim/robodojo-mahjong/0.1.0/place.py",
+        "skills/sim/robodojo-mahjong/0.1.0/right_prepare.py",
+        "skills/sim/robodojo-mahjong/0.1.0/rightmost_target.py",
+        "skills/sim/robodojo-mahjong/0.1.0/skill.py",
+        "skills/sim/robodojo-mahjong/0.1.0/style.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "original runtime and dependencies declared in SKILL.md"
+      ],
+      "limitations": [
+        "Frozen priors and manifest must match the original release."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "robodojo-toast",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/robodojo-toast/0.1.0",
+      "manifest": "skills/sim/robodojo-toast/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:execute_replay",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "numpy"
+      ],
+      "inspected_source_files": [
+        "skills/sim/robodojo-toast/0.1.0/example.py",
+        "skills/sim/robodojo-toast/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "original runtime and dependencies declared in SKILL.md"
+      ],
+      "limitations": [
+        "Requires previously screened trajectories and original executor."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "robodojo-tower",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/robodojo-tower/0.1.0",
+      "manifest": "skills/sim/robodojo-tower/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:place_board_bimanual",
+      "declared_dependencies": [],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".",
+        ".entry_state",
+        ".feedback_target",
+        ".feedback_transport",
+        ".finish_primitives",
+        ".future_pickup",
+        ".legal_joint_representative",
+        ".measured_geometry",
+        ".motion",
+        ".multisolution",
+        ".pair_control",
+        ".planner",
+        ".preflight_model",
+        ".rightmost_target",
+        ".scene_adapter",
+        ".self_clearance",
+        ".skill_contract",
+        ".skills",
+        ".style",
+        ".support_release",
+        ".tower_strategy",
+        "copy",
+        "dataclasses",
+        "hashlib",
+        "heapq",
+        "itertools",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "re",
+        "scipy.optimize",
+        "scipy.spatial",
+        "scipy.spatial.transform",
+        "threadpoolctl",
+        "time",
+        "tower_cap.legal_joint_representative",
+        "tower_cap.paired_motion",
+        "tower_cap.rightmost_target",
+        "tower_cap.style",
+        "types",
+        "utils.transformer",
+        "uuid",
+        "xml.etree.ElementTree"
+      ],
+      "inspected_source_files": [
+        "skills/sim/robodojo-tower/0.1.0/__init__.py",
+        "skills/sim/robodojo-tower/0.1.0/entry_state.py",
+        "skills/sim/robodojo-tower/0.1.0/example.py",
+        "skills/sim/robodojo-tower/0.1.0/feedback_target.py",
+        "skills/sim/robodojo-tower/0.1.0/feedback_transport.py",
+        "skills/sim/robodojo-tower/0.1.0/finish_primitives.py",
+        "skills/sim/robodojo-tower/0.1.0/future_pickup.py",
+        "skills/sim/robodojo-tower/0.1.0/grasp_diagnostic.py",
+        "skills/sim/robodojo-tower/0.1.0/legal_joint_representative.py",
+        "skills/sim/robodojo-tower/0.1.0/measured_geometry.py",
+        "skills/sim/robodojo-tower/0.1.0/motion.py",
+        "skills/sim/robodojo-tower/0.1.0/multisolution.py",
+        "skills/sim/robodojo-tower/0.1.0/pair_control.py",
+        "skills/sim/robodojo-tower/0.1.0/paired_motion.py",
+        "skills/sim/robodojo-tower/0.1.0/planner.py",
+        "skills/sim/robodojo-tower/0.1.0/preflight_model.py",
+        "skills/sim/robodojo-tower/0.1.0/rightmost_target.py",
+        "skills/sim/robodojo-tower/0.1.0/scene_adapter.py",
+        "skills/sim/robodojo-tower/0.1.0/self_clearance.py",
+        "skills/sim/robodojo-tower/0.1.0/skill.py",
+        "skills/sim/robodojo-tower/0.1.0/skill_contract.py",
+        "skills/sim/robodojo-tower/0.1.0/style.py",
+        "skills/sim/robodojo-tower/0.1.0/support_release.py",
+        "skills/sim/robodojo-tower/0.1.0/tower_strategy.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "original runtime and dependencies declared in SKILL.md"
+      ],
+      "limitations": [
+        "Host runtime and model inputs are required; not standalone runnable."
+      ],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "sim-arm-ready",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/sim-arm-ready/0.1.0",
+      "manifest": "skills/sim/sim-arm-ready/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.retrying",
+        "table_1000.experts.skills",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-arm-ready/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "sim-bimanual-handover",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/sim-bimanual-handover/0.1.0",
+      "manifest": "skills/sim/sim-bimanual-handover/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.retrying",
+        "table_1000.experts.skills",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-bimanual-handover/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "sim-braced-drawer",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/sim-braced-drawer/0.1.0",
+      "manifest": "skills/sim/sim-braced-drawer/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.retrying",
+        "table_1000.experts.skills",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-braced-drawer/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "sim-close-gripper",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/sim-close-gripper/0.1.0",
+      "manifest": "skills/sim/sim-close-gripper/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.retrying",
+        "table_1000.experts.skills",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-close-gripper/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "sim-grasp-geometric",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/sim-grasp-geometric/0.1.0",
+      "manifest": "skills/sim/sim-grasp-geometric/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.retrying",
+        "table_1000.experts.skills",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-grasp-geometric/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "sim-make-room",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/sim-make-room/0.1.0",
+      "manifest": "skills/sim/sim-make-room/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.retrying",
+        "table_1000.experts.skills",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-make-room/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "sim-open-gripper",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/sim-open-gripper/0.1.0",
+      "manifest": "skills/sim/sim-open-gripper/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.retrying",
+        "table_1000.experts.skills",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-open-gripper/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "sim-pick-with-lift",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/sim-pick-with-lift/0.1.0",
+      "manifest": "skills/sim/sim-pick-with-lift/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.retrying",
+        "table_1000.experts.skills",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-pick-with-lift/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "sim-place-held-in-region",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/sim-place-held-in-region/0.1.0",
+      "manifest": "skills/sim/sim-place-held-in-region/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.retrying",
+        "table_1000.experts.skills",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-place-held-in-region/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "sim-push-object",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/sim-push-object/0.1.0",
+      "manifest": "skills/sim/sim-push-object/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.retrying",
+        "table_1000.experts.skills",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-push-object/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "sim-release-retreat",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/sim-release-retreat/0.1.0",
+      "manifest": "skills/sim/sim-release-retreat/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.retrying",
+        "table_1000.experts.skills",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-release-retreat/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "sim-slide-to-table-edge",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/sim-slide-to-table-edge/0.1.0",
+      "manifest": "skills/sim/sim-slide-to-table-edge/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.retrying",
+        "table_1000.experts.skills",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-slide-to-table-edge/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "sim-tcp-world-displacement",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/sim-tcp-world-displacement/0.1.0",
+      "manifest": "skills/sim/sim-tcp-world-displacement/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "dataclasses",
+        "numpy",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "dataclasses",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys",
+        "table_1000.experts.audit.trace",
+        "table_1000.experts.context",
+        "table_1000.experts.retrying",
+        "table_1000.experts.skills",
+        "table_1000.experts.skills.base",
+        "table_1000.experts.skills.chain",
+        "table_1000.experts.skills.common",
+        "table_1000.experts.skills.hold.frames",
+        "table_1000.experts.skills.hold.handover",
+        "table_1000.experts.skills.hold.pick",
+        "table_1000.experts.skills.hold.targets",
+        "table_1000.experts.skills.hold.thin",
+        "table_1000.experts.skills.place.strict",
+        "table_1000.experts.skills.push.motion"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/skills/__init__.py",
+        "skills/sim/sim-tcp-world-displacement/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "toast-screened-start-check",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/toast-screened-start-check/0.1.0",
+      "manifest": "skills/sim/toast-screened-start-check/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/integrations/robodojo/worker_skills/toast/screened_motion_v82.py",
+        "skills/sim/toast-screened-start-check/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "toast-screened-trajectory-replay",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/toast-screened-trajectory-replay/0.1.0",
+      "manifest": "skills/sim/toast-screened-trajectory-replay/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [
+        "sim/toast-screened-start-check@0.1.0"
+      ],
+      "observed_imports": [
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/integrations/robodojo/worker_skills/toast/screened_motion_v82.py",
+        "skills/sim/toast-screened-trajectory-replay/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "tower-carry-held-object",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/tower-carry-held-object/0.1.0",
+      "manifest": "skills/sim/tower-carry-held-object/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "copy",
+        "json",
+        "measured_geometry",
+        "numpy",
+        "pathlib",
+        "planner",
+        "preflight_model",
+        "scipy.spatial.transform",
+        "skill_contract",
+        "support_release"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".entry_state",
+        ".feedback_transport",
+        ".measured_geometry",
+        ".pair_control",
+        ".planner",
+        ".preflight_model",
+        ".skill_contract",
+        ".support_release",
+        "copy",
+        "importlib",
+        "importlib.util",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy.spatial.transform",
+        "sys",
+        "threadpoolctl",
+        "tower_cap.legal_joint_representative",
+        "tower_cap.paired_motion",
+        "tower_cap.rightmost_target",
+        "tower_cap.style",
+        "types"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+        "skills/sim/tower-carry-held-object/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "tower-continuous-ik-choice",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/tower-continuous-ik-choice/0.1.0",
+      "manifest": "skills/sim/tower-continuous-ik-choice/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "numpy"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".legal_joint_representative",
+        "copy",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "sys",
+        "utils.transformer"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/multisolution.py",
+        "skills/sim/tower-continuous-ik-choice/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "tower-entry-classification",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/tower-entry-classification/0.1.0",
+      "manifest": "skills/sim/tower-entry-classification/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "numpy",
+        "scipy.optimize",
+        "scipy.spatial",
+        "scipy.spatial.transform"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "scipy.optimize",
+        "scipy.spatial",
+        "scipy.spatial.transform",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/entry_state.py",
+        "skills/sim/tower-entry-classification/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "tower-feedback-target",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/tower-feedback-target/0.1.0",
+      "manifest": "skills/sim/tower-feedback-target/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "numpy",
+        "preflight_model",
+        "scipy.spatial.transform"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".preflight_model",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "scipy.spatial.transform",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/feedback_target.py",
+        "skills/sim/tower-feedback-target/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "tower-pick-place-block",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/tower-pick-place-block/0.1.0",
+      "manifest": "skills/sim/tower-pick-place-block/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "copy",
+        "json",
+        "measured_geometry",
+        "numpy",
+        "pathlib",
+        "planner",
+        "preflight_model",
+        "scipy.spatial.transform",
+        "skill_contract",
+        "support_release"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".entry_state",
+        ".feedback_transport",
+        ".measured_geometry",
+        ".pair_control",
+        ".planner",
+        ".preflight_model",
+        ".skill_contract",
+        ".support_release",
+        "copy",
+        "importlib",
+        "importlib.util",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy.spatial.transform",
+        "sys",
+        "threadpoolctl",
+        "tower_cap.legal_joint_representative",
+        "tower_cap.paired_motion",
+        "tower_cap.rightmost_target",
+        "tower_cap.style",
+        "types"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+        "skills/sim/tower-pick-place-block/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "tower-place-board-bimanual",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/tower-place-board-bimanual/0.1.0",
+      "manifest": "skills/sim/tower-place-board-bimanual/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "copy",
+        "json",
+        "measured_geometry",
+        "numpy",
+        "pathlib",
+        "planner",
+        "preflight_model",
+        "scipy.spatial.transform",
+        "skill_contract",
+        "support_release"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".entry_state",
+        ".feedback_transport",
+        ".measured_geometry",
+        ".pair_control",
+        ".planner",
+        ".preflight_model",
+        ".skill_contract",
+        ".support_release",
+        "copy",
+        "importlib",
+        "importlib.util",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy.spatial.transform",
+        "sys",
+        "threadpoolctl",
+        "tower_cap.legal_joint_representative",
+        "tower_cap.paired_motion",
+        "tower_cap.rightmost_target",
+        "tower_cap.style",
+        "types"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+        "skills/sim/tower-place-board-bimanual/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "tower-release-stability",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/tower-release-stability/0.1.0",
+      "manifest": "skills/sim/tower-release-stability/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "entry_state",
+        "numpy",
+        "scipy.optimize",
+        "scipy.spatial",
+        "scipy.spatial.transform"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".entry_state",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "scipy.optimize",
+        "scipy.spatial",
+        "scipy.spatial.transform",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/support_release.py",
+        "skills/sim/tower-release-stability/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "tower-runtime-support-release",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/tower-runtime-support-release/0.1.0",
+      "manifest": "skills/sim/tower-runtime-support-release/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "copy",
+        "json",
+        "measured_geometry",
+        "numpy",
+        "pathlib",
+        "planner",
+        "preflight_model",
+        "scipy.spatial.transform",
+        "skill_contract",
+        "support_release"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".entry_state",
+        ".feedback_transport",
+        ".measured_geometry",
+        ".pair_control",
+        ".planner",
+        ".preflight_model",
+        ".skill_contract",
+        ".support_release",
+        "copy",
+        "importlib",
+        "importlib.util",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy.spatial.transform",
+        "sys",
+        "threadpoolctl",
+        "tower_cap.legal_joint_representative",
+        "tower_cap.paired_motion",
+        "tower_cap.rightmost_target",
+        "tower_cap.style",
+        "types"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+        "skills/sim/tower-runtime-support-release/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "tower-structure-strategy",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/tower-structure-strategy/0.1.0",
+      "manifest": "skills/sim/tower-structure-strategy/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "json",
+        "pathlib",
+        "scene_adapter",
+        "skills"
+      ],
+      "skill_dependencies": [
+        "sim/tower-pick-place-block@0.1.0",
+        "sim/tower-place-board-bimanual@0.1.0"
+      ],
+      "observed_imports": [
+        ".scene_adapter",
+        ".skills",
+        "importlib",
+        "importlib.util",
+        "json",
+        "pathlib",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/tower_strategy.py",
+        "skills/sim/tower-structure-strategy/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "tower-support-contact",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/tower-support-contact/0.1.0",
+      "manifest": "skills/sim/tower-support-contact/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "entry_state",
+        "numpy",
+        "scipy.optimize",
+        "scipy.spatial",
+        "scipy.spatial.transform"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".entry_state",
+        "importlib",
+        "importlib.util",
+        "numpy",
+        "pathlib",
+        "scipy.optimize",
+        "scipy.spatial",
+        "scipy.spatial.transform",
+        "sys"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/support_release.py",
+        "skills/sim/tower-support-contact/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    },
+    {
+      "id": "tower-withdraw-after-release",
+      "environment": "sim",
+      "version": "0.1.0",
+      "status": "experimental",
+      "package": "skills/sim/tower-withdraw-after-release/0.1.0",
+      "manifest": "skills/sim/tower-withdraw-after-release/0.1.0/skill.yaml",
+      "entrypoint": "skill.py:call",
+      "declared_dependencies": [
+        "copy",
+        "json",
+        "measured_geometry",
+        "numpy",
+        "pathlib",
+        "planner",
+        "preflight_model",
+        "scipy.spatial.transform",
+        "skill_contract",
+        "support_release"
+      ],
+      "skill_dependencies": [],
+      "observed_imports": [
+        ".entry_state",
+        ".feedback_transport",
+        ".measured_geometry",
+        ".pair_control",
+        ".planner",
+        ".preflight_model",
+        ".skill_contract",
+        ".support_release",
+        "copy",
+        "importlib",
+        "importlib.util",
+        "json",
+        "numpy",
+        "pathlib",
+        "scipy.spatial.transform",
+        "sys",
+        "threadpoolctl",
+        "tower_cap.legal_joint_representative",
+        "tower_cap.paired_motion",
+        "tower_cap.rightmost_target",
+        "tower_cap.style",
+        "types"
+      ],
+      "inspected_source_files": [
+        "archive/source/table1000-sim/experts/robodojo_tower/tower_cap/skills.py",
+        "skills/sim/tower-withdraw-after-release/0.1.0/skill.py"
+      ],
+      "syntax_incomplete_sources": [],
+      "preconditions": [
+        "Use matching source units, state, and scene."
+      ],
+      "limitations": [],
+      "evidence": [
+        "evidence/validation.json"
+      ],
+      "dependency_resolution": "Read declarations, guide, and source context. Static imports may include standard-library, optional, local, or external modules. Runtime installation and availability are not checked."
+    }
+  ]
+}

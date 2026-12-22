@@ -6,11 +6,13 @@ CapSule 是面向机器人研究的可执行技能共享基石。仿真与真机
 
 ## 修改前
 
-先阅读仓库入口、Library 说明、架构文档与贡献规范。新增 Skill 之前检索目录，确认是否已有相同技术路线的实现或可复用版本。
+先阅读 [仓库入口](README.md)、[Library](library/README.md)、[使用与依赖指南](library/USAGE.md)、[架构文档](docs/ARCHITECTURE.md) 与 [贡献规范](CONTRIBUTING.md)。新增 Skill 之前检索目录，确认是否已有相同技术路线的实现或可复用版本。
+
+从 [全部版本与依赖索引](library/skill-versions.md) 查找入口、清单、说明和证据，机器可读入口为 [usage-index.json](library/usage-index.json)。基础设施脚本与历史实现从 [全部源码](library/source-assets.md)、[用途分类](library/infrastructure-assets.md) 及 [source-assets.json](library/source-assets.json) 检索。按声明依赖、静态 imports、原模块上下文和目标环境准备适配，验证状态以证据为准。
 
 ## 资产规则
 
-- Skill 是所有可执行脚本的类型。完整任务脚本也属于 Skill。
+- Skill 封装可复用的可执行能力，完整任务脚本也可以成为 Skill。基础设施脚本、实验实现和历史源码通过源码 Library 保留，并按实际调用边界逐步封装。
 - L0–L4 描述当前封装层次。各任务按观测和控制需求选择分解方式。
 - 每个版本记录环境、平台、输入、进入条件、退出条件、失败反馈、覆盖范围、优点、限制与证据。
 - 已发布版本保持不可变。修改时建立新版本目录，并精确锁定依赖版本。

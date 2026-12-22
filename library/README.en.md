@@ -12,6 +12,8 @@ The 535 unique source digests without direct Skill associations remain in the Li
 
 ## Index files
 
+Read the [usage and dependency guide](USAGE.en.md) for setup, source adaptation, Agent navigation, and external dependencies. The [all-version index](skill-versions.en.md) lists every version, entry point, declared dependencies, static imports, source, and evidence. [JSON](usage-index.json)
+
 - [Skill index](skills.en.md)
 - [Scene index](scenes.en.md), including the 65 technical snapshot with models, scene data, and replay inputs
 - [Experience index](experience.en.md)
