@@ -4,6 +4,12 @@
 
 Library 面向研究者和 AI Agent，提供 Skill、Scene、Experience 和归档源码的检索入口。全量源码 Library 有 728 份来源记录、684 个原始摘要（44 个重复副本、724 份 Python 源码和 4 份说明占位页）。当前目录有 92 个 Skill。149 个源码摘要映射到 89 个 Skill ID，源文件别名与历史副本按哈希保持对应。其余来源仍可按路径、摘要和导入依赖检索。环境及 L0–L4 分布记录在 catalog.json。
 
+## Skill 与基础设施脚本怎样对应
+
+已登记的版本化能力包位于 skills/，通过 [Skill 目录](skills.md) 检索。基础设施脚本、实验实现、辅助工具和历史源码位于 archive/source/，通过 [全部源码索引](source-assets.md) 和 [用途分类](infrastructure-assets.md) 检索。脚本可以构成 Skill 的底层实现，一个 Skill 可以关联多个源文件，同一源文件也可以支持多个 Skill。已经建立的关联可在 source-assets.json 的 related_skills 字段反查。
+
+当前 535 个不同源码摘要尚未直接关联 Skill，仍然纳入 Library。找到适用源码后，先读取摘要、imports、entrypoint、adaptation、verification、来源和许可信息，再核对原模块依赖、执行入口与目标环境。需要封装时保留来源并新增 Skill 版本及验证记录。分类采用启发式多标签，单个资产可以出现在多个类别中。
+
 ## 检索顺序
 
 按目标、环境、平台、传感器、对象、层级、状态和标签检索。选择版本之前打开清单与说明，核对条件和证据；条件匹配时优先推荐版本，并在上层 Skill 中记录所选的精确版本。

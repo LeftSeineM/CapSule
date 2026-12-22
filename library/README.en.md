@@ -4,6 +4,14 @@ Chinese version: [README.md](README.md).
 
 The Library gives researchers and AI agents access to Skills, Scenes, Experience, and archived source. The Library indexes 728 source records, 684 original SHA-256 digests, and 44 duplicate copies. It includes 724 Python source files and four explanation placeholders. The catalog contains 92 Skills. 149 unique source digests map to 89 Skill IDs, including hash-matched aliases and historical copies. The remaining sources are searchable by path, digest, and imports. Environment and L0-L4 counts are recorded in catalog.json.
 
+## How Skills and infrastructure scripts relate
+
+Versioned capability packages live under skills/ and are discoverable in the [Skill index](skills.en.md). Infrastructure scripts, experimental implementations, helpers, and historical sources live under archive/source/ and are discoverable through the [full source index](source-assets.en.md) and [use categories](infrastructure-assets.en.md). Scripts implement Skills. One Skill may reference multiple source files, and one source file may support multiple Skills. Established associations are recorded in the related_skills field in source-assets.json.
+
+The 535 unique source digests without direct Skill associations remain in the Library. Read the summary, imports, entrypoint, adaptation, verification, provenance, and licensing fields. Check the original module context and target environment before adapting an entry. Preserve provenance when creating a Skill version, and record its validation evidence. Category labels are heuristic and may overlap.
+
+## Index files
+
 - [Skill index](skills.en.md)
 - [Scene index](scenes.en.md), including the 65 technical snapshot with models, scene data, and replay inputs
 - [Experience index](experience.en.md)
