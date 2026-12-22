@@ -15,6 +15,7 @@ Library 面向研究者和 AI Agent，提供 Skill、Scene、Experience 和归�
 - [experience.md](experience.md)：迁移经验、失败边界和关联证据。
 - [catalog.json](catalog.json) 提供机器可读目录，可查 Skill 版本清单、环境和验证状态。
 - [源码资产索引](source-assets.md) 和 [source-assets.json](source-assets.json) 提供来源路径、原始与公开文件摘要、导入依赖、关联 Skill 版本及适配提示。源码副本和版本快照都可按来源清单回查。
+- [基础设施源码分类](infrastructure-assets.md) 按运动、抓取、感知、SDK、仿真、任务和回放等用途导航 535 个未直接关联 Skill 的不同源码摘要。分类为启发式检索线索，尚未逐项人工审核，也不代表可直接调用或已验证。可运行脚本重新生成分类页与 JSON。
 
 ## 调用树示例
 

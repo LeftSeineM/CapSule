@@ -6,6 +6,8 @@
 
 A shared foundation for executable robot skills in research and engineering.
 
+**Start from zero and grow the atomic foundations of a robot environment, one experiment at a time.**
+
 [Delivery report and verified coverage](docs/DELIVERY.en.md)
 
 [Live website](https://leftseinem.github.io/CapSule/) · [中文](README.md) · [Library](library/README.en.md) · [R&D workflow](docs/SOP.en.md) · [Contribute](CONTRIBUTING.en.md)
@@ -16,13 +18,13 @@ A shared foundation for executable robot skills in research and engineering.
 
 | Skill | Scene | Experience |
 | --- | --- | --- |
-| [Browse primitives and composed skills](library/skills.en.md) | [Find reusable setups](library/scenes.en.md) | [Read transfer and evidence notes](library/experience.en.md) |
+| [Browse primitives and composed skills](library/skills.en.md) | [Find reusable setups](library/scenes.en.md) | [Read transfer and evidence notes](library/experience.en.md) | [Browse infrastructure sources](library/infrastructure-assets.en.md) |
 
 ## How Skills are designed
 
 Each Skill version packages a reusable capability behind a callable entry point and may include several source files. L0–L4 span primitives through system orchestration. Higher-level scripts compose Skills across levels as the task requires and pin exact dependency versions. Simulation and hardware have separate implementations and evidence. [Architecture](docs/ARCHITECTURE.en.md) · [Illustrative pen placement call tree](docs/SKILL_TREE.en.md)
 
-The archive indexes 728 Python files representing 684 unique source assets by original SHA-256. The source index preserves access to historical implementations, diagnostics, and helpers. Find the current Skill count in the machine-readable catalog by counting entries backed by version manifests. [Skill catalog data](library/catalog.json) · [Source asset index](library/source-assets.en.md)
+The archive indexes 728 source records representing 684 unique source assets by original SHA-256. Historical implementations, diagnostics, and helpers remain searchable. Sources without a direct Skill association are grouped by likely use for discovery and follow-up development. [Skill catalog data](library/catalog.json) · [Source asset index](library/source-assets.en.md) · [Infrastructure source categories](library/infrastructure-assets.en.md)
 
 ## Run an offline example
 

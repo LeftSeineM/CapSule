@@ -1,5 +1,23 @@
 {
   "base_commit": "6d6604b",
+  "infrastructure_source_categories": {
+    "generator": "scripts/build_source_categories.py",
+    "unlinked_unique_source_digests_indexed": 535,
+    "reviewed_individually": 0,
+    "classification": "heuristic multi-label by source filename, summary, and root",
+    "overlapping_category_counts": {
+      "control": 46,
+      "motion": 54,
+      "grasp": 54,
+      "perception": 41,
+      "calibration": 84,
+      "runtime": 313,
+      "simulation": 185,
+      "task": 142,
+      "replay": 80,
+      "utility": 129
+    }
+  },
   "structural_command": "python scripts/verify_capsule.py",
   "supplementary_examples": [
     {

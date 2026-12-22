@@ -6,6 +6,8 @@
 
 面向机器人研究与工程开发的可执行技能共享基石。
 
+**从 0 开始，滚雪球构建机器人环境的原子基石。**
+
 [在线站点](https://leftseinem.github.io/CapSule/) · [English](README.en.md) · [能力库](library/README.md) · [研发 SOP](docs/SOP.md) · [参与贡献](CONTRIBUTING.md)
 
 [![CapSule 研发闭环](docs/figures/sop-zh.png)](docs/SOP.md)
@@ -17,13 +19,13 @@
 | Skill | Scene | Experience |
 | --- | --- | --- |
 | 查找原语、局部技能、组合和任务脚本 | 查找可复用的仿真场景和真机布置 | 查看验证证据、迁移方法和适用范围 |
-| [技能目录](library/skills.md) | [场景目录](library/scenes.md) | [经验目录](library/experience.md) |
+| [技能目录](library/skills.md) | [场景目录](library/scenes.md) | [经验目录](library/experience.md) | [基础设施源码分类](library/infrastructure-assets.md) |
 
 ### Skill 怎么设计
 
 一个 Skill 版本围绕可复用的能力和调用入口封装，可以包含多个源码文件。L0–L4 从底层原语覆盖到系统编排。高层脚本按任务需要跨层组合，并锁定依赖的具体版本。仿真和真机分别登记实现与证据。[架构说明](docs/ARCHITECTURE.md) · [笔入笔筒调用树示意](docs/SKILL_TREE.md)
 
-源码归档收录 728 份 Python 文件，按原始 SHA-256 去重得到 684 项源码资产。历史实现、诊断和辅助文件可从源码索引追溯。当前 Skill 数量请查机器可读目录中的已登记清单。[Skill 目录数据](library/catalog.json) · [源码资产索引](library/source-assets.md)
+源码归档收录 728 条来源记录，按原始 SHA-256 去重得到 684 项源码资产。历史实现、诊断和辅助文件可从源码索引追溯，其中尚未直接关联 Skill 的源码另按用途分类，供检索与后续开发。[Skill 目录数据](library/catalog.json) · [源码资产索引](library/source-assets.md) · [基础设施源码分类](library/infrastructure-assets.md)
 
 ## 跑一个离线示例
 

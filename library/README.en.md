@@ -9,6 +9,7 @@ The Library gives researchers and AI agents access to Skills, Scenes, Experience
 - [Experience index](experience.en.md)
 - [Machine-readable catalog](catalog.json) for Skill manifests, environments, and verification statuses
 - [Source asset index](source-assets.en.md) and [source-assets.json](source-assets.json) for original and public hashes, source variants, imports, related Skill versions, and adaptation notes
+- [Infrastructure source categories](infrastructure-assets.en.md) groups 535 unique source digests without a direct Skill association by likely use, including motion, grasping, perception, SDK, simulation, task flow, and replay. Categories are heuristic discovery aids, unreviewed item by item, and do not certify callability or validation.
 
 Search by goal, environment, platform, sensor, object, level, status, and tags. Open a Skill manifest and guide before selecting a version. Use the recommended version when its conditions match and record the selected version in the parent Skill.
 
