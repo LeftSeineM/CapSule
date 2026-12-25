@@ -1,41 +1,84 @@
 name: Deploy CapSule website
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "docs/site/**"
-      - ".github/workflows/pages.yml"
+  schedule:
+    - cron: '17 1 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.upstream.outputs.changed }}
+    steps:
+      - name: Check upstream revision
+        id: upstream
+        run: |
+          revision=$(git ls-remote https://github.com/efc-robot/CapSule.git refs/heads/main | cut -f1)
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          published=$(curl -fsS --max-time 20 "https://leftseinem.github.io/CapSule/source-revision.txt?run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" || true)
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          if [[ "$revision" != "$published" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Site already serves $revision"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.upstream.outputs.changed == 'true'
+        with:
+          repository: efc-robot/CapSule
+          ref: ${{ steps.upstream.outputs.revision }}
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: steps.upstream.outputs.changed == 'true'
+        with:
+          python-version: '3.12'
+      - name: Build and verify site
+        if: steps.upstream.outputs.changed == 'true'
+        env:
+          UPSTREAM_REVISION: ${{ steps.upstream.outputs.revision }}
+        run: |
+          python -m pip install PyYAML==6.0.2
+          python scripts/build_library.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          site = Path('docs/site')
+          catalog = json.loads((site / 'capability-index.json').read_text(encoding='utf-8'))
+          if not (site / 'index.html').stat().st_size or not catalog['skills']:
+              raise SystemExit('Missing homepage or skill catalog')
+          videos = sorted((site / 'assets/videos').glob('*.mp4'))
+          if not videos:
+              raise SystemExit('No site videos')
+          for video in videos:
+              with video.open('rb') as stream:
+                  if stream.read(8)[4:8] != b'ftyp':
+                      raise SystemExit(f'Invalid MP4: {video}')
+          PY
+          printf '%s\n' "$UPSTREAM_REVISION" > docs/site/source-revision.txt
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.upstream.outputs.changed == 'true'
+        with:
+          path: docs/site
   deploy:
+    if: needs.build.outputs.changed == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          lfs: true
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Upload site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs/site
-      - name: Deploy
+      - uses: actions/deploy-pages@v4
         id: deployment
-        uses: actions/deploy-pages@v4
